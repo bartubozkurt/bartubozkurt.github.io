@@ -153,7 +153,6 @@ canvas.pixel {
 }
 .icon-link:hover { background: var(--chip); }
 .icon-link svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }   /* thin outline marks */
-.resume-link svg { width: 16px; height: 16px; }
 
 html.has-cord .theme-toggle { display: none; }   /* wide screens switch theme with the pull cord */
 .theme-toggle {                   /* day / night switch: sun and clouds, moon and stars */
@@ -1167,7 +1166,6 @@ section.fold-section:first-of-type, #apps { margin-top: 5rem; }
   .nav-side > a:not(.icon-link) { font-size: 0.9375rem; }
   .nav-side .icon-link { width: 30px; height: 30px; margin: 0 -0.45rem; }
   .nav-side .icon-link svg { width: 18px; height: 18px; }
-  .resume-link span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }   /* Resume becomes just its icon */
   .theme-toggle { width: 50px; height: 28px; margin-left: 0.2rem; }
   .theme-knob { width: 22px; height: 22px; }
   [data-theme="dark"] .theme-knob { transform: translateX(22px); }
