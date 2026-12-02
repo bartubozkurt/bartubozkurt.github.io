@@ -1050,6 +1050,8 @@ html.theme-fade, html.theme-fade * {
 .table-wrap { overflow-x: auto; }
 .prose ol { list-style: decimal; padding-left: 1.25em; }
 .prose li + li { margin-top: 0.35em; }
+.post-series { font: 0.6875rem/1.6 var(--pixel-font); color: var(--muted); text-transform: lowercase; }
+.post-series a { color: var(--accent); }
 .post-origin { margin-top: 3rem !important; padding-top: 1.25rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9375rem; }
 .prose table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; line-height: 1.45; }
 .prose th, .prose td { padding: 0.65rem 0.75rem 0.65rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
@@ -1304,3 +1306,23 @@ section.fold-section:first-of-type, #apps { margin-top: 5rem; }
     transform-origin: 0 50%;
   }
 }
+
+/* ---------- Post diagrams (inline SVG, follows the theme) ---------- */
+.dgm-scroll { overflow-x: auto; }
+.dgm { display: block; width: 100%; min-width: 560px; height: auto; }
+.dgm-box { fill: var(--surface); stroke: var(--line); }
+.dgm-h { font-size: 17px; font-weight: 600; fill: var(--ink); }
+.dgm-sub { font-weight: 400; fill: var(--muted); }
+.dgm-code { font: 13px ui-monospace, "SF Mono", Menlo, Consolas, monospace; fill: var(--ink); }
+.dgm-strong { font-weight: 600; }
+.dgm-dim { fill: var(--muted); }
+.dgm-label { font: 10px var(--pixel-font); fill: var(--muted); text-transform: lowercase; }
+.dgm-accent { fill: var(--accent); }
+.dgm-note { font-size: 13px; fill: var(--muted); }
+.dgm-hot { fill: var(--accent-tint); }
+.dgm-slot { fill: var(--bg); stroke: var(--line); }
+.dgm-slot--hit { fill: var(--accent-tint); stroke: var(--accent); }
+.dgm-line { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+.dgm-line--write { stroke: var(--accent); stroke-dasharray: 5 4; }
+.dgm-head { fill: var(--accent); }
+.dgm-wrap figcaption, .prose figcaption { margin-top: 0.6rem; color: var(--muted); font-size: 0.875rem; }

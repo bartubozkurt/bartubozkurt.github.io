@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Contract Vulnerabilities, Part 3, Bartu Bozkurt</title>
+  <meta name="description" content="Proxy-based upgradeable contracts, ABIEncoderV2 compiler bugs and code hygiene: 18 issues, each with a bad and a better example.">
+  <meta property="og:title" content="Smart Contract Vulnerabilities, Part 3">
+  <meta property="og:description" content="Proxy-based upgradeable contracts, ABIEncoderV2 compiler bugs and code hygiene: 18 issues, each with a bad and a better example.">
+  <meta property="og:image" content="https://bartubozkurt.github.io/assets/blog/smart-contract-vulns-3/banner.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://coinsbench.com/smart-contract-vulnerabilities-3-401a05e94078">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://bartubozkurt.github.io/posts/smart-contract-vulnerabilities-3.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=Silkscreen&display=swap" rel="stylesheet">
+  <script>
+    // Set the theme before first paint so the page doesn't flash.
+    (function () {
+      var saved = localStorage.getItem('theme');
+      var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    })();
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  
+  <!-- Pull cord: drag it down to switch light and dark mode -->
+  <svg class="cord" id="cord" width="140" height="560">
+    <path class="cord-line" d=""/>
+    <g class="cord-knob" tabindex="0" role="button" aria-label="Pull the cord to switch between light and dark mode">
+      <circle class="cord-hit" cy="12" r="26"/>
+      <circle class="cord-ring" cy="2" r="3"/>
+      <path class="cord-bell" d="M-8 18 C-8 9 -4 5 0 5 C4 5 8 9 8 18 Z"/>
+      <rect class="cord-base" x="-10" y="17" width="20" height="5" rx="2.5"/>
+      <text class="cord-label" x="0" y="38" text-anchor="middle">pull</text>
+    </g>
+  </svg>
+
+  <a class="skip" href="#content">Skip to content</a>
+
+  <!-- Header: links either side of the centre -->
+  <header class="nav-wrap">
+    <nav class="nav" aria-label="Main">
+      <div class="nav-side nav-side--l">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#apps">Apps</a>
+        <a href="../index.html#web3">Web3</a>
+      </div>
+      <div class="nav-side nav-side--r">
+        <a href="../blog.html" aria-current="page">Blog</a>
+        <a class="icon-link" href="https://github.com/bartubozkurt" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+        </a>
+        <a class="icon-link" href="https://www.linkedin.com/in/bartubozkurt" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+        <a class="icon-link" href="https://x.com/bartubozkurt_" aria-label="X (Twitter)" title="X" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h4.5L20 20h-4.5z"/><path d="M4 20l6.6-7.3M20 4l-6.6 7.3"/></svg>
+        </a>
+        <a class="icon-link" href="mailto:bartubozkurtcs@gmail.com" aria-label="Email bartubozkurtcs@gmail.com" title="bartubozkurtcs@gmail.com">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
+        </a>
+        <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
+          <span class="tt-stars" aria-hidden="true"></span>
+          <span class="tt-clouds" aria-hidden="true"></span>
+          <span class="theme-knob" aria-hidden="true"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="content" class="container post">
+    <article>
+      <header class="post-head">
+        <a class="post-back" href="../blog.html">All posts</a>
+        <h1>Smart Contract Vulnerabilities, Part 3</h1>
+        <p class="post-dek">Proxy-based upgradeable contracts, ABIEncoderV2 compiler bugs and code hygiene: 18 issues, each with a bad and a better example.</p>
+        <p class="post-meta"><time datetime="2023-02-06">Feb 6, 2023</time> · 9 min read</p>
+      </header>
+
+      <figure class="post-banner">
+        <img src="../assets/blog/smart-contract-vulns-3/banner.jpg" width="1200" height="480" alt="Part 3, 18 issues on proxies, upgrades and compiler bugs, next to an upgradeable contract with an unprotected initializer">
+      </figure>
+
+      <nav class="post-toc" aria-label="Vulnerabilities">
+        <ol>
+          <li><a href="#v1"><span>01</span>Uninitialized storage pointers</a></li>
+          <li><a href="#v2"><span>02</span>Long number literals</a></li>
+          <li><a href="#v3"><span>03</span>Out-of-range enum</a></li>
+          <li><a href="#v4"><span>04</span>Uncalled public functions</a></li>
+          <li><a href="#v5"><span>05</span>Dead/unreachable code</a></li>
+          <li><a href="#v6"><span>06</span>Unused return values</a></li>
+          <li><a href="#v7"><span>07</span>Unused variables</a></li>
+          <li><a href="#v8"><span>08</span>Redundant statements</a></li>
+          <li><a href="#v9"><span>09</span>Storage array with signed integers with ABIEncoderV2</a></li>
+          <li><a href="#v10"><span>10</span>Dynamic constructor arguments clipped with ABIEncoderV2</a></li>
+          <li><a href="#v11"><span>11</span>Storage array with multiSlot element with ABIEncoderV2</a></li>
+          <li><a href="#v12"><span>12</span>Unprotected initializers in proxy-based upgradeable contracts</a></li>
+          <li><a href="#v13"><span>13</span>Initializing state variables in proxy-based upgradeable contracts</a></li>
+          <li><a href="#v14"><span>14</span>Import upgradeable contracts in proxy-based upgradeable contracts</a></li>
+          <li><a href="#v15"><span>15</span>Avoid selfdestruct or delegatecall in proxy-based upgradeable contracts</a></li>
+          <li><a href="#v16"><span>16</span>State variables in proxy-based upgradeable contracts</a></li>
+          <li><a href="#v17"><span>17</span>Function ID collision between proxy and implementation</a></li>
+          <li><a href="#v18"><span>18</span>Function shadowing between proxy and contract</a></li>
+        </ol>
+      </nav>
+
+      <div class="prose">
+        <p class="post-series">Part 3 of 3 · <a href="smart-contract-vulnerabilities.html">Part 1</a> · <a href="smart-contract-vulnerabilities-2.html">Part 2</a></p>
+
+        <h2 id="v1"><span class="phase">01</span>Uninitialized storage pointers</h2>
+        <p>As of compiler version 0.5.0 and higher, this issue has been systematically resolved.</p>
+        <pre><code>pragma solidity =0.4.0;
+/* Bad */
+function badFunc(uint256 number) payable public {
+    ContractName contracts;
+}
+
+/* Better */
+function goodFunc(uint256 number) payable public {
+    ContractName memory contracts;
+}</code></pre>
+
+        <h2 id="v2"><span class="phase">02</span>Long number literals</h2>
+        <p>Number literals with many digits should be carefully checked, as they are prone to error. Use:</p>
+        <ul>
+          <li>the <a href="https://solidity.readthedocs.io/en/latest/units-and-global-variables.html#ether-units" target="_blank" rel="noopener">Ether suffix</a>,</li>
+          <li>the <a href="https://solidity.readthedocs.io/en/latest/units-and-global-variables.html#time-units" target="_blank" rel="noopener">time suffix</a>, or</li>
+          <li><a href="https://solidity.readthedocs.io/en/latest/types.html#rational-and-integer-literals" target="_blank" rel="noopener">scientific notation</a></li>
+        </ul>
+        <pre><code>/* Bad */
+uint oneEther = 10000000000000000000;
+address initialVal = 0x000000000000000000000000000;
+
+/* Better */
+uint oneEther = 1e18;
+address initialVal = address(0);</code></pre>
+
+        <h2 id="v3"><span class="phase">03</span>Out-of-range enum</h2>
+        <p><em>Solc &lt; 0.4.5</em> produced unexpected behavior with out-of-range enums. Check enum conversion or use a newer compiler.</p>
+        <pre><code>/* Bad */
+pragma solidity =0.4.2;
+contract Test{
+    enum E{a}
+    // Attackers can trigger unexpected behaviour by calling bug(1).
+    function bug(uint a) public returns(E){
+        return E(a);
+    }
+}
+
+/* Better */
+pragma solidity =0.8.0;
+contract Test{
+    enum E{a}
+    function bug(uint a) public returns(E){
+        return E(a);
+    }
+}</code></pre>
+
+        <h2 id="v4"><span class="phase">04</span>Uncalled public functions</h2>
+        <p><code>public</code> functions that are never called by the contract should be declared <code>external</code>, and their immutable parameters should be located in <code>calldata</code> to save gas.</p>
+        <pre><code>/* Bad */
+contract Bad {
+    function f() public {
+        ...
+    }
+
+}
+/* Better */
+contract Good {
+    function f() external {
+        ...
+    }
+}</code></pre>
+
+        <h2 id="v5"><span class="phase">05</span>Dead/unreachable code</h2>
+        <p>Dead code may be indicative of programmer error, missing logic, or a potential optimization opportunity, which needs to be flagged for removal or addressed appropriately.</p>
+        <pre><code>/* Bad */
+function badFunc(uint256 number) payable public {
+    if(number &gt;= 0) {
+        // doSomething
+    } else {
+        // Dead/Unreachable code
+    }
+}
+
+/* Better */
+function goodFunc(uint256 number) payable public {
+    // doSomething
+}</code></pre>
+
+        <h2 id="v6"><span class="phase">06</span>Unused return values</h2>
+        <p>Unused return values of function calls are indicative of programmer errors that may have unexpected behavior. Here the result is not stored in <code>a</code>, so the computation has no effect. Ensure that all the return values of function calls are used.</p>
+        <pre><code>using SafeMath for uint;
+/* Bad */
+function badAdd(uint a, uint b) public{
+    a.add(b);
+}
+
+/* Better */
+function goodAdd(uint a, uint b) public view returns(uint256 result_){
+    result_ = a.add(b);
+}</code></pre>
+
+        <h2 id="v7"><span class="phase">07</span>Unused variables</h2>
+        <p>Unused state/local variables may be indicative of programmer error, missing logic or a potential optimization opportunity, which needs to be flagged for removal or addressed appropriately.</p>
+        <pre><code>/* Bad */
+contract Bad {
+    uint result; // unused variable
+    function goodAdd(uint a, uint b) public view returns(uint256 result_){
+        result_ = a.add(b);
+    }
+}
+
+/* Better */
+contract Good {
+    uint result;
+    function goodAdd(uint a, uint b) public{
+        result = a.add(b); // use result
+    }
+}</code></pre>
+
+        <h2 id="v8"><span class="phase">08</span>Redundant statements</h2>
+        <p>Statements with no effects that do not produce code may be indicative of programmer error or missing logic, which needs to be flagged for removal or addressed appropriately.</p>
+        <pre><code>/* Bad */
+function badDeposit(uint amount) public payable {
+    require(msg.value == amount, 'incorrect amount');
+    // Should update user balance
+    balance[msg.sender] == amount;
+}
+
+/* Better */
+function goodDeposit(uint amount) public payable {
+    require(msg.value == amount, 'incorrect amount');
+    // Should update user balance
+    balance[msg.sender] = amount;
+}</code></pre>
+
+        <h2 id="v9"><span class="phase">09</span>Storage array with signed integers with ABIEncoderV2</h2>
+        <p>Assigning an array of signed integers to a storage array of a different type can lead to data corruption in that array. This is due to a compiler bug introduced in v0.4.7 and fixed in v0.5.10. Use the latest version.</p>
+        <pre><code>/* Bad */
+pragma solidity =0.4.7;
+int[] x = [-1, -2, -3];
+
+function badSetX(uint num) payable public onlyOwner{
+    x[1] = num;
+}
+
+/* Better */
+pragma solidity =0.8.0;
+int[] x = [-1, -2, -3];
+
+function goodSetX(int num) payable public onlyOwner{
+    x[1] = num;
+}</code></pre>
+        <p>Further reading: <a href="https://blog.soliditylang.org/2019/06/25/solidity-storage-array-bugs/" target="_blank" rel="noopener">Solidity Storage Array Bugs</a></p>
+
+        <h2 id="v10"><span class="phase">10</span>Dynamic constructor arguments clipped with ABIEncoderV2</h2>
+        <p>A contract's constructor which takes structs or arrays that contain dynamically sized arrays reverts or decodes to invalid data when ABIEncoderV2 is used. This is due to a compiler bug introduced in v0.4.16 and fixed in v0.5.9.</p>
+        <pre><code>/* Bad */
+pragma solidity =0.4.16;
+contract Bad {
+    address[] private whitelist;
+    constructor(address[] memory _whitelist) {
+        for(uint i; i&lt;_whitelist.length;) {
+            whitelist[i] = _whitelist[i];
+            ++i;
+        }
+    }
+}
+
+/* Better */
+pragma solidity =0.8.0;
+contract Good {
+    address[] private whitelist;
+    constructor(address[] memory _whitelist) {
+        for(uint i; i&lt;_whitelist.length;) {
+            whitelist[i] = _whitelist[i];
+            unchecked { ++i;}
+        }
+    }
+}</code></pre>
+
+        <h2 id="v11"><span class="phase">11</span>Storage array with multiSlot element with ABIEncoderV2</h2>
+        <p>Storage arrays containing structs or other statically sized arrays are not read properly when directly encoded in external function calls or in <code>abi.encode()</code>. This is due to a compiler bug introduced in v0.4.16 and fixed in v0.5.10.</p>
+        <pre><code>/* Bad */
+pragma solidity =0.4.16;
+address[10] public friends;
+function encode(
+    uint i1,
+    uint i2,
+    uint i3
+) external view returns (bytes memory) {
+    return abi.encode(friends[i1], friends[i2], friends[i3]);
+}
+
+/* Better */
+pragma solidity =0.8.0;
+address[10] public friends;
+function encode(
+    uint i1,
+    uint i2,
+    uint i3
+) external view returns (bytes memory) {
+    return abi.encode(friends[i1], friends[i2], friends[i3]);
+}</code></pre>
+        <p>Further reading: <a href="https://docs.soliditylang.org/en/v0.8.9/bugs.html" target="_blank" rel="noopener">List of Known Bugs, Solidity 0.8.9 documentation</a></p>
+
+        <h2 id="v12"><span class="phase">12</span>Unprotected initializers in proxy-based upgradeable contracts</h2>
+        <p>Proxy-based upgradeable contracts need to use public initializer functions instead of constructors, and these need to be explicitly called only once.</p>
+        <p>Preventing multiple invocations of such initializer functions (e.g. via the <code>initializer</code> modifier from OpenZeppelin's <code>Initializable</code> library) is a must. <code>initialize</code> should have the <code>initializer</code> modifier to prevent someone from initializing the contract multiple times.</p>
+        <pre><code>/* Bad */
+contract BadERC20Upgrade{
+    function initialize() public{
+        ///
+    }
+}
+
+/* Better */
+import "@openzeppelin/contracts-upgradeable/token/ERC20/ERC20Upgradeable.sol";
+contract GoodERC20Upgrade is ERC20Upgradeable {
+    function initialize() initializer public {
+        __ERC20_init("MyToken", "MTK");
+    }
+}</code></pre>
+        <p>Further reading: <a href="https://docs.openzeppelin.com/contracts/4.x/api/proxy#utils" target="_blank" rel="noopener">Proxies, OpenZeppelin Docs</a></p>
+
+        <h2 id="v13"><span class="phase">13</span>Initializing state variables in proxy-based upgradeable contracts</h2>
+        <p>This should be done in initializer functions and not as part of the state variable declarations, in which case they won't be set.</p>
+        <pre><code>/* Bad */
+contract BadContract {
+    uint256 public hasInitialValue = 42; // equivalent to setting in the constructor
+}
+
+/* Better */
+contract GoodContract is Initializable {
+    uint256 public hasInitialValue;
+
+    function initialize() public initializer {
+        hasInitialValue = 42; // set initial value in initializer
+    }
+}</code></pre>
+        <p>Further reading: <a href="https://docs.openzeppelin.com/upgrades-plugins/1.x/writing-upgradeable#avoid-initial-values-in-field-declarations" target="_blank" rel="noopener">Writing Upgradeable Contracts, OpenZeppelin Docs</a></p>
+
+        <h2 id="v14"><span class="phase">14</span>Import upgradeable contracts in proxy-based upgradeable contracts</h2>
+        <p>Contracts imported from proxy-based upgradeable contracts should also be upgradeable, where such contracts have been modified to use initializers instead of constructors.</p>
+        <pre><code>/* Bad */
+import "@openzeppelin/contracts/token/ERC20/ERC20.sol";
+contract ERC20 is Context, IERC20 {
+    string private _name;
+    string private _symbol;
+    uint8 private _decimals;
+    constructor (string memory name, string memory symbol) public {
+        _name = name;
+        _symbol = symbol;
+        _decimals = 18;
+    }
+}
+
+/* Better */
+import "@openzeppelin/contracts-upgradeable/token/ERC20/ERC20Upgradeable.sol";
+contract ERC20Upgradeable is Initializable, ContextUpgradeable, IERC20Upgradeable {
+    string private _name;
+    string private _symbol;
+    uint8 private _decimals;
+    function __ERC20_init(string memory name, string memory symbol) internal initializer {
+        __Context_init_unchained();
+        __ERC20_init_unchained(name, symbol);
+    }
+    function __ERC20_init_unchained(string memory name, string memory symbol) internal initializer {
+        _name = name;
+        _symbol = symbol;
+        _decimals = 18;
+    }
+}</code></pre>
+        <p>Further reading: <a href="https://docs.openzeppelin.com/upgrades-plugins/1.x/writing-upgradeable#use-upgradeable-libraries" target="_blank" rel="noopener">Writing Upgradeable Contracts, OpenZeppelin Docs</a></p>
+
+        <h2 id="v15"><span class="phase">15</span>Avoid selfdestruct or delegatecall in proxy-based upgradeable contracts</h2>
+        <p>This will cause the logic contract to be destroyed, and all contract instances will end up delegating calls to an address without any code.</p>
+        <pre><code>/* Bad */
+contract BadLogicV1 {
+    address payable owner;
+    function kill() internal {
+        selfdestruct(owner); // msg.sender will be Proxy contract.
+    }
+}
+
+/* Better */
+contract GoodLogicV1 {
+    address payable owner;
+    // function kill() internal {
+    //     selfdestruct(owner);
+    // }
+}</code></pre>
+        <p>Further reading:</p>
+        <ul>
+          <li><a href="https://docs.openzeppelin.com/upgrades-plugins/1.x/writing-upgradeable#potentially-unsafe-operations" target="_blank" rel="noopener">Potentially unsafe operations, OpenZeppelin Docs</a></li>
+          <li><a href="https://dev.to/nvn/proxy-patterns-for-upgradeability-of-solidity-contracts-transparent-vs-uups-proxies-3ig2" target="_blank" rel="noopener">Proxy patterns for upgradeability: Transparent vs UUPS proxies</a></li>
+          <li><a href="https://solidity-by-example.org/hacks/self-destruct/" target="_blank" rel="noopener">Self destruct, Solidity by Example</a></li>
+        </ul>
+
+        <h2 id="v16"><span class="phase">16</span>State variables in proxy-based upgradeable contracts</h2>
+        <p>The declaration order/layout and type/mutability of state variables in such contracts should be preserved exactly while upgrading, to prevent critical storage layout mismatch errors.</p>
+        <pre><code>contract Before {
+    address owner; // slot 0
+    uint256 count; // slot 1
+}
+/* Bad */
+contract BadAfter {
+    uint256 count; // slot 0
+    address owner; // slot 1
+}
+/* Better */
+contract GoodAfter {
+    address owner; // slot 0
+    uint256 count; // slot 1
+}</code></pre>
+        <figure class="dgm-wrap">
+          <div class="dgm-scroll">
+            <svg class="dgm" viewBox="0 0 680 300" role="img" aria-labelledby="dgm-t dgm-d">
+              <title id="dgm-t">How storage works under delegatecall</title>
+              <desc id="dgm-d">Contract A delegatecalls setTo5 on contract B. B's code sets bar = 5, and because bar is storage slot 0 in B's layout, the write lands in slot 0 of A's storage, so A's foo becomes 5.</desc>
+              <defs>
+                <marker id="dgm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dgm-head" d="M0 0L10 5L0 10z"/></marker>
+              </defs>
+              <rect class="dgm-box" x="10" y="20" width="290" height="265" rx="12"/>
+              <text class="dgm-h" x="28" y="50">Contract A <tspan class="dgm-sub">· proxy</tspan></text>
+              <text class="dgm-code" x="28" y="84">uint public foo;</text>
+              <rect class="dgm-hot" x="22" y="98" width="200" height="26" rx="5"/>
+              <text class="dgm-code dgm-strong" x="30" y="116">B.delegatecall(setTo5)</text>
+              <text class="dgm-label" x="28" y="160">storage of A</text>
+              <rect class="dgm-slot dgm-slot--hit" x="28" y="170" width="254" height="30" rx="4"/>
+              <rect class="dgm-slot" x="28" y="204" width="254" height="30" rx="4"/>
+              <rect class="dgm-slot" x="28" y="238" width="254" height="30" rx="4"/>
+              <text class="dgm-code" x="40" y="190">slot 0</text><text class="dgm-code dgm-strong" x="110" y="190">foo = 5</text>
+              <text class="dgm-code dgm-dim" x="40" y="224">slot 1</text>
+              <text class="dgm-code dgm-dim" x="40" y="258">slot 2</text>
+
+              <rect class="dgm-box" x="380" y="20" width="290" height="265" rx="12"/>
+              <text class="dgm-h" x="398" y="50">Contract B <tspan class="dgm-sub">· logic</tspan></text>
+              <text class="dgm-code" x="398" y="84">uint public bar;  <tspan class="dgm-dim">// slot 0</tspan></text>
+              <text class="dgm-code" x="398" y="116">function setTo5() {</text>
+              <rect class="dgm-hot" x="410" y="128" width="104" height="26" rx="5"/>
+              <text class="dgm-code dgm-strong" x="418" y="146">bar = 5;</text>
+              <text class="dgm-code" x="398" y="176">}</text>
+              <text class="dgm-note" x="398" y="222">B's code runs against A's storage.</text>
+              <text class="dgm-note" x="398" y="244">bar is slot 0 in B's layout, so</text>
+              <text class="dgm-note" x="398" y="266">the write lands in A's slot 0.</text>
+
+              <path class="dgm-line" d="M224 111 H392" marker-end="url(#dgm-arrow)"/>
+              <text class="dgm-label" x="262" y="102">delegatecall</text>
+              <path class="dgm-line dgm-line--write" d="M410 141 C 340 141, 352 185, 288 185" marker-end="url(#dgm-arrow)"/>
+              <text class="dgm-label dgm-accent" x="318" y="214">writes</text>
+            </svg>
+          </div>
+          <figcaption>B's code, A's storage: a write to slot 0 in B overwrites slot 0 in A.</figcaption>
+        </figure>
+        <p>Further reading:</p>
+        <ul>
+          <li><a href="https://medium.com/coinmonks/ethernaut-lvl-16-preservation-walkthrough-how-to-inject-malicious-contracts-with-delegatecall-81e071f98a12" target="_blank" rel="noopener">Ethernaut Lvl 16 Preservation walkthrough: how to inject malicious contracts with delegatecall</a></li>
+          <li><a href="https://docs.openzeppelin.com/upgrades-plugins/1.x/writing-upgradeable#modifying-your-contracts" target="_blank" rel="noopener">Modifying your contracts, OpenZeppelin Docs</a></li>
+        </ul>
+
+        <h2 id="v17"><span class="phase">17</span>Function ID collision between proxy and implementation</h2>
+        <p>Malicious proxy contracts may exploit function ID collision to invoke unintended proxy functions instead of delegating to implementation functions. Check for function ID collisions.</p>
+        <p><code>Proxy.tgeo()</code> and <code>Contract.gsf()</code> have the same function id (<code>0x67e43e43</code>). As a result, <code>Proxy.tgeo()</code> will shadow <code>Contract.gsf()</code>. Rename the function, and avoid public functions in the proxy.</p>
+        <pre><code>contract Contract{
+    // keccak256("gsf()") → first 4 bytes = 67e43e43
+    function gsf() public {
+        // ...
+    }
+}
+/* Bad */
+contract BadProxy{
+    // keccak256("tgeo()") → first 4 bytes = 67e43e43
+    function tgeo() public {
+        // ...
+    }
+}
+/* Better */
+contract GoodProxy{
+    // keccak256("tom()") → first 4 bytes = ce266af8
+    function tom() external {
+        // ...
+    }
+}</code></pre>
+        <p>Further reading: <a href="https://forum.openzeppelin.com/t/beware-of-the-proxy-learn-how-to-exploit-function-clashing/1070" target="_blank" rel="noopener">Beware of the proxy: learn how to exploit function clashing</a></p>
+
+        <h2 id="v18"><span class="phase">18</span>Function shadowing between proxy and contract</h2>
+        <p>Shadow functions in the proxy contract prevent functions in the logic contract from being invoked.</p>
+        <p><code>BadProxy.get</code> will shadow any call to <code>get()</code>. As a result, <code>get()</code> is never executed in the logic contract and cannot be updated. Rename the function, and avoid public functions in the proxy.</p>
+        <pre><code>contract Contract{
+    function get() public {
+        // ...
+    }
+}
+/* Bad */
+contract BadProxy{
+    function get() public {
+        // ...
+    }
+}
+/* Better */
+contract GoodProxy{
+    function newGet() public {
+        // ...
+    }
+}</code></pre>
+
+        <p class="post-origin">Originally published in <a href="https://coinsbench.com/smart-contract-vulnerabilities-3-401a05e94078" target="_blank" rel="noopener">CoinsBench on Medium</a>, Feb 6, 2023.</p>
+      </div>
+    </article>
+  </main>
+
+
+  <script src="../script.js"></script>
+</body>
+</html>

@@ -1,0 +1,822 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Contract Vulnerabilities, Part 2, Bartu Bozkurt</title>
+  <meta name="description" content="Thirty more: shadowing, unchecked low-level calls, loops that DoS, missing events, zero addresses and inheritance order, each with a bad and a better example.">
+  <meta property="og:title" content="Smart Contract Vulnerabilities, Part 2">
+  <meta property="og:description" content="Thirty more: shadowing, unchecked low-level calls, loops that DoS, missing events, zero addresses and inheritance order, each with a bad and a better example.">
+  <meta property="og:image" content="https://bartubozkurt.github.io/assets/blog/smart-contract-vulns-2/banner.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://bartubozkurt35.medium.com/smart-contract-vulnerabilities-2-de08d0ac73c2">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://bartubozkurt.github.io/posts/smart-contract-vulnerabilities-2.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=Silkscreen&display=swap" rel="stylesheet">
+  <script>
+    // Set the theme before first paint so the page doesn't flash.
+    (function () {
+      var saved = localStorage.getItem('theme');
+      var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    })();
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  
+  <!-- Pull cord: drag it down to switch light and dark mode -->
+  <svg class="cord" id="cord" width="140" height="560">
+    <path class="cord-line" d=""/>
+    <g class="cord-knob" tabindex="0" role="button" aria-label="Pull the cord to switch between light and dark mode">
+      <circle class="cord-hit" cy="12" r="26"/>
+      <circle class="cord-ring" cy="2" r="3"/>
+      <path class="cord-bell" d="M-8 18 C-8 9 -4 5 0 5 C4 5 8 9 8 18 Z"/>
+      <rect class="cord-base" x="-10" y="17" width="20" height="5" rx="2.5"/>
+      <text class="cord-label" x="0" y="38" text-anchor="middle">pull</text>
+    </g>
+  </svg>
+
+  <a class="skip" href="#content">Skip to content</a>
+
+  <!-- Header: links either side of the centre -->
+  <header class="nav-wrap">
+    <nav class="nav" aria-label="Main">
+      <div class="nav-side nav-side--l">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#apps">Apps</a>
+        <a href="../index.html#web3">Web3</a>
+      </div>
+      <div class="nav-side nav-side--r">
+        <a href="../blog.html" aria-current="page">Blog</a>
+        <a class="icon-link" href="https://github.com/bartubozkurt" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+        </a>
+        <a class="icon-link" href="https://www.linkedin.com/in/bartubozkurt" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+        <a class="icon-link" href="https://x.com/bartubozkurt_" aria-label="X (Twitter)" title="X" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h4.5L20 20h-4.5z"/><path d="M4 20l6.6-7.3M20 4l-6.6 7.3"/></svg>
+        </a>
+        <a class="icon-link" href="mailto:bartubozkurtcs@gmail.com" aria-label="Email bartubozkurtcs@gmail.com" title="bartubozkurtcs@gmail.com">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
+        </a>
+        <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
+          <span class="tt-stars" aria-hidden="true"></span>
+          <span class="tt-clouds" aria-hidden="true"></span>
+          <span class="theme-knob" aria-hidden="true"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="content" class="container post">
+    <article>
+      <header class="post-head">
+        <a class="post-back" href="../blog.html">All posts</a>
+        <h1>Smart Contract Vulnerabilities, Part 2</h1>
+        <p class="post-dek">Thirty more: shadowing, unchecked low-level calls, loops that DoS, missing events, zero addresses and inheritance order, each with a bad and a better example.</p>
+        <p class="post-meta"><time datetime="2023-02-04">Feb 4, 2023</time> · 14 min read</p>
+      </header>
+
+      <figure class="post-banner">
+        <img src="../assets/blog/smart-contract-vulns-2/banner.jpg" width="1200" height="480" alt="Part 2, 30 smart contract vulnerabilities, next to a setOwner function with no zero-address check or event">
+      </figure>
+
+      <nav class="post-toc" aria-label="Vulnerabilities">
+        <ol>
+          <li><a href="#v1"><span>01</span>Deleting a mapping within a struct</a></li>
+          <li><a href="#v2"><span>02</span>Tautology or contradiction</a></li>
+          <li><a href="#v3"><span>03</span>Boolean constant</a></li>
+          <li><a href="#v4"><span>04</span>Boolean equality</a></li>
+          <li><a href="#v5"><span>05</span>State-modifying functions</a></li>
+          <li><a href="#v6"><span>06</span>Return values of low-level calls</a></li>
+          <li><a href="#v7"><span>07</span>Account existence check for low-level calls</a></li>
+          <li><a href="#v8"><span>08</span>Dangerous shadowing</a></li>
+          <li><a href="#v9"><span>09</span>Dangerous state variable shadowing</a></li>
+          <li><a href="#v10"><span>10</span>Pre-declaration usage of local variables</a></li>
+          <li><a href="#v11"><span>11</span>Costly operations inside a loop</a></li>
+          <li><a href="#v12"><span>12</span>Calls inside a loop</a></li>
+          <li><a href="#v13"><span>13</span>DoS with block gas limit</a></li>
+          <li><a href="#v14"><span>14</span>Missing events</a></li>
+          <li><a href="#v15"><span>15</span>Unindexed event parameters</a></li>
+          <li><a href="#v16"><span>16</span>Incorrect event signature in libraries</a></li>
+          <li><a href="#v17"><span>17</span>Dangerous unary expressions</a></li>
+          <li><a href="#v18"><span>18</span>Missing zero address validation</a></li>
+          <li><a href="#v19"><span>19</span>Critical address change</a></li>
+          <li><a href="#v20"><span>20</span>assert() / require() state change</a></li>
+          <li><a href="#v21"><span>21</span>Deprecated keywords</a></li>
+          <li><a href="#v22"><span>22</span>Function default visibility</a></li>
+          <li><a href="#v23"><span>23</span>Incorrect inheritance order</a></li>
+          <li><a href="#v24"><span>24</span>Missing inheritance</a></li>
+          <li><a href="#v25"><span>25</span>Insufficient gas griefing</a></li>
+          <li><a href="#v26"><span>26</span>Modifying reference type parameters</a></li>
+          <li><a href="#v27"><span>27</span>Hash collisions with multiple variable length arguments</a></li>
+          <li><a href="#v28"><span>28</span>Incorrect shift in assembly</a></li>
+          <li><a href="#v29"><span>29</span>Constant state variables</a></li>
+          <li><a href="#v30"><span>30</span>Uninitialized state/local variables</a></li>
+        </ol>
+      </nav>
+
+      <div class="prose">
+        <p class="post-series">Part 2 of 3 · <a href="smart-contract-vulnerabilities.html">Part 1</a> · <a href="smart-contract-vulnerabilities-3.html">Part 3</a></p>
+
+        <h2 id="v1"><span class="phase">01</span>Deleting a mapping within a struct</h2>
+        <p>Deleting a struct that contains a mapping will not delete the mapping contents, which may lead to unintended consequences. Use a lock mechanism instead of a deletion to disable a structure containing a mapping.</p>
+        <pre><code>/* Bad */
+contract Bad {
+    struct BalancesStruct{
+        address owner;
+        mapping(address =&gt; uint) balances;
+    }
+    mapping(address =&gt; BalancesStruct) public stackBalance;
+    function remove() internal{
+        delete stackBalance[msg.sender];
+    }
+}
+
+/* Better */
+contract Good {
+    struct BalancesStruct{
+        address owner;
+        mapping(address =&gt; uint) balances;
+        mapping(address =&gt; bool) isLocked;
+    }
+    mapping(address =&gt; BalancesStruct) public stackBalance;
+    function lock() internal{
+        stackBalance[msg.sender].isLocked = true;
+    }
+}</code></pre>
+
+        <h2 id="v2"><span class="phase">02</span>Tautology or contradiction</h2>
+        <p>Tautologies (always true) or contradictions (always false) indicate potentially flawed logic or redundant checks, e.g. <code>x &gt;= 0</code>, which is always true if <code>x</code> is a <code>uint</code>. Fix the incorrect comparison by changing the value type or the comparison.</p>
+        <pre><code>/* Bad */
+contract A {
+    function f(uint x) public {
+        // ...
+        if (x &gt;= 0) { // bad -- always true
+            // ...
+        }
+        // ...
+    }
+
+    function g(uint8 y) public returns (bool) {
+        // ...
+        return (y &lt; 512); // bad!
+        // ...
+    }
+}
+
+/*
+type(uint256).min == 0
+type(uint8).max == 255
+*/</code></pre>
+        <p><code>x</code> is a <code>uint256</code>, so <code>x &gt;= 0</code> will always be true. <code>y</code> is a <code>uint8</code>, so <code>y &lt; 512</code> will always be true.</p>
+
+        <h2 id="v3"><span class="phase">03</span>Boolean constant</h2>
+        <p>The use of Boolean constants (<code>true</code>/<code>false</code>) in code (e.g. conditionals) is indicative of flawed logic. Verify and simplify the condition.</p>
+        <pre><code>/* Bad */
+contract A {
+    function f(uint x) public {
+        // ...
+        if (false) { // bad!
+            // ...
+        }
+        // ...
+    }
+
+    function g(bool b) public returns (bool) {
+        // ...
+        return (b || true); // bad!
+        // ...
+    }
+}</code></pre>
+
+        <h2 id="v4"><span class="phase">04</span>Boolean equality</h2>
+        <p>Boolean variables can be checked within conditionals directly, without the use of equality operators to <code>true</code>/<code>false</code>. Remove the equality to the boolean constant.</p>
+        <pre><code>/* Bad */
+contract A {
+    function f(bool x) public {
+        // ...
+        if (x == true) { // bad!
+            // ...
+        }
+        // ...
+    }
+}</code></pre>
+
+        <h2 id="v5"><span class="phase">05</span>State-modifying functions</h2>
+        <p>Functions that modify state (in assembly or otherwise) but are labelled <code>constant</code>/<code>pure</code>/<code>view</code> revert in <em>solc &gt;= 0.5.0</em> (they work in prior versions) because of the use of the <code>STATICCALL</code> opcode.</p>
+        <pre><code>/* Bad */
+pragma solidity =0.4.25;
+contract Bad {
+    uint counter;
+    function get() public view returns(uint){
+        counter = counter +1;
+        return counter;
+    }
+}
+/* Better */
+pragma solidity =0.4.25;
+contract Good {
+    uint counter;
+    function get() public view returns(uint){
+        return counter;
+    }
+    function increment() public {
+        counter = counter + 1;
+    }
+}</code></pre>
+
+        <h2 id="v6"><span class="phase">06</span>Return values of low-level calls</h2>
+        <p>Ensure that return values of low-level calls (<code>call</code>/<code>callcode</code>/<code>delegatecall</code>/<code>send</code>/etc.) are checked to avoid unexpected failures.</p>
+        <p>e.g. a user can deposit funds even if the call fails.</p>
+        <pre><code>/* Bad */
+function badDeposit(uint256 amounts) public payable {
+    require(amounts == msg.value);
+    (bool success, bytes memory data)
+        = msg.sender.call{value: amounts}("");
+    balances[msg.sender] += amounts;
+}
+
+/* Better */
+function goodDeposit(uint256 amounts) public payable {
+    require(amounts == msg.value);
+    (bool success, bytes memory data)
+        = msg.sender.call{value: amounts}("");
+    require(success); // check
+    balances[msg.sender] += amounts;
+}</code></pre>
+
+        <h2 id="v7"><span class="phase">07</span>Account existence check for low-level calls</h2>
+        <p>Low-level calls <code>call</code>/<code>delegatecall</code>/<code>staticcall</code> return true even if the account called is non-existent (per EVM design). Account existence must be checked prior to calling if needed.</p>
+        <p>Avoid low-level calls. Check the call success. If the call is meant for a contract, check for code existence.</p>
+        <pre><code>/* Bad */
+function badDelegate(address _yourContract, bytes calldata _data) payable public returns (bytes memory) {
+    (bool success, bytes memory data) =  _yourContract.delegatecall(_data);
+    require(success);
+    return data;
+}
+
+/* Better */
+modifier isContract(address _addr) {
+    uint len;
+    assembly { len := extcodesize(_addr) }
+    require(len &gt; 0);
+    _;
+}
+function goodDelegate(address _yourContract, bytes calldata _data) payable public isContract(_yourContract) returns (bytes memory) {
+    (bool success, bytes memory data) =  _yourContract.delegatecall(_data);
+    require(success);
+    return data;
+}</code></pre>
+
+        <h2 id="v8"><span class="phase">08</span>Dangerous shadowing</h2>
+        <p>Local variables, state variables, functions, modifiers, or events with names that shadow (i.e. override) builtin Solidity symbols, e.g. <code>now</code>, or other declarations from the current scope are misleading and may lead to unexpected usages and behavior.</p>
+        <p>Rename the local variables, state variables, functions, modifiers, and events that shadow a builtin symbol.</p>
+        <pre><code>/* Bad */
+pragma solidity =0.4.24;
+
+contract Bad {
+    uint now; // Overshadows current time stamp.
+    function assert(bool condition) public {
+        // Overshadows built-in symbol for providing assertions.
+    }
+    function get_next_expiration(uint earlier_time) private returns (uint) {
+        return now + 259200; // References overshadowed timestamp.
+    }
+}
+
+/* Better */
+contract Good {
+    uint lastNow; // renamed, no longer shadows now
+    function doAssert(bool condition) public {
+        // renamed, no longer shadows assert
+    }
+    function get_next_expiration(uint earlier_time) private returns (uint) {
+        return now + 259200; // the real block timestamp
+    }
+}</code></pre>
+
+        <h2 id="v9"><span class="phase">09</span>Dangerous state variable shadowing</h2>
+        <p>Shadowing state variables in derived contracts may be dangerous for critical variables such as contract owner (e.g. where modifiers in base contracts check on base variables but shadowed variables are set mistakenly) and contracts incorrectly use base/shadowed variables. Do not shadow state variables.</p>
+        <pre><code>/* Bad */
+contract Bad {
+    uint n = 2;
+    uint x = 3;
+    function test1() constant returns (uint n) {
+        return n; // Will return 0
+    }
+    function test2() constant returns (uint n) {
+        n = 1;
+        return n; // Will return 1
+    }
+    function test3() constant returns (uint x) {
+        uint n = 4;
+        return n+x; // Will return 4
+    }
+}
+
+/* Better */
+contract Good {
+    uint n = 2;
+    uint x = 3;
+    function test1() constant returns (uint n_) {
+        return n_ = n; // Will return 2
+    }
+    function test2() constant returns (uint n_) {
+        n_ = 1;
+        return n_; // Will return 1
+    }
+    function test3() constant returns (uint x_) {
+        uint n = 4;
+        return x_ = x + n; // Will return 7
+    }
+}</code></pre>
+
+        <h2 id="v10"><span class="phase">10</span>Pre-declaration usage of local variables</h2>
+        <p>Usage of a variable before its declaration (either declared later or in another scope) leads to unexpected behavior in <em>solc &lt; 0.5.0</em>, but <em>solc &gt;= 0.5.0</em> implements C99-style scoping rules where variables can only be used after they have been declared, and only in the same or nested scopes.</p>
+        <p>Move all variable declarations prior to any usage of the variable, and ensure that reaching a variable declaration does not depend on some conditional if it is used unconditionally.</p>
+        <pre><code>/* Bad */
+contract Bad {
+    function f(uint z) public returns (uint) {
+        uint y = x + 9 + z; // 'z' is used pre-declaration
+        uint x = 7;
+        if (z % 2 == 0) {
+            // scope start
+            // max = 0
+            uint max = 5;
+            // max = 5
+            // ...
+            // max = 5
+            // scope finish
+        }
+        // max = 0
+        // 'max' was intended to be 5, but it was mistakenly declared in a scope and not assigned (so it is zero).
+        for (uint i = 0; i &lt; max; i++) {
+            x += 1;
+        }
+        return x;
+    }
+}
+
+/* Better */
+contract Good {
+    function f(uint z) public returns (uint) {
+        uint x = 7;
+        uint max;
+        uint y = x + 9 + z;
+        if (z % 2 == 0) {
+            max = 5;
+            // ...
+        }
+        for (uint i = 0; i &lt; max; i++) {
+            x += 1;
+        }
+        return x;
+    }
+}</code></pre>
+
+        <h2 id="v11"><span class="phase">11</span>Costly operations inside a loop</h2>
+        <p>Operations such as state variable updates (which use <code>SSTORE</code>s) inside a loop cost a lot of gas, are expensive and may lead to out-of-gas errors. Optimizations using local variables are preferred. Use a local variable to hold the loop computation result.</p>
+        <pre><code>uint loop_count = 100;
+uint state_variable=0;
+/* Bad */
+function bad() external{
+    for (uint i=0; i &lt; loop_count; i++){
+        state_variable++;   // 100 Gas
+    }
+}
+/* Better */
+
+function good() external{
+    uint local_variable = state_variable;
+    for (uint i=0; i &lt; loop_count; i++){
+        local_variable++;  // 3 Gas
+    }
+    state_variable = local_variable;
+}</code></pre>
+
+        <h2 id="v12"><span class="phase">12</span>Calls inside a loop</h2>
+        <p>Calls to external contracts inside a loop are dangerous (especially if the loop index can be user-controlled) because they could lead to DoS if one of the calls reverts or execution runs out of gas. Avoid calls within loops, and check that the loop index cannot be user-controlled or is bounded.</p>
+        <pre><code>/* Bad */
+function badRefundAll(uint index) public {
+    for(uint x; x &lt; index; x++) { // index is arbitrary value
+        require(refundAddresses[x].send(refunds[refundAddresses[x]])); // doubly bad, now a single failure on send will hold up all funds
+    }
+}
+/* Better */
+function goodRefundAll(uint index) public {
+    uint amount = refunds[refundAddresses[x]] * index;
+    require(refundAddresses[x].send(amount));
+}</code></pre>
+
+        <h2 id="v13"><span class="phase">13</span>DoS with block gas limit</h2>
+        <p>Programming patterns such as looping over arrays of unknown size may lead to DoS when the gas cost of execution exceeds the block gas limit.</p>
+        <p>If you absolutely must loop over an array of unknown size, then you should plan for it to potentially take multiple blocks, and therefore require multiple transactions.</p>
+        <pre><code>uint numElements = 0;
+uint[] array;
+/* Bad */
+function DoS(uint value,uint numbers) public {
+    // Gas DOS if number &gt; 382 more or less, it depends on actual gas limit
+    for(uint i=0;i&lt;numbers;i++) {
+        if(numElements == array.length) {
+            array.length += 1;
+        }
+        array[numElements++] = value;
+    }
+}
+/* Better */
+function clearDOS(uint value,uint numbers) public {
+    require(numbers &lt; 300,"No DOS");
+    for(uint i=0;i&lt;numbers;i++) {
+        if(numElements == array.length) {
+            array.length += 1;
+        }
+        array[numElements++] = value;
+    }
+}</code></pre>
+
+        <h2 id="v14"><span class="phase">14</span>Missing events</h2>
+        <p>Events for critical state changes (e.g. owner and other critical parameters) should be emitted for tracking this off-chain.</p>
+        <pre><code>modifier onlyAdmin {
+    if (msg.sender != owner) revert();
+    _;
+}
+/* Bad */
+function badupdateOwner(address newOwner) onlyAdmin external {
+    owner = newOwner;
+}
+
+/* Better */
+event setOwner(address indexed oldOwner,address indexed newOwner);
+function goodupdateOwner(address newOwner) onlyAdmin external {
+    emit setOwner(owner, newOwner);
+    owner = newOwner;
+}</code></pre>
+        <p><code>badupdateOwner()</code> has no event, so it is difficult to track owner changes off-chain. Emit an event for critical parameter changes.</p>
+
+        <h2 id="v15"><span class="phase">15</span>Unindexed event parameters</h2>
+        <p>Parameters of certain events are expected to be indexed (e.g. ERC20 <code>Transfer</code>/<code>Approval</code> events) so that they're included in the block's bloom filter for faster access. Failure to do so might confuse off-chain tooling looking for such indexed events.</p>
+        <pre><code>/* Bad */
+contract BadERC20 {
+    event Transfer(address from, address to, uint value);
+    event Approval(address owner, address spender, uint value);
+}
+
+/* Better */
+contract GoodERC20 {
+    event Transfer(address indexed from, address indexed to, uint value);
+    event Approval(address indexed owner, address indexed spender, uint value);
+}</code></pre>
+
+        <h2 id="v16"><span class="phase">16</span>Incorrect event signature in libraries</h2>
+        <p>Contract types used in events in libraries cause an incorrect event signature hash. Instead of using the type <code>address</code> in the hashed signature, the actual contract name was used, leading to a wrong hash in the logs. This is due to a compiler bug introduced in v0.5.0 and fixed in v0.5.8.</p>
+        <pre><code>pragma experimental ABIEncoderV2;
+library LibName {
+    struct StructName {
+        bytes32 myBytes;
+        address myAddress;
+    }
+}
+contract MyContract {
+    event Loggy(uint256 indexed myNumber, LibName.StructName myThing);
+}</code></pre>
+        <p><code>Loggy</code> has a <code>topic[0]</code> of <code>keccak256("Loggy(uint256,LibName.StructName)")</code>, but it should be <code>keccak256("Loggy(uint256,(bytes32,address))")</code>. Clearly, changing the name of the library or struct should not change the event signature if the types within the struct have not changed.</p>
+
+        <h2 id="v17"><span class="phase">17</span>Dangerous unary expressions</h2>
+        <p>Unary expressions such as <code>x =+ 1</code> are likely errors where the programmer really meant to use <code>x += 1</code>. The unary <code>+</code> operator was deprecated in <em>solc v0.5.0</em>.</p>
+        <pre><code>/* Bad */
+function badInDecrement() public {
+    numberOne =+ 1;
+    numberOne =- 1;
+}
+/* Better */
+function goodInDecrement() public {
+    numberOne += 1;
+    numberOne -= 1;
+}</code></pre>
+
+        <h2 id="v18"><span class="phase">18</span>Missing zero address validation</h2>
+        <p>Setters of address type parameters should include a zero-address check, otherwise contract functionality may become inaccessible or tokens burnt forever. Check that the address is not zero.</p>
+        <pre><code>modifier onlyAdmin {
+    if (msg.sender != owner) throw;
+    _;
+}
+/* Bad */
+function badUpdateOwner(address newOwner) onlyAdmin external {
+    owner = newOwner;
+}
+
+/* Better */
+function goodUpdateOwner(address newOwner) onlyAdmin external {
+    require(newOwner != address(0));
+    owner = newOwner;
+}</code></pre>
+
+        <h2 id="v19"><span class="phase">19</span>Critical address change</h2>
+        <p>Changing critical addresses in contracts should be a two-step process, where the first transaction (from the old/current address) registers the new address (i.e. grants ownership) and the second transaction (from the new address) replaces the old address with the new one (i.e. claims ownership). This gives an opportunity to recover from incorrect addresses mistakenly used in the first step. If not, contract functionality might become inaccessible.</p>
+        <pre><code>address owner;
+/* Bad */
+function setOwner(address newOwner) public onlyOwner {
+    owner = newOwner;
+}
+
+/* Better */
+address private _grantedOwner;
+event OwnershipGranted(address indexed grantedOwner);
+
+// 1. Registers the new address
+function grantOwnership(address newOwner) public virtual onlyOwner {
+    emit OwnershipGranted(newOwner);
+    _grantedOwner = newOwner;
+}
+// 2. Replaces the old address with the new one
+function claimOwnership() public virtual {
+    require(_grantedOwner == _msgSender(), "Ownable: caller is not the granted owner");
+    emit OwnershipTransferred(_owner, _grantedOwner);
+    _owner = _grantedOwner;
+    _grantedOwner = address(0);
+}</code></pre>
+
+        <h2 id="v20"><span class="phase">20</span>assert() / require() state change</h2>
+        <p>Invariants in <code>assert()</code> and <code>require()</code> statements should not modify the state, per best practices.</p>
+        <pre><code>/* Bad */
+contract BadError {
+    function badAssert(uint _i) public pure {
+        assert(_i &gt; 10, "Input must be greater than 10");
+    }
+    uint public num;
+    function badRequire() public view {
+        require(num == 0);
+    }
+}
+
+/* Better */
+contract GoodError {
+    function goodRequire(uint _i) public pure {
+        // Require should be used to validate conditions such as:
+        // - inputs
+        // - conditions before execution
+        // - return values from calls to other functions
+        require(_i &gt; 10, "Input must be greater than 10");
+    }
+
+    uint public num;
+    function goodAssert() public view {
+        // Assert should only be used to test for internal errors,
+        // and to check invariants.
+
+        // Here we assert that num is always equal to 0
+        // since it is impossible to update the value of num
+        assert(num == 0);
+    }
+}</code></pre>
+        <ul>
+          <li><code>require()</code> should be used for checking error conditions on inputs and return values.</li>
+          <li><code>assert()</code> should be used for invariant checking.</li>
+        </ul>
+
+        <h2 id="v21"><span class="phase">21</span>Deprecated keywords</h2>
+        <p>Use of deprecated functions/operators such as <code>block.blockhash()</code> for <code>blockhash()</code>, <code>msg.gas</code> for <code>gasleft()</code>, <code>throw</code> for <code>revert()</code>, <code>sha3()</code> for <code>keccak256()</code>, <code>callcode()</code> for <code>delegatecall()</code>, <code>suicide()</code> for <code>selfdestruct()</code>, <code>constant</code> for <code>view</code>, or <code>var</code> for the actual type name should be avoided to prevent unintended errors with newer compiler versions.</p>
+        <pre><code>/* Bad 👉 Better */
+/* var 👉 corresponding type name */
+/* throw 👉 revert() */
+/* msg.gas 👉 gasleft */
+/* constant 👉 view */
+/* sha3(...) 👉 keccak256(...) */
+/* callcode(...) 👉 delegatecall(...) */
+/* suicide(address) 👉 selfdestruct(address) */
+/* block.blockhash(uint) 👉 blockhash(uint) */</code></pre>
+
+        <h2 id="v22"><span class="phase">22</span>Function default visibility</h2>
+        <p>Functions without a visibility type specifier are <code>public</code> by default in <em>solc &lt; 0.5.0</em>. This can lead to a vulnerability where a malicious user may make unauthorized state changes. <em>solc &gt;= 0.5.0</em> requires explicit function visibility specifiers.</p>
+        <p>Functions can be specified as being <code>external</code>, <code>public</code>, <code>internal</code> or <code>private</code>. It is recommended to make a conscious decision on which visibility type is appropriate for a function. This can dramatically reduce the attack surface of a contract system.</p>
+        <pre><code>pragma solidity =0.5.0;
+/* Bad */
+function badUpdateOwner(address newOwner)/*public*/{
+    require(newOwner != address(0));
+    owner = newOwner;
+}
+/* Better */
+function goodUpdateOwner(address newOwner) internal onlyAdmin {
+    require(newOwner != address(0));
+    owner = newOwner;
+}</code></pre>
+
+        <h2 id="v23"><span class="phase">23</span>Incorrect inheritance order</h2>
+        <p>You have to list the direct base contracts in the order from "most base-like" to "most derived". Contracts inheriting from multiple contracts with identical functions should specify the correct inheritance order, i.e. more general to more specific, to avoid inheriting the incorrect function implementation.</p>
+        <pre><code>/* Bad */
+contract Base {}
+contract Second is Base {}
+contract Last is Second, Base {}
+
+/* Better */
+contract Base {}
+contract Second is Base {}
+contract Last is Base, Second {}</code></pre>
+
+        <h2 id="v24"><span class="phase">24</span>Missing inheritance</h2>
+        <p>A contract might appear (based on name or functions implemented) to inherit from another interface or abstract contract without actually doing so. Inherit from the missing interface or contract.</p>
+        <pre><code>interface ISomething {
+    function f1() external returns(uint);
+}
+
+/* Bad */
+contract Something {
+    function f1() external returns(uint){
+        return 42;
+    }
+}
+
+/* Better */
+contract Something is ISomething{
+    function f1() external returns(uint){
+        return 42;
+    }
+}</code></pre>
+
+        <h2 id="v25"><span class="phase">25</span>Insufficient gas griefing</h2>
+        <p>Transaction relayers need to be trusted to provide enough gas for the transaction to succeed.</p>
+        <pre><code>/* Bad */
+contract Relayer {
+    function relay(Target target, bytes memory _data) public returns(bool) {
+        // replay protection; do not call the same transaction twice
+        require(transactions[transactionId].executed == false, 'same transaction twice');
+        (bool success, ) = address(target).call(abi.encodeWithSignature("execute(bytes)", _data));
+        return success;
+    }
+}
+// Contract called by Relayer
+contract Target {
+    function execute(bytes memory _data) public {
+        // Execute contract code
+    }
+}
+
+/* Better */
+contract Relayer {
+    mapping (uint =&gt; Tx) transactions;
+    function relay(Target target, bytes memory _data, uint _gasLimit) public {
+        // replay protection; do not call the same transaction twice
+        require(transactions[transactionId].executed == false, 'same transaction twice');
+        (bool success, ) = address(target).call(abi.encodeWithSignature("execute(bytes,uint256)", _data, _gasLimit)); // add
+        require(success);
+    }
+}
+
+// Contract called by Relayer
+contract Target {
+    function execute(bytes memory _data, uint _gasLimit) public {
+        require(gasleft() &gt;= _gasLimit, 'not enough gas'); // add
+        // Execute contract code
+    }
+}</code></pre>
+
+        <h2 id="v26"><span class="phase">26</span>Modifying reference type parameters</h2>
+        <p>Structs/arrays/mappings passed as arguments to a function may be by value (<code>memory</code>) or reference (<code>storage</code>) as specified by the data location (optional before <em>solc 0.5.0</em>). Ensure correct usage of memory and storage in function parameters, and make all data locations explicit.</p>
+        <pre><code>/* Bad */
+contract Bad {
+    uint[2] public x; // storage
+
+    function f() public {
+        f1(x); // update x
+        f2(x); // do not update x
+        // x = [1,0]
+    }
+
+    function f1(uint[2] storage arr) internal { // by reference
+        arr[0] = 1;
+    }
+
+    function f2(uint[2] memory arr) internal { // by value
+        arr[1] = 2;
+    }
+}
+/* Better */
+contract Good {
+    uint[2] public x; // storage
+
+    function f() public {
+        f1(x); // update x
+        f2(x); // update x
+        // x = [1,2]
+    }
+
+    function f1(uint[2] storage arr) internal { // by reference
+        arr[0] = 1;
+    }
+
+    function f2(uint[2] storage arr) internal { // by reference
+        arr[1] = 2;
+    }
+}</code></pre>
+
+        <h2 id="v27"><span class="phase">27</span>Hash collisions with multiple variable length arguments</h2>
+        <p>Using <code>abi.encodePacked()</code> with multiple variable length arguments can, in certain situations, lead to a hash collision. Do not allow users access to parameters used in <code>abi.encodePacked()</code>; use fixed length arrays or use <code>abi.encode()</code>.</p>
+        <pre><code>contract AccessControl {
+    using ECDSA for bytes32;
+    mapping(address =&gt; bool) isAdmin;
+    mapping(address =&gt; bool) isRegularUser;
+    /* Bad */
+    function addUsers(address[] calldata admins, address[] calldata regularUsers, bytes calldata signature) external {
+        if (!isAdmin[msg.sender]) {
+            // Allow calls to be relayed with an admin's signature.
+            bytes32 hash = keccak256(abi.encodePacked(admins, regularUsers));
+            address signer = hash.toEthSignedMessageHash().recover(signature);
+            require(isAdmin[signer], "Only admins can add users.");
+        }
+        for (uint256 i = 0; i &lt; admins.length; i++) {
+            isAdmin[admins[i]] = true;
+        }
+        for (uint256 i = 0; i &lt; regularUsers.length; i++) {
+            isRegularUser[regularUsers[i]] = true;
+        }
+    }
+    /* Better */
+    function addUser(address user, bool admin, bytes calldata signature) external {
+        if (!isAdmin[msg.sender]) {
+            // Allow calls to be relayed with an admin's signature.
+            bytes32 hash = keccak256(abi.encodePacked(user));
+            address signer = hash.toEthSignedMessageHash().recover(signature);
+            require(isAdmin[signer], "Only admins can add users.");
+        }
+        if (admin) {
+            isAdmin[user] = true;
+        } else {
+            isRegularUser[user] = true;
+        }
+    }
+}</code></pre>
+
+        <h2 id="v28"><span class="phase">28</span>Incorrect shift in assembly</h2>
+        <p>Shift operators (<code>shl(x, y)</code>, <code>shr(x, y)</code>, <code>sar(x, y)</code>) in Solidity assembly apply the shift operation of <code>x</code> bits on <code>y</code>, and not the other way around, which may be confusing. Check if the values in a shift operation are reversed, and swap the order of parameters.</p>
+        <pre><code>/* Bad */
+// The shift statement will right-shift the constant 8 by a bits
+function bad() internal returns (uint a) {
+    assembly {
+        a := shr(a, 8)
+    }
+}
+
+/* Better */
+function good() internal returns (uint a) {
+    assembly {
+        a := shr(8, a)
+    }
+}</code></pre>
+
+        <h2 id="v29"><span class="phase">29</span>Constant state variables</h2>
+        <p>State variables that never change should be declared <code>constant</code> to save gas. Add the <code>constant</code> attribute to them.</p>
+        <pre><code>/* Bad */
+address public YOUR_LIMIT = address(0);
+
+/* Better */
+address public constant YOUR_LIMIT = address(0);  // Should be burned</code></pre>
+
+        <h2 id="v30"><span class="phase">30</span>Uninitialized state/local variables</h2>
+        <p>Uninitialized state/local variables are assigned zero values by the compiler and may cause unintended results, e.g. transferring tokens to the zero address. Explicitly initialize all state/local variables.</p>
+        <pre><code>/* Bad */
+function badwithdraw() payable public onlyOwner{
+    address to; //address(0)
+    to.transfer(this.balance);
+}
+
+/* Better */
+function goodwithdraw() payable public onlyOwner{
+    address to = 0x237C8Aea434dE4784d23d145069c6D0Bef629A19; // Give me Ether
+    to.transfer(this.balance);
+}</code></pre>
+        <p>e.g. Bob calls <code>transfer</code>. As a result, all Ether is sent to the address <code>0x0</code> and is lost.</p>
+        <pre><code>/* Bad */
+contract Uninitialized{
+    address destination;
+
+    function transfer() payable public{
+        destination.transfer(msg.value);
+    }
+}
+
+/* Better */
+contract Uninitialized{
+    address destination = 0xfee1eDA9075244bdD34cf54516F04AE5803a4eC8;
+    // there are so many way
+
+    function transfer() payable public{
+        destination.transfer(msg.value);
+    }
+}</code></pre>
+
+        <p class="post-series">Next: <a href="smart-contract-vulnerabilities-3.html">Part 3, proxies, upgrades and compiler bugs</a></p>
+        <p class="post-origin">Originally published on <a href="https://bartubozkurt35.medium.com/smart-contract-vulnerabilities-2-de08d0ac73c2" target="_blank" rel="noopener">Medium</a>, Feb 4, 2023.</p>
+      </div>
+    </article>
+  </main>
+
+
+  <script src="../script.js"></script>
+</body>
+</html>
