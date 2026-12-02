@@ -1035,6 +1035,25 @@ html.theme-fade, html.theme-fade * {
 .post-stats b { font-size: clamp(2.25rem, 6vw, 3.25rem); font-weight: 500; line-height: 1; letter-spacing: -0.03em; }
 .post-stats p + p b { color: var(--accent); }
 .post-stats span { color: var(--muted); font-size: 0.9375rem; line-height: 1.4; }
+.prose h2[id] { scroll-margin-top: 1.5rem; }
+.prose h2 .phase { display: block; margin-bottom: 0.4rem; font: 0.6875rem/1.4 var(--pixel-font); color: var(--accent); text-transform: lowercase; }
+.prose h3 { scroll-margin-top: 1.5rem; }
+.post-toc { margin-top: 2.25rem; padding: 1rem 0; border-block: 1px solid var(--line); }
+.post-toc ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.35rem 1.5rem; }
+.post-toc a { display: flex; gap: 0.75rem; align-items: baseline; color: var(--ink); text-decoration: none; font-size: 0.9375rem; }
+.post-toc a:hover { color: var(--accent); }
+.post-toc span { font: 0.625rem/1 var(--pixel-font); color: var(--muted); }
+.table-wrap { overflow-x: auto; }
+.prose table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; line-height: 1.45; }
+.prose th, .prose td { padding: 0.65rem 0.75rem 0.65rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.prose thead th { font: 0.625rem/1.4 var(--pixel-font); color: var(--muted); text-transform: lowercase; border-bottom-color: var(--ink); }
+.prose tbody th { font-weight: 600; white-space: nowrap; }
+.prose td:last-child { padding-right: 0; }
+@media (max-width: 520px) {
+  .post-toc ol { grid-template-columns: 1fr; }
+  .prose table { min-width: 34rem; }
+  .prose .table-wrap:last-child table { min-width: 0; }
+}
 
 /* ---------- Guide ---------- */
 .guide { padding: 6rem 0 0; }
