@@ -79,7 +79,7 @@
         <a class="post-back" href="../blog.html">All posts</a>
         <h1>BonqDAO Protocol Suffers $120M Loss After Oracle Hack</h1>
         <p class="post-dek">How a manipulated WALBT price oracle let an attacker mint over 100M BEUR and liquidate 33 troves on Polygon.</p>
-        <p class="post-meta"><time datetime="2023-02-03">Feb 3, 2023</time> · 2 min read</p>
+        <p class="post-meta"><time datetime="2023-02-03">Feb 3, 2023</time> · 3 min read</p>
       </header>
 
       <figure class="post-banner">
@@ -87,6 +87,8 @@
       </figure>
 
       <div class="prose">
+        <p>BonqDAO's oracle was manipulated and used to increase the price of AllianceBlock tokens. The exploiter managed to do so by changing the <code>updatePrice</code> function of the oracle in one of BonqDAO's smart contracts.</p>
+        <p>The project lost around $120 million due to the hack, which included 98.65 million BEUR tokens, worth around $108 million, and 113.8 million wrapped-ALBT (wALBT) tokens, worth around $11 million.</p>
         <p>BonqDAO was exploited, and its price oracle was manipulated to increase the WALBT price. Here is the example hack transaction: <a href="https://polygonscan.com/tx/0x31957ecc43774d19f54d9968e95c69c882468b46860f921668f2c55fadd51b19" target="_blank" rel="noopener">view on PolygonScan</a>.</p>
         <figure>
           <img src="../assets/blog/bonqdao/trace-1.jpg" width="1400" height="358" loading="lazy" alt="Transaction trace: a new contract updates the WALBT price on TellorFlex after getting approved with enough TRB staking">
@@ -103,7 +105,7 @@
         <figure>
           <img src="../assets/blog/bonqdao/trace-4.jpg" width="1400" height="198" loading="lazy" alt="Transaction trace: the actor withdraws 113.8M WALBT and 98M BEUR">
         </figure>
-        <p class="post-origin">Analysis and transaction traces via <a href="https://peckshield.com/" target="_blank" rel="noopener">PeckShield</a>. Originally published on <a href="https://bartubozkurt35.medium.com/bonqdao-protocol-suffers-120m-loss-after-oracle-hack-32e4c30975e1" target="_blank" rel="noopener">Medium</a>, Feb 3, 2023.</p>
+        <p class="post-origin">Analysis and transaction traces via <a href="https://peckshield.com/" target="_blank" rel="noopener">PeckShield</a>. Originally published on Medium as <a href="https://bartubozkurt35.medium.com/bonqdao-protocol-suffers-120m-loss-after-oracle-hack-32e4c30975e1" target="_blank" rel="noopener">BonqDAO protocol suffers $120M loss after oracle hack</a> (Feb 3, 2023) and <a href="https://bartubozkurt35.medium.com/120-million-exploit-allianceblock-token-price-manipulated-in-oracle-hack-18e5ebe15a64" target="_blank" rel="noopener">$120 Million Exploit: AllianceBlock Token Price Manipulated in Oracle Hack</a> (Mar 28, 2023).</p>
       </div>
     </article>
   </main>
