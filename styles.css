@@ -1227,3 +1227,80 @@ section.fold-section:first-of-type, #apps { margin-top: 5rem; }
   .nav-side > a:not(.icon-link) { font-size: 0.875rem; }
 }
 }
+
+/* ---------- Posts: "On this page" rail ---------- */
+.prose h2 { scroll-margin-top: 1.5rem; }
+.toc-rail, .read-bar { display: none; }
+@media (min-width: 1100px) {
+  .post.has-rail { display: grid; grid-template-columns: minmax(0, 68ch) 16rem; justify-content: space-between; column-gap: 4rem; align-items: start; }
+  .post.has-rail .post-toc { display: none; }
+  .toc-rail {
+    display: block;
+    position: sticky;
+    top: 2rem;
+    margin-top: 2.5rem;
+  }
+  .toc-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 1rem;
+    font-weight: 600;
+    font-size: 1rem;
+  }
+  .toc-pct { font: 0.6875rem/1 var(--pixel-font); color: var(--muted); font-variant-numeric: tabular-nums; }
+  .toc-scroll { max-height: calc(100vh - 7rem); overflow-y: auto; scrollbar-width: none; scroll-behavior: smooth; }
+  .toc-scroll::-webkit-scrollbar { display: none; }
+  .toc-list { position: relative; list-style: none; margin: 0; padding: 0 0 0 1.1rem; border-left: 1px solid var(--line); }
+  .toc-fill {
+    position: absolute;
+    left: -1px;
+    top: 0;
+    width: 1px;
+    height: 0;
+    background: var(--accent);
+    transition: height 0.35s cubic-bezier(0.3, 0.7, 0.2, 1);
+  }
+  .toc-list li { position: relative; }
+  .toc-list li + li { margin-top: 0.7rem; }
+  .toc-list li::before {                 /* the thick marker on the current section */
+    content: "";
+    position: absolute;
+    left: calc(-1.1rem - 2px);
+    top: 0.1rem;
+    bottom: 0.1rem;
+    width: 3px;
+    border-radius: 3px;
+    background: var(--accent);
+    opacity: 0;
+    transform: scaleY(0.4);
+    transition: opacity 0.25s ease, transform 0.3s ease;
+  }
+  .toc-list li.is-active::before { opacity: 1; transform: none; }
+  .toc-list a {
+    display: flex;
+    gap: 0.55rem;
+    align-items: baseline;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    transition: color 0.2s ease;
+  }
+  .toc-list a:hover { color: var(--ink); }
+  .toc-list li.is-active a { color: var(--ink); font-weight: 600; }
+  .toc-num { flex: none; font: 0.5625rem/1 var(--pixel-font); color: var(--muted); }
+  .toc-list li.is-active .toc-num { color: var(--accent); }
+}
+@media (max-width: 1099px) {
+  .read-bar {
+    display: block;
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 50;
+    height: 3px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+  }
+}
