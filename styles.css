@@ -1005,6 +1005,9 @@ html.theme-fade, html.theme-fade * {
 .post-row a:hover .post-title { color: var(--accent); }
 .post-title { font-size: 1.3125rem; font-weight: 500; }
 .post-meta { color: var(--muted); font-size: 0.9375rem; white-space: nowrap; }
+@media (max-width: 520px) {
+  .post-row a { flex-direction: column; gap: 0.35rem; }
+}
 
 .post article { max-width: 68ch; }
 .post-back { color: var(--muted); text-decoration: none; font-size: 0.9375rem; }
@@ -1020,6 +1023,18 @@ html.theme-fade, html.theme-fade * {
 .prose pre { background: #151a28; color: #d6dbea; padding: 1rem 1.25rem; border-radius: var(--radius-md); overflow-x: auto; }
 .prose pre code { background: none; padding: 0; font-size: 0.875rem; }
 .prose blockquote { margin: 0; padding-left: 1rem; border-left: 3px solid var(--accent); color: var(--muted); }
+.prose h3 { font: 0.75rem/1.4 var(--pixel-font); color: var(--muted); text-transform: lowercase; margin-top: 2.4em; }
+.prose h3 + figure { margin-top: 0.75rem; }
+.prose figure img { display: block; width: 100%; height: auto; border-radius: var(--radius-md); }
+.post-dek { margin-top: 1rem; font-size: clamp(1.125rem, 1.8vw, 1.3125rem); line-height: 1.5; color: var(--muted); max-width: 52ch; }
+.post-banner { margin-top: 2.25rem; }
+.prose figure, .post-banner { margin-inline: 0; }
+.post-banner img { display: block; width: 100%; height: auto; border-radius: var(--radius-md); }
+.post-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; padding: 1.25rem 0; border-block: 1px solid var(--line); }
+.post-stats p { display: grid; gap: 0.35rem; }
+.post-stats b { font-size: clamp(2.25rem, 6vw, 3.25rem); font-weight: 500; line-height: 1; letter-spacing: -0.03em; }
+.post-stats p + p b { color: var(--accent); }
+.post-stats span { color: var(--muted); font-size: 0.9375rem; line-height: 1.4; }
 
 /* ---------- Guide ---------- */
 .guide { padding: 6rem 0 0; }
