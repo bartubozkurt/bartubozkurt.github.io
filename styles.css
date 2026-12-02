@@ -1030,6 +1030,7 @@ html.theme-fade, html.theme-fade * {
 .prose h3 { font: 0.75rem/1.4 var(--pixel-font); color: var(--muted); text-transform: lowercase; margin-top: 2.4em; }
 .prose h3 + figure { margin-top: 0.75rem; }
 .prose figure img { display: block; width: 100%; height: auto; border-radius: var(--radius-md); }
+.prose figure.fig-natural img { width: auto; max-width: 100%; }
 .post-dek { margin-top: 1rem; font-size: clamp(1.125rem, 1.8vw, 1.3125rem); line-height: 1.5; color: var(--muted); max-width: 52ch; }
 .post-banner { margin-top: 2.25rem; }
 .prose figure, .post-banner { margin-inline: 0; }
@@ -1325,4 +1326,9 @@ section.fold-section:first-of-type, #apps { margin-top: 5rem; }
 .dgm-line { fill: none; stroke: var(--muted); stroke-width: 1.5; }
 .dgm-line--write { stroke: var(--accent); stroke-dasharray: 5 4; }
 .dgm-head { fill: var(--accent); }
+.dgm-q1 { fill: color-mix(in srgb, #5b8fd6 28%, transparent); }
+.dgm-q2 { fill: color-mix(in srgb, var(--accent) 30%, transparent); }
+.dgm-q3 { fill: color-mix(in srgb, #5fae7c 30%, transparent); }
+.dgm-q4 { fill: color-mix(in srgb, #c76b98 28%, transparent); }
+.dgm--short { min-width: 520px; }
 .dgm-wrap figcaption, .prose figcaption { margin-top: 0.6rem; color: var(--muted); font-size: 0.875rem; }

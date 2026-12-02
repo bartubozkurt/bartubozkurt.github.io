@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Derin Sinir Ağları için Aktivasyon Fonksiyonları ve Türleri, Bartu Bozkurt</title>
+  <meta name="description" content="Sigmoid, tanh, ReLU, Leaky ReLU, Swish ve Softmax: ne işe yaradıkları, türevleri ve hangisinin ne zaman kullanılacağı.">
+  <meta property="og:title" content="Derin Sinir Ağları için Aktivasyon Fonksiyonları ve Türleri">
+  <meta property="og:description" content="Sigmoid, tanh, ReLU, Leaky ReLU, Swish ve Softmax: ne işe yaradıkları, türevleri ve hangisinin ne zaman kullanılacağı.">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:image" content="https://bartubozkurt.github.io/assets/blog/activation-functions/cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://bartubozkurt35.medium.com/derin-sinir-a%C4%9Flar%C4%B1-i%C3%A7in-aktivasyon-fonksiyonlar%C4%B1-ve-t%C3%BCrleri-787f07c233a8">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://bartubozkurt.github.io/posts/aktivasyon-fonksiyonlari.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=Silkscreen&display=swap" rel="stylesheet">
+  <script>
+    // Set the theme before first paint so the page doesn't flash.
+    (function () {
+      var saved = localStorage.getItem('theme');
+      var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    })();
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  
+  <!-- Pull cord: drag it down to switch light and dark mode -->
+  <svg class="cord" id="cord" width="140" height="560">
+    <path class="cord-line" d=""/>
+    <g class="cord-knob" tabindex="0" role="button" aria-label="Pull the cord to switch between light and dark mode">
+      <circle class="cord-hit" cy="12" r="26"/>
+      <circle class="cord-ring" cy="2" r="3"/>
+      <path class="cord-bell" d="M-8 18 C-8 9 -4 5 0 5 C4 5 8 9 8 18 Z"/>
+      <rect class="cord-base" x="-10" y="17" width="20" height="5" rx="2.5"/>
+      <text class="cord-label" x="0" y="38" text-anchor="middle">pull</text>
+    </g>
+  </svg>
+
+  <a class="skip" href="#content">Skip to content</a>
+
+  <!-- Header: links either side of the centre -->
+  <header class="nav-wrap">
+    <nav class="nav" aria-label="Main">
+      <div class="nav-side nav-side--l">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#apps">Apps</a>
+        <a href="../index.html#web3">Web3</a>
+      </div>
+      <div class="nav-side nav-side--r">
+        <a href="../blog.html" aria-current="page">Blog</a>
+        <a class="icon-link" href="https://github.com/bartubozkurt" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+        </a>
+        <a class="icon-link" href="https://www.linkedin.com/in/bartubozkurt" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+        <a class="icon-link" href="https://x.com/bartubozkurt_" aria-label="X (Twitter)" title="X" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h4.5L20 20h-4.5z"/><path d="M4 20l6.6-7.3M20 4l-6.6 7.3"/></svg>
+        </a>
+        <a class="icon-link" href="mailto:bartubozkurtcs@gmail.com" aria-label="Email bartubozkurtcs@gmail.com" title="bartubozkurtcs@gmail.com">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
+        </a>
+        <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
+          <span class="tt-stars" aria-hidden="true"></span>
+          <span class="tt-clouds" aria-hidden="true"></span>
+          <span class="theme-knob" aria-hidden="true"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="content" class="container post">
+    <article lang="tr">
+      <header class="post-head">
+        <a class="post-back" href="../blog.html" lang="en">All posts</a>
+        <h1>Derin Sinir Ağları için Aktivasyon Fonksiyonları ve Türleri</h1>
+        <p class="post-dek">Sigmoid, tanh, ReLU, Leaky ReLU, Swish ve Softmax: ne işe yaradıkları, türevleri ve hangisinin ne zaman kullanılacağı.</p>
+        <p class="post-meta" lang="en"><time datetime="2021-09-29">Sep 29, 2021</time> · 4 min read</p>
+      </header>
+
+      <figure class="post-banner">
+        <img src="../assets/blog/activation-functions/cover.jpg" width="1200" height="480" alt="Aktivasyon fonksiyonları: mor zemin üzerinde sigmoid, tanh, ReLU ve swish eğrileri">
+      </figure>
+
+      <div class="prose">
+        <figure>
+          <img src="../assets/blog/activation-functions/01.gif" width="724" height="407" loading="lazy" alt="Girişlerin ağırlıklarla toplanıp lojistik aktivasyondan geçtiği bir nöron animasyonu">
+          <figcaption>Aktivasyon fonksiyonu (Şekil 1)</figcaption>
+        </figure>
+        <p>Bir aktivasyon fonksiyonu, yapay bir sinir ağının çok önemli bir özelliğidir; temelde nöronun aktive edilip edilmeyeceğine karar verir.</p>
+        <figure class="fig-natural">
+          <img src="../assets/blog/activation-functions/02.jpg" width="306" height="165" loading="lazy" alt="Girişler x1'den xn'e, ağırlıklar w, bias b, toplam ve aktivasyon fonksiyonu f; y = f(wᵀx + b)">
+          <figcaption>Aktivasyon fonksiyonu (Şekil 2)</figcaption>
+        </figure>
+        <p>Tüm <strong><em>x<sub>i</sub></em> girişleri</strong>, her bir bağlantıya atanan <strong><em>w<sub>i</sub></em> ağırlıklarıyla</strong> çarpılır ve <strong>bias <em>b</em></strong> ile birlikte toplanır.</p>
+
+        <h2>Sigmoid fonksiyonu</h2>
+        <figure>
+          <img src="../assets/blog/activation-functions/03.png" width="724" height="184" loading="lazy" alt="Sigmoid: f(x) = 1 / (1 + e^-x), aralık 0 ile 1, türev f(x)(1 - f(x))">
+          <figcaption>Sigmoid fonksiyonu (Şekil 3)</figcaption>
+        </figure>
+        <figure class="fig-natural">
+          <img src="../assets/blog/activation-functions/04.png" width="322" height="157" loading="lazy" alt="Sigmoid eğrisi (turuncu) ve türevi (mavi)">
+          <figcaption>Sigmoid aktivasyonu ve türevi (Şekil 4)</figcaption>
+        </figure>
+        <ul>
+          <li>En yaygın kullanılan aktivasyon fonksiyonlarından biridir; [0, 1] aralığında çıktı üretir.</li>
+          <li>Sigmoid fonksiyonu <strong>sıfır merkezli</strong> değildir. Çıktı her zaman 0 ile 1 arasında olduğundan gradyan güncellemeleri farklı yönlerde çok ileri gider ve <strong>optimizasyon zorlaşır</strong>.</li>
+          <li>Sigmoid fonksiyonunun türevi <strong>kaybolan gradyan</strong> problemi yaşar.</li>
+          <li>Hesaplama açısından ağır olduğu için yavaş yakınsar.</li>
+        </ul>
+
+        <h2>Tanh aktivasyon fonksiyonu</h2>
+        <figure>
+          <img src="../assets/blog/activation-functions/05.jpg" width="724" height="150" loading="lazy" alt="Tanh: f(x) = 2 / (1 + e^-2x) - 1, aralık -1 ile 1, türev 1 - f(x)²">
+          <figcaption>Tanh fonksiyonu (Şekil 5)</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/blog/activation-functions/06.png" width="600" height="257" loading="lazy" alt="Tanh eğrisi (turuncu) ve türevi (mavi)">
+          <figcaption>Tanh fonksiyonu ve türevi (Şekil 6)</figcaption>
+        </figure>
+        <ul>
+          <li>[-1, 1] aralığında çıktı üreten doğrusal olmayan bir fonksiyondur.</li>
+          <li>Çıktı <strong>sıfır merkezlidir</strong>.</li>
+          <li>Optimizasyon daha kolaydır.</li>
+          <li>Tanh fonksiyonunun türevi de <strong>kaybolan gradyan</strong> problemi yaşar.</li>
+          <li>Hesaplama açısından ağır olduğu için yavaş yakınsar.</li>
+        </ul>
+
+        <h2>ReLU aktivasyon fonksiyonu</h2>
+        <figure>
+          <img src="../assets/blog/activation-functions/07.png" width="724" height="145" loading="lazy" alt="ReLU: x negatifken 0, pozitifken x; türev negatifken 0, pozitifken 1">
+          <figcaption>ReLU fonksiyonu (Şekil 7)</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/blog/activation-functions/08.png" width="640" height="480" loading="lazy" alt="ReLU fonksiyonu (mavi) ve türevi (yeşil)">
+          <figcaption>ReLU fonksiyonu (mavi), ReLU'nun türevi (yeşil) (Şekil 8)</figcaption>
+        </figure>
+        <pre><code>f(x) = max(0, x)</code></pre>
+        <ul>
+          <li>Doğrultulmuş lineer birim (rectified linear unit, ReLU) doğrusal olmayan bir fonksiyondur. Negatif girdiler için 0, pozitif girdiler için x değerini alır.</li>
+          <li>ReLU kullanmanın temel avantajı: tüm nöronları aynı anda aktive etmez.</li>
+          <li>Hesaplama açısından verimlidir.</li>
+          <li>Çok hızlı yakınsar.</li>
+          <li>ReLU <strong>sıfır merkezli</strong> değildir.</li>
+          <li><strong>En büyük problemi ölü nöronlardır.</strong> Negatif girdilerde gradyan sıfır olduğu için bu nöronların ağırlıkları bir daha güncellenmez.</li>
+        </ul>
+
+        <h2>Leaky ReLU aktivasyon fonksiyonu</h2>
+        <figure>
+          <img src="../assets/blog/activation-functions/09.png" width="724" height="176" loading="lazy" alt="Leaky ReLU: x negatifken αx, pozitifken x; α = 0.01">
+          <figcaption>Leaky ReLU fonksiyonu (Şekil 9)</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/blog/activation-functions/10.png" width="582" height="532" loading="lazy" alt="Leaky ReLU (mavi) ve türevi (turuncu)">
+          <figcaption>Leaky ReLU aktivasyonu (mavi), türev (turuncu) (Şekil 10)</figcaption>
+        </figure>
+        <p><strong>Leaky ReLU</strong>, negatif bölgeye küçük bir sabit eğim eklenmiş, geliştirilmiş bir <strong>ReLU</strong> sürümünden başka bir şey değildir.</p>
+        <ul>
+          <li>Leaky ReLU, <strong>ölü nöron sorununu</strong> çözmek için tanımlanmıştır.</li>
+          <li>Negatif değerlere α ile ölçeklenen küçük bir eğim getirerek, ilgili nöronların "hayatta kalmasını" sağlar.</li>
+          <li>Geri yayılım sırasında negatif değerlere izin verir.</li>
+          <li>Hesaplaması verimli ve kolaydır.</li>
+          <li>Türevi, x &gt; 0 olduğunda 1, x &lt; 0 olduğunda α'dır (0 ile 1 arasında küçük bir sabit).</li>
+          <li><strong>Leaky ReLU, negatif girdi değerleri için tutarlı tahminler sağlamaz.</strong></li>
+        </ul>
+
+        <h2>Swish aktivasyon fonksiyonu</h2>
+        <pre><code>f(x) = x * sigmoid(β * x)</code></pre>
+        <figure>
+          <img src="../assets/blog/activation-functions/11.png" width="600" height="292" loading="lazy" alt="Swish fonksiyonu (turuncu) ve türevi (mavi)">
+          <figcaption>Swish fonksiyonu (turuncu), türevi (mavi) (Şekil 11)</figcaption>
+        </figure>
+        <ul>
+          <li>Google araştırmacıları tarafından keşfedilen bu fonksiyon, girdi ile girdinin sigmoid fonksiyonunun çarpımını çıktı olarak üretir.</li>
+          <li><strong>Swish, bir dizi zorlu veri kümesinde, daha derin modellerde ReLU'dan daha iyi çalışma eğilimindedir.</strong></li>
+          <li>Swish monoton değildir: diğer aktivasyon fonksiyonları monotondur, ancak Swish'in çıktısı girdi arttığında bile negatif bölgede düşebilir. Bu, Swish'e özgü ilginç bir özelliktir.</li>
+        </ul>
+
+        <h2>Softmax aktivasyon fonksiyonu</h2>
+        <figure class="fig-natural">
+          <img src="../assets/blog/activation-functions/12.png" width="397" height="127" loading="lazy" alt="Softmax formülü: e üzeri z_j bölü tüm k'lar için e üzeri z_k toplamı">
+          <figcaption>Softmax aktivasyon fonksiyonu (Şekil 12)</figcaption>
+        </figure>
+        <p>Çoklu sınıflandırma problemleri için kullanılan bu fonksiyon, verilen her girdinin bir sınıfa ait olma olasılığını gösteren [0, 1] arası çıktılar üretir.</p>
+        <ul>
+          <li>Örneğin <strong>üç sınıfınız varsa [A, B, C]</strong>, çıktı katmanında üç nöron olacaktır. Nöronlardan çıktıyı [2.2, 4.9, 1.75] olarak aldığınızı varsayalım. Softmax fonksiyonunu bu değerlere uygulayınca <strong>[0.06, 0.90, 0.04]</strong> sonucunu alırsınız. Bunlar, veri noktasının her sınıfa ait olma olasılığıdır. Sonuçtan, girdinin B sınıfına ait olduğunu görebiliriz.</li>
+          <li><strong>Tüm değerlerin toplamının 1 olduğunu unutmayın.</strong></li>
+        </ul>
+
+        <h2>Hangisini kullanalım?</h2>
+        <figure class="fig-natural">
+          <img src="../assets/blog/activation-functions/13.jpg" width="432" height="288" loading="lazy" alt="Step, sigmoid, ReLU, softmax, softplus, tanh, PReLU, ELU ve swish fonksiyonlarının aynı grafikte karşılaştırması">
+          <figcaption>Tüm aktivasyon fonksiyonları (Şekil 13)</figcaption>
+        </figure>
+        <p>Tek bir doğru aktivasyon fonksiyonu yoktur; her birinin kendi artıları ve eksileri vardır.</p>
+        <ul>
+          <li>Sigmoid fonksiyonları ve bunların kombinasyonları genellikle sınıflandırma problemlerinde daha iyi çalışır.</li>
+          <li>Kaybolan gradyan sorunu nedeniyle bazen sigmoid ve tanh fonksiyonlarından kaçınılır.</li>
+          <li>ReLU günümüzde yaygın olarak kullanılmaktadır.</li>
+          <li>Ağınızda ReLU nedeniyle ölü nöronlar varsa, Leaky ReLU en iyi seçimdir.</li>
+          <li>ReLU yalnızca gizli katmanlarda kullanılmalıdır.</li>
+        </ul>
+        <p class="post-origin">İlk olarak <a href="https://bartubozkurt35.medium.com/derin-sinir-a%C4%9Flar%C4%B1-i%C3%A7in-aktivasyon-fonksiyonlar%C4%B1-ve-t%C3%BCrleri-787f07c233a8" target="_blank" rel="noopener">Medium</a>'da yayımlandı, 29 Eylül 2021.</p>
+      </div>
+    </article>
+  </main>
+
+
+  <script src="../script.js"></script>
+</body>
+</html>
