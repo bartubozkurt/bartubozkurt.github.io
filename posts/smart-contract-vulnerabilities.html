@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Contract Vulnerabilities, Bartu Bozkurt</title>
+  <meta name="description" content="30 common smart contract vulnerabilities, from unlocked pragmas to reentrancy and tx.origin, each with a bad and a better example.">
+  <meta property="og:title" content="Smart Contract Vulnerabilities">
+  <meta property="og:description" content="30 common smart contract vulnerabilities, from unlocked pragmas to reentrancy and tx.origin, each with a bad and a better example.">
+  <meta property="og:image" content="https://bartubozkurt.github.io/assets/blog/smart-contract-vulns/banner.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://bartubozkurt35.medium.com/smart-contract-vulnerabilities-310cc591d05d">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://bartubozkurt.github.io/posts/smart-contract-vulnerabilities.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=Silkscreen&display=swap" rel="stylesheet">
+  <script>
+    // Set the theme before first paint so the page doesn't flash.
+    (function () {
+      var saved = localStorage.getItem('theme');
+      var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    })();
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  
+  <!-- Pull cord: drag it down to switch light and dark mode -->
+  <svg class="cord" id="cord" width="140" height="560">
+    <path class="cord-line" d=""/>
+    <g class="cord-knob" tabindex="0" role="button" aria-label="Pull the cord to switch between light and dark mode">
+      <circle class="cord-hit" cy="12" r="26"/>
+      <circle class="cord-ring" cy="2" r="3"/>
+      <path class="cord-bell" d="M-8 18 C-8 9 -4 5 0 5 C4 5 8 9 8 18 Z"/>
+      <rect class="cord-base" x="-10" y="17" width="20" height="5" rx="2.5"/>
+      <text class="cord-label" x="0" y="38" text-anchor="middle">pull</text>
+    </g>
+  </svg>
+
+  <a class="skip" href="#content">Skip to content</a>
+
+  <!-- Header: links either side of the centre -->
+  <header class="nav-wrap">
+    <nav class="nav" aria-label="Main">
+      <div class="nav-side nav-side--l">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#apps">Apps</a>
+        <a href="../index.html#web3">Web3</a>
+      </div>
+      <div class="nav-side nav-side--r">
+        <a href="../blog.html" aria-current="page">Blog</a>
+        <a class="icon-link" href="https://github.com/bartubozkurt" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+        </a>
+        <a class="icon-link" href="https://www.linkedin.com/in/bartubozkurt" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+        <a class="icon-link" href="https://x.com/bartubozkurt_" aria-label="X (Twitter)" title="X" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h4.5L20 20h-4.5z"/><path d="M4 20l6.6-7.3M20 4l-6.6 7.3"/></svg>
+        </a>
+        <a class="icon-link" href="mailto:bartubozkurtcs@gmail.com" aria-label="Email bartubozkurtcs@gmail.com" title="bartubozkurtcs@gmail.com">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
+        </a>
+        <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
+          <span class="tt-stars" aria-hidden="true"></span>
+          <span class="tt-clouds" aria-hidden="true"></span>
+          <span class="theme-knob" aria-hidden="true"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="content" class="container post">
+    <article>
+      <header class="post-head">
+        <a class="post-back" href="../blog.html">All posts</a>
+        <h1>Smart Contract Vulnerabilities</h1>
+        <p class="post-dek">30 common smart contract vulnerabilities, from unlocked pragmas to reentrancy and tx.origin, each with a bad and a better example.</p>
+        <p class="post-meta"><time datetime="2023-02-02">Feb 2, 2023</time> · 16 min read</p>
+      </header>
+
+      <figure class="post-banner">
+        <img src="../assets/blog/smart-contract-vulns/banner.jpg" width="1200" height="480" alt="30 smart contract vulnerabilities, next to a Solidity withdraw function with a reentrancy bug highlighted">
+      </figure>
+
+      <nav class="post-toc" aria-label="Vulnerabilities">
+        <ol>
+          <li><a href="#v1"><span>01</span>Solidity versions</a></li>
+          <li><a href="#v2"><span>02</span>Unlocked pragma</a></li>
+          <li><a href="#v3"><span>03</span>Multiple Solidity pragma</a></li>
+          <li><a href="#v4"><span>04</span>Incorrect access control</a></li>
+          <li><a href="#v5"><span>05</span>Unprotected withdraw function</a></li>
+          <li><a href="#v6"><span>06</span>Unprotected call to selfdestruct</a></li>
+          <li><a href="#v7"><span>07</span>Modifier side-effects</a></li>
+          <li><a href="#v8"><span>08</span>Incorrect modifier</a></li>
+          <li><a href="#v9"><span>09</span>Constructor names</a></li>
+          <li><a href="#v10"><span>10</span>Void constructor</a></li>
+          <li><a href="#v11"><span>11</span>Controlled delegatecall</a></li>
+          <li><a href="#v12"><span>12</span>Reentrancy vulnerabilities</a></li>
+          <li><a href="#v13"><span>13</span>ERC777 callbacks and reentrancy</a></li>
+          <li><a href="#v14"><span>14</span>Avoid transfer() / send() as reentrancy mitigations</a></li>
+          <li><a href="#v15"><span>15</span>Private on-chain data</a></li>
+          <li><a href="#v16"><span>16</span>Weak PRNG</a></li>
+          <li><a href="#v17"><span>17</span>Block values as time proxies</a></li>
+          <li><a href="#v18"><span>18</span>Integer overflow/underflow</a></li>
+          <li><a href="#v19"><span>19</span>Divide before multiply</a></li>
+          <li><a href="#v20"><span>20</span>Transaction order dependence</a></li>
+          <li><a href="#v21"><span>21</span>ERC20 approve() race condition</a></li>
+          <li><a href="#v22"><span>22</span>Signature malleability</a></li>
+          <li><a href="#v23"><span>23</span>ERC20 transfer() does not return boolean</a></li>
+          <li><a href="#v24"><span>24</span>Incorrect return values for ERC721 ownerOf</a></li>
+          <li><a href="#v25"><span>25</span>Unexpected Ether and this.balance</a></li>
+          <li><a href="#v26"><span>26</span>fallback vs receive()</a></li>
+          <li><a href="#v27"><span>27</span>Dangerous strict equalities</a></li>
+          <li><a href="#v28"><span>28</span>Locked Ether</a></li>
+          <li><a href="#v29"><span>29</span>Dangerous usage of tx.origin</a></li>
+          <li><a href="#v30"><span>30</span>Contract check</a></li>
+        </ol>
+      </nav>
+
+      <div class="prose">
+        <p>Smart contracts have revolutionized the way transactions are executed and agreements are enforced on blockchain networks. However, with the increasing popularity of decentralized applications and the growing number of assets being managed on the blockchain, the security of smart contracts has become a critical concern. In this series of articles, I will explore common security vulnerabilities in smart contracts and best practices for identifying and mitigating these risks. From addressing the consequences of poor coding practices to the importance of secure contract design, I will provide in-depth insights and practical solutions for securing smart contracts.</p>
+
+        <h2 id="v1"><span class="phase">01</span>Solidity versions</h2>
+        <p>Using very old versions of Solidity prevents the benefits of bug fixes and newer security checks. Using the latest versions might make contracts susceptible to undiscovered compiler bugs.</p>
+        <pre><code>/* Bad */
+pragma solidity ^0.4.25;
+
+/* Better */
+pragma solidity 0.8.17;</code></pre>
+
+        <h2 id="v2"><span class="phase">02</span>Unlocked pragma</h2>
+        <p>Contracts should be deployed with the same compiler version and flags that they have been tested with thoroughly. Locking the pragma helps to ensure that contracts do not accidentally get deployed using, for example, an outdated compiler version that might introduce bugs that affect the contract system negatively.</p>
+        <pre><code>/* Bad */
+pragma solidity ^0.8.4;
+
+/* Better */
+pragma solidity =0.8.4;</code></pre>
+
+        <h2 id="v3"><span class="phase">03</span>Multiple Solidity pragma</h2>
+        <p>It is better to use one Solidity compiler version across all contracts instead of different versions with different bugs and security checks.</p>
+        <pre><code>/* Bad */
+// Sample1.sol
+pragma solidity =0.8.4;
+// Sample2.sol
+pragma solidity =0.8.0;
+
+
+/* Better */
+// Sample1.sol
+pragma solidity =0.8.4;
+// Sample2.sol
+pragma solidity =0.8.4;</code></pre>
+
+        <h2 id="v4"><span class="phase">04</span>Incorrect access control</h2>
+        <p>Contract functions executing critical logic should have appropriate access control enforced via address checks (e.g. owner, controller etc.), typically in modifiers. Missing checks allow attackers to control critical logic.</p>
+        <pre><code>/* Bad */
+address owner;
+function setOwner() public {
+    owner = msg.sender;
+}
+
+/* Better */
+contract Buggy{
+/* 
+modifier onlyOwner() {
+   require(_owner == _msgSender(), "Ownable: caller is not the owner");
+   _;
+}
+*/
+    address owner;
+
+    function set_protected() public onlyOwner(){
+        owner = msg.sender;
+    }
+}   </code></pre>
+
+        <h2 id="v5"><span class="phase">05</span>Unprotected withdraw function</h2>
+        <p>Unprotected (<em>external</em>/<em>public</em>) function calls sending Ether/tokens to a user-controlled address may allow users to withdraw unauthorized funds.</p>
+        <pre><code>/* Bad */
+contract SendEth{
+    mapping(address =&gt; uint256) public balanceOf;
+
+    function withdraw(address user, uint256 numTokens) public {
+        require(balanceOf[user] &gt;= numTokens);
+        balanceOf[user] -= numTokens;
+        user.transfer(numTokens * 1 ether);
+    }
+}
+
+/* Better */
+contract SendEth{
+    mapping(address =&gt; uint256) public balanceOf;
+
+    function withdraw(address user, uint256 numTokens) public {
+        require(user == msg.sender); // add**
+        require(balanceOf[user] &gt;= numTokens);
+        balanceOf[user] -= numTokens;
+        user.transfer(numTokens * 1 ether);
+    }
+}</code></pre>
+
+        <h2 id="v6"><span class="phase">06</span>Unprotected call to selfdestruct</h2>
+        <p>A user/attacker can mistakenly/intentionally kill the contract. Protect access to such functions.</p>
+        <pre><code>/* Bad */
+contract Bad {
+    function badDelegate(address _yourContract, bytes calldata _data) payable public returns (bytes memory) {
+        (bool success, bytes memory data) =  _yourContract.delegatecall(_data);
+        require(success);
+        return data;
+    }
+}
+/* Vulnerability
+Anyone can destroy the Bad contract using by “selfdestruct” 
+because in the context of delegatecall, 
+msg.sender will be BadContract even the caller is anyone.
+*/
+
+/* Better */
+contract Good {
+    mapping(address =&gt; bool) whitelist; //add
+    function goodDelegate(address _yourContract, bytes calldata _data) payable public returns (bytes memory) {
+        require(whitelist[msg.sender]); //add
+        (bool success, bytes memory data) =  _yourContract.delegatecall(_data);
+        require(success);
+        return data;
+    }
+}</code></pre>
+
+        <h2 id="v7"><span class="phase">07</span>Modifier side-effects</h2>
+        <p>Modifiers should only implement checks and not make state changes and external calls, which violates the checks-effects-interactions pattern. These side-effects may go unnoticed by developers/auditors because the modifier code is typically far from the function implementation.</p>
+        <pre><code>/* Bad */
+contract BadGuy {
+    function isLove(address _addr) external returns(bool) {}
+}
+
+contract BadGirl {
+    BadGuy badguy;
+    modifier isCheck(address _addr) {
+        require(badguy.isLove(_addr));
+        _;
+    }
+    function check() isCheck(msg.sender) public {}
+}
+
+/* Better */
+contract GoodGirl {
+    mapping(address =&gt; bool) love;
+    modifier isCheck(address _addr) {
+        require(love[msg.sender],"Insufficient Love, try again");
+        _;
+    }
+    function check() isCheck(msg.sender) public {}
+}</code></pre>
+
+        <h2 id="v8"><span class="phase">08</span>Incorrect modifier</h2>
+        <p>If a modifier does not execute <code>_</code> or <code>revert</code>, the function using that modifier will return the default value, causing unexpected behavior.</p>
+        <p>e.g. If the condition in <strong>badModif</strong> is <strong>false</strong>, the execution of <strong>get()</strong> will return <code>0x0000000000000000000000000000000000000000</code> (<code>address(0)</code>).</p>
+        <pre><code>/* Bad */
+    modifier myModif(){
+        if(..){
+           _;
+        }
+    }
+    function get() myModif returns(uint){}
+
+/* Better */
+    modifier myModif(){
+        if(..){
+           _;
+        } else {
+        revert("ERROR"); // or _;
+        }
+    }
+    function get() myModif returns(uint){}</code></pre>
+
+        <h2 id="v9"><span class="phase">09</span>Constructor names</h2>
+        <p>Before <em>solc 0.4.22</em>, constructor names had to be the same name as the contract class containing it. Misnaming it wouldn't make it a constructor, which has security implications. <em>Solc 0.4.22</em> introduced the <code>constructor</code> keyword. Until <em>solc 0.5.0</em>, contracts could have both old-style and new-style constructor names, with the first defined one taking precedence over the second if both existed, which also led to security issues. <em>Solc 0.5.0</em> forced the use of the <code>constructor</code> keyword.</p>
+        <pre><code>/* Bad */
+contract A {
+    uint x;
+    constructor() public {
+        x = 0;
+    }
+    function A() public {
+        x = 1;
+    }
+    
+    function test() public returns(uint) {
+        return x;
+    }
+}
+
+/* Better */
+contract A {
+    uint x;
+    constructor() public {
+        x = 1;
+    }
+    
+    function test() public returns(uint) {
+        return x;
+    }
+}</code></pre>
+
+        <h2 id="v10"><span class="phase">10</span>Void constructor</h2>
+        <p>Calls to base contract constructors that are unimplemented lead to misplaced assumptions. Check if the constructor is implemented or remove the call if not.</p>
+        <pre><code>/* Bad */
+contract Bad{}
+contract Tom is Bad{
+    constructor() public Bad(){}
+}
+
+/* Better */
+contract Good{}
+contract Tom is Good{
+    constructor() public {} // remove the constructor call.
+}</code></pre>
+
+        <h2 id="v11"><span class="phase">11</span>Controlled delegatecall</h2>
+        <p><code>delegatecall()</code> or <code>callcode()</code> to an address controlled by the user allows execution of malicious contracts in the context of the caller's state. Ensure trusted destination addresses for such calls.</p>
+        <pre><code>/* Bad */
+contract Bad {
+    function badDelegate(address _yourContract, bytes calldata _data) payable public returns (bytes memory) {
+        (bool success, bytes memory data) =  _yourContract.delegatecall(_data);
+        require(success);
+        return data;
+    }
+}
+/* Vulnerability
+Anyone can destroy the Bad contract using by “selfdestruct” 
+because in the context of delegatecall, 
+msg.sender will be BadContract even the caller is anyone.
+*/
+
+/* Better */
+contract Good {
+    mapping(address =&gt; bool) whitelist; //add
+    function goodDelegate(address _yourContract, bytes calldata _data) payable public returns (bytes memory) {
+               require(whitelist[msg.sender]); //add
+        (bool success, bytes memory data) =  _yourContract.delegatecall(_data);
+        require(success);
+        return data;
+    }
+}</code></pre>
+
+        <h2 id="v12"><span class="phase">12</span>Reentrancy vulnerabilities</h2>
+        <p>Untrusted external contract calls could call back, leading to unexpected results such as multiple withdrawals or out-of-order events. Use the <a href="https://solidity.readthedocs.io/en/develop/security-considerations.html#use-the-checks-effects-interactions-pattern" target="_blank" rel="noopener"><strong>checks-effects-interactions pattern</strong></a> or <strong>reentrancy guards</strong>.</p>
+        <h3>Checks-effects-interactions (most importantly, in the exact order)</h3>
+        <ul>
+          <li><strong>Check.</strong> The first part is to implement a check or input validations (<em>with require or assert statements</em>) to ensure that arguments passed are valid and the function is ready to be executed.</li>
+          <li><strong>Effects.</strong> Resolve all the effects to the state of the contract. This part involves optimistically modifying the state variables to a valid state in the protocol.</li>
+          <li><strong>Interaction.</strong> The final step should include any interaction with other external contracts. This is the step that should include any external call that is being made from the function, at the very end of the function.</li>
+        </ul>
+        <pre><code>/* Bad */
+function badWithdraw(uint amounts) public {
+    require(amounts &lt;= balances[msg.sender]); // 1.CHECK
+    (bool success, bytes memory data)
+        = msg.sender.call{value: amounts}(""); // 3.INTERACTION
+    require(success);
+    balances[msg.sender] -= amounts; // 2.EFFECTS
+  }
+
+/* Better */
+function goodWithdraw(uint amounts) public {
+    require(amounts &lt;= balances[msg.sender]); // 1.CHECK
+    balances[msg.sender] -= amounts; // 2.EFFECTS
+    (bool success, bytes memory data)
+        = msg.sender.call{value: amounts}(""); // 3.INTERACTION
+    require(success); 
+  }</code></pre>
+        <pre><code>contract Guarded {
+    ...
+ 
+    bool locked = false;
+ 
+    function withdraw() external {
+        require(!locked, "Reentrant call detected!");
+        locked = true;
+        ...
+        locked = false;
+    }
+}</code></pre>
+
+        <h2 id="v13"><span class="phase">13</span>ERC777 callbacks and reentrancy</h2>
+        <p>ERC777 tokens allow arbitrary callbacks via hooks that are called during token transfers. Malicious contract addresses may cause reentrancy on such callbacks <strong>if reentrancy guards are not used.</strong></p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th></th><th>DAO hack</th><th>ERC777 hack</th></tr></thead>
+            <tbody>
+              <tr><th>Token</th><td>ETH</td><td>ERC777 token</td></tr>
+              <tr><th>Trigger</th><td>The fallback function, executed when the contract receives ETH</td><td><code>tokensReceived()</code>, executed when the contract receives the ERC777 token</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <pre><code>address token;
+mapping(address =&gt; uint) canBorrowAmount;
+/* Bad */
+function badBorrow(uint amounts) public {
+    require(amounts &lt;= canBorrowAmount[msg.sender]); // 1.CHECK
+    IERC777(token).transfer(msg.sender, amounts); // 3.INTERACTION
+    canBorrowAmount[msg.sender] -= amounts; // 2.EFFECTS
+  }
+
+/* Better */
+function goodBorrow(uint amounts) public {
+    require(amounts &lt;= canBorrowAmount[msg.sender]); // 1.CHECK
+    canBorrowAmount[msg.sender] -= amounts; // 2.EFFECTS
+    IERC777(token).transfer(msg.sender, amounts); // 3.INTERACTION
+  }</code></pre>
+
+        <h2 id="v14"><span class="phase">14</span>Avoid transfer() / send() as reentrancy mitigations</h2>
+        <p>It is said that <code>transfer()</code> and <code>send()</code> are best practice to prevent reentrancy attacks because they only forward 2300 gas, but the gas repricing of opcodes may break deployed contracts.</p>
+        <p>Now the recommendation is to use <code>call()</code> instead, without hardcoded gas limits, along with the checks-effects-interactions pattern or reentrancy guards for reentrancy protection. <code>send</code> and <code>transfer</code> do not protect from reentrancy in case of gas price changes.</p>
+        <pre><code>/* Bad */
+function badWithdraw(uint amounts) public {
+  require(amounts &lt;= balances[msg.sender]); // 1.CHECK
+  // there is no risk of reentrancy because transfer is 2300 gas
+  msg.sender.transfer(amounts); // 3.INTERACTION
+  balances[msg.sender] -= amounts; // 2.EFFECTS
+}
+
+/* Better */
+function goodWithdraw(uint amounts) public {
+    require(amounts &lt;= balances[msg.sender]); // 1.CHECK
+    balances[msg.sender] -= amounts; // 2.EFFECTS
+    (bool success, bytes memory data)
+     = msg.sender.call{value: amounts}(""); // 3.INTERACTION
+    require(success); 
+  }</code></pre>
+
+        <h2 id="v15"><span class="phase">15</span>Private on-chain data</h2>
+        <p>Marking variables <code>private</code> does not mean that they cannot be read on-chain. Private data should not be stored unencrypted in contract code or state, but instead stored encrypted or off-chain.</p>
+        <p>It is a common misconception that private type variables cannot be read. Even if your contract is not published, attackers can look at contract transactions to determine values stored in the state of the contract. For this reason, it's important that unencrypted private data is not stored in the contract code or state. Any private data should either be stored off-chain, or carefully encrypted.</p>
+        <pre><code>/* Bad */
+string private password;
+
+/* Better */
+// string private password
+// shouldn't store the password on blockchain</code></pre>
+
+        <h2 id="v16"><span class="phase">16</span>Weak PRNG</h2>
+        <p>The ability to generate random numbers is very helpful in all kinds of applications. One obvious example is gambling DApps, where a pseudo-random number generator is used to pick the winner. However, creating a strong enough source of randomness in Ethereum is very challenging. For example, use of <code>block.timestamp</code> is insecure, as a miner can choose to provide any timestamp within a few seconds and still get his block accepted by others. Use of <code>blockhash</code>, <code>block.difficulty</code> and other fields is also insecure, as they're controlled by the miner. If the stakes are high, the miner can mine lots of blocks in a short time by renting hardware, pick the block that has the required block hash for him to win, and drop all others.</p>
+        <pre><code>/* Bad */
+function getRandomNum() public view returns(uint256 randomNum_) {
+    randomNum_ = uint256(keccak256(block.blockhash(block.number - 1), now));
+  }
+
+/* Better */
+// Using VRF by Chainlink
+// https://docs.chain.link/docs/vrf/v2/examples/get-a-random-number/</code></pre>
+        <p>Further reading: <a href="https://soliditydeveloper.com/2019-06-23-randomness-blockchain" target="_blank" rel="noopener">Randomness and the Blockchain</a> · <a href="https://docs.soliditylang.org/en/v0.8.13/cheatsheet.html?highlight=blockhash#global-variables" target="_blank" rel="noopener">Cheatsheet, Solidity 0.8.13 documentation</a></p>
+
+        <h2 id="v17"><span class="phase">17</span>Block values as time proxies</h2>
+        <p><code>block.timestamp</code> and <code>block.number</code> are not good proxies (i.e. representations, not to be confused with the smart contract proxy/implementation pattern) for time because of issues with synchronization, miner manipulation and changing block times. Contracts often need access to time values to perform certain types of functionality. Values such as <code>block.timestamp</code> and <code>block.number</code> can give you a sense of the current time or a time delta; however, they are not safe to use for most purposes.</p>
+        <p>In the case of <code>block.timestamp</code>, developers often attempt to use it to trigger time-dependent events. As Ethereum is decentralized, nodes can synchronize time only to some degree. Moreover, malicious miners can alter the timestamp of their blocks, especially if they can gain advantages by doing so. However, miners can't set a timestamp smaller than the previous one (otherwise the block will be rejected), nor can they set the timestamp too far ahead in the future. Taking all of the above into consideration, developers can't rely on the preciseness of the provided timestamp.</p>
+        <p>As for <code>block.number</code>, considering the block time on Ethereum is generally about 14 seconds, it's possible to predict the time delta between blocks. However, block times are not constant and are subject to change for a variety of reasons, e.g. fork reorganisations and the difficulty bomb. Due to variable block times, <code>block.number</code> should also not be relied on for precise calculations of time.</p>
+        <p>Developers should write smart contracts with the notion that block values are not precise, and the use of them can lead to unexpected effects. Alternatively, they may make use of oracles.</p>
+        <pre><code>/* Bad */
+contract TimedCrowdsale {
+
+  event Finished();
+  event notFinished();
+
+  // Sale should finish exactly at January 1, 2019
+  function isSaleFinished() private returns (bool) {
+    return block.timestamp &gt;= 1546300800;
+  }
+
+  function run() public {
+    if (isSaleFinished()) {
+        emit Finished();
+    } else {
+        emit notFinished();
+    }
+  }
+
+}</code></pre>
+
+        <h2 id="v18"><span class="phase">18</span>Integer overflow/underflow</h2>
+        <p>An overflow/underflow happens when an arithmetic operation reaches the maximum or minimum size of a type. For instance, if a number is stored in the <code>uint8</code> type, it means that the number is stored in an 8-bit unsigned number ranging from 0 to 2⁸-1. In computer programming, an integer overflow occurs when an arithmetic operation attempts to create a numeric value that is outside of the range that can be represented with a given number of bits, either larger than the maximum or lower than the minimum representable value.</p>
+        <p><em>Solc v0.8.0</em> introduced default overflow/underflow checks for all arithmetic operations.</p>
+        <p>e.g. underflow: <code>uint256(0) - 1 = 2²⁵⁶-1</code>, overflow: <code>type(uint256).max + 1 = 0</code></p>
+        <p>It is recommended to use vetted safe math libraries for arithmetic operations consistently throughout the smart contract system.</p>
+        <pre><code>/* Bad */
+pragma solidity =0.4.11;
+contract Bad {
+  mapping(address =&gt; uint256) balances;
+  function badWithdraw(uint256 amounts) public {
+  require(amounts &lt;= balances[msg.sender]);
+  balances[msg.sender] -= amounts; 
+  (bool success, bytes memory data) = msg.sender.call{value: amounts}(""); 
+  require(success);
+  }
+}
+/* Better */
+pragma solidity =0.8.0; // only version change
+contract Good {
+  mapping(address =&gt; uint256) balances;
+  function badWithdraw(uint256 amounts) public {
+  require(amounts &lt;= balances[msg.sender]);
+  balances[msg.sender] -= amounts;
+  (bool success, bytes memory data) = msg.sender.call{value: amounts}(""); 
+  require(success);
+  }
+}</code></pre>
+
+        <h2 id="v19"><span class="phase">19</span>Divide before multiply</h2>
+        <p>Solidity's integer division truncates. Thus, performing division before multiplication can lead to precision loss.</p>
+        <pre><code>/* Bad */
+int totalValue = 275000;
+int percentage = 2;
+for (uint i = 0; i &lt; 30; i++) {
+  totalValue += totalValue * percentage / 100;
+}
+/*
+Exact value: 498124.436
+Result: 498108
+*/
+
+/* Better */
+int decimals = 4;
+int totalValue = 275000;
+int percentage = 2;
+
+totalValue = totalValue * 10**decimals;
+for (uint i = 0; i &lt; 30; i++) {
+  int AddValue = totalValue * percentage;
+  AddValue = AddValue / 100;
+  totalValue += AddValue;
+}
+totalValue = totalValue / 10**decimals;
+/*
+Exact value: 498124.436
+Result: 498124
+*/</code></pre>
+
+        <h2 id="v20"><span class="phase">20</span>Transaction order dependence</h2>
+        <p>Race conditions can be forced on specific Ethereum transactions by monitoring the mempool. For example, the classic ERC20 <code>approve()</code> change can be front-run using this method. Do not make assumptions about transaction order dependence.</p>
+        <p><strong>The best fix for the ERC20 race condition is to add a field to the inputs of approve which is the expected current value, and to have approve revert if Eve's current allowance is not what Alice indicated she was expecting.</strong></p>
+        <pre><code>address bob = 0x237C8Aea434dE4784d23d145069c6D0Bef629A19 // Give Me Ether
+IERC20 token;
+uint N = 3 ether
+uint M = 1 ether
+/* 👩 Alice, 👨 Bob */
+
+/* Bad */
+/* FROM  | 🕛  | ORDER　　 | BLOCK |  GAS    */
+/*  👩   | 0s  |   1    |   N   | 100,000 */ token.approve(bob,N); 
+/*  👩   | 20s |   2    |  N+1  | 100,000 */ token.approve(bob,M);
+/*  👨   | 21s |   3    |  N+1  | 50,000  */ token.transferFrom(bob,N); // Failed
+/*  👨   | 60s |   4    |  N+2  | 50,000  */ token.transferFrom(bob,M);
+
+/* Better */
+/* FROM  | 🕛  | ORDER　　 | BLOCK |  GAS    */
+/*  👩   | 0s  |   1    |   N   | 100,000 */ token.approve(bob,N); 
+/*  👩   | 20s |   3    |  N+1  | 100,000 */ token.approve(bob,M);
+/*  👨   | 21s |   2    |  N+1  | 500,000 */ token.transferFrom(bob,N); // Success
+/*  👨   | 60s |   4    |  N+2  | 50,000  */ token.transferFrom(bob,M);</code></pre>
+
+        <h2 id="v21"><span class="phase">21</span>ERC20 approve() race condition</h2>
+        <p>Use <code>safeIncreaseAllowance()</code> and <code>safeDecreaseAllowance()</code> from OpenZeppelin's <em>SafeERC20</em> implementation to prevent race conditions from manipulating the allowance amounts.</p>
+        <pre><code>/* Bad */
+function approve(address _spender, uint256 _value) public returns (bool success) {
+    _allowances[msg.sender][_spender] = _value;
+}
+/* Better */
+import "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
+using SafeERC20 for IERC20;
+IERC20 token;
+
+function increaseAllowance(address _spender, uint256 _value) public {
+    token.safeIncreaseAllowance(_spender, _value);
+}
+
+function decreaseAllowance(address _spender, uint256 _value) public {
+    token.safeDecreaseAllowance(_spender, _value);
+}</code></pre>
+
+        <h2 id="v22"><span class="phase">22</span>Signature malleability</h2>
+        <p>The <code>ecrecover</code> function is susceptible to signature malleability, which could lead to replay attacks. Consider using OpenZeppelin's <a href="https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/utils/cryptography/ECDSA.sol" target="_blank" rel="noopener">ECDSA library</a>.</p>
+        <pre><code>/* Bad */
+function unlock(
+  address _to,
+  uint256 _amount,
+  uint8[] _v,
+  bytes32[] _r,
+  bytes32[] _s
+)
+  external
+{
+  require(_v.length &gt;= 5);
+  bytes32 hashData = keccak256(_to, _amount);
+  for (uint i = 0; i &lt; _v.length; i++) {
+    address recAddr = ecrecover(hashData, _v[i], _r[i], _s[i]);
+    require(_isValidator(recAddr));
+  }
+  to.transfer(_amount);
+}
+/* Better */
+import "@openzeppelin/contracts/utils/cryptography/ECDSA.sol";
+function unlock(
+  address _to,
+  uint256 _amount, 
+  uint256 _nonce,
+  uint8[] _v,
+  bytes32[] _r,
+  bytes32[] _s
+)
+  external
+{
+  require(_v.length &gt;= 5);
+  require(_nonce == nonce++);
+  bytes32 hashData = keccak256(_to, _amount, _nonce);
+  for (uint i = 0; i &lt; _v.length; i++) {
+    address recAddr = ECDSA.recover(hashData, _v[i], _r[i], _s[i]);
+    require(_isValidator(recAddr));
+  }
+  to.transfer(_amount);
+}</code></pre>
+
+        <h2 id="v23"><span class="phase">23</span>ERC20 transfer() does not return boolean</h2>
+        <p>Incorrect return values for ERC20 functions. A contract compiled with Solidity &gt; 0.4.22 interacting with these functions will fail to execute them, as the return value is missing. Use OpenZeppelin's SafeERC20 wrappers.</p>
+        <pre><code>pragma solidity =0.4.22;
+/* Bad */
+contract BadERC20Token{
+    function transfer(address to, uint value) external;
+    //...
+}
+
+/* Better */
+import "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/token/ERC20/SafeERC20.sol";
+import "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/token/ERC20/IERC20.sol";
+contract GoodERC20Token {
+  using SafeERC20 for IERC20;
+  IERC20 public _token;
+    function transfer(address to, uint value) external {
+        _token.safeTransfer(to, value);
+    }
+}</code></pre>
+
+        <h2 id="v24"><span class="phase">24</span>Incorrect return values for ERC721 ownerOf</h2>
+        <p>Contracts compiled with <em>solc &gt;= 0.4.22</em> interacting with ERC721 <code>ownerOf()</code> that returns a <code>bool</code> instead of an <code>address</code> type will revert. Use OpenZeppelin's ERC721 contracts.</p>
+        <pre><code>pragma solidity =0.4.22;
+/* Bad */
+contract BadERC721Token{
+   function ownerOf(uint256 _tokenId) external view returns (bool);
+    //...
+}
+
+/* Better */
+import "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/token/ERC721/SafeERC721.sol";
+import "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/token/ERC721/IERC721.sol";
+contract GoodERC721Token {
+  using SafeERC721 for IERC721;
+  IERC721 public _token;
+    function ownerOf(uint256 _tokenId) view returns (bool) {
+        return _token.ownerOf(_tokenId);
+    }
+}</code></pre>
+
+        <h2 id="v25"><span class="phase">25</span>Unexpected Ether and this.balance</h2>
+        <p>A contract can receive Ether by 3 methods:</p>
+        <ul>
+          <li>via payable functions</li>
+          <li><code>selfdestruct()</code></li>
+          <li>a coinbase transaction, or Ether pre-sent before creation</li>
+        </ul>
+        <p>Contract logic depending on <code>this.balance</code> can therefore be manipulated.</p>
+        <pre><code>/* Bad */
+uint256 constant private targetEther = 1000 ether;
+function join() public payable {    
+    require(msg.value == 5 ether); // each play is 5 ether
+    ...doSomething;
+}
+
+function claimReward(address _to) public {
+    require(this.balance == targetEther);
+    _to.transfer(targetEther);
+}
+
+/* Vulnerable
+1. Send ether by selfdestruct
+2. the value of this.balance will never be a multiples of 5 forever...
+*/
+
+/* Better */
+uint256 constant private targetEther = 1000 ether;
+uint256 private treasury;
+function join() public payable {    
+    require(msg.value == 5 ether); // each play is 5 ether
+    treasury = treasury + 5 ether;
+    ...doSomething;
+}
+function claimReward(address _to) public {
+    require(treasury == targetEther); // don't use this.balance
+    _to.transfer(targetEther);
+}</code></pre>
+
+        <h2 id="v26"><span class="phase">26</span>fallback vs receive()</h2>
+        <p>Check that all precautions and subtleties of <em>fallback</em>/<em>receive</em> functions related to visibility, state mutability and Ether transfers have been considered.</p>
+        <ul>
+          <li><code>receive() external payable</code>: for empty calldata (and any value)</li>
+          <li><code>fallback() external payable</code>: when no other function matches (not even the receive function). Optionally payable.</li>
+        </ul>
+        <p>Further reading: <a href="https://docs.soliditylang.org/en/latest/contracts.html#fallback-function" target="_blank" rel="noopener">Solidity docs, fallback function</a> · <a href="https://blog.soliditylang.org/2020/03/26/fallback-receive-split/" target="_blank" rel="noopener">Solidity blog, the fallback/receive split</a></p>
+
+        <h2 id="v27"><span class="phase">27</span>Dangerous strict equalities</h2>
+        <p>Use of strict equalities with <strong>tokens/Ether</strong> can accidentally/maliciously cause unexpected behavior. Consider using <code>&gt;=</code> or <code>&lt;=</code> instead of <code>==</code> for such variables, depending on the contract logic.</p>
+        <pre><code>/* Bad */
+contract Bad{
+  function fund_reached() public returns(bool){
+      return this.balance == 100 ether; // strict equalities
+  }
+}
+
+/* Better */
+contract Good{
+  function fund_reached() public returns(bool){
+      return this.balance &gt;= 100 ether; // not strict equalities
+  }
+}</code></pre>
+        <p>e.g. <code>Bad</code> uses <code>fund_reached</code> to know when to stop the sale of tokens. Bad reaches 100 Ether. Bob sends 0.1 Ether. As a result, <code>fund_reached</code> is always false and the sale never ends.</p>
+
+        <h2 id="v28"><span class="phase">28</span>Locked Ether</h2>
+        <p>Contracts that accept Ether via payable functions but have no withdrawal mechanism will lock that Ether. Remove the payable attribute or add a withdraw function.</p>
+        <pre><code>/* Bad */
+contract BadVault{
+    function receive() payable public{
+    }
+}
+
+/* Better */
+contract GoodVault{
+  // add withdraw function.
+  function withdraw() public onlyOwner {
+      owner.transfer(this.balance);
+  }
+  function receive() payable public{
+  }
+}</code></pre>
+
+        <h2 id="v29"><span class="phase">29</span>Dangerous usage of tx.origin</h2>
+        <p><code>tx.origin</code>-based protection can be abused by a malicious contract if a legitimate user interacts with the malicious contract. Use <code>msg.sender</code> instead.</p>
+        <ol>
+          <li>Bob is the owner of <code>TxOrigin</code>.</li>
+          <li>Bob calls Eve's contract.</li>
+          <li>Eve's contract calls <code>TxOrigin</code> and bypasses the <code>tx.origin</code> protection.</li>
+        </ol>
+        <pre><code>address owner;
+/* Bad */
+function sendTo(address receiver, uint amount) public {
+  require(tx.origin == owner);
+  receiver.transfer(amount);
+}
+
+/* Better */
+function sendTo(address receiver, uint amount) public {
+  require(msg.sender == owner);
+  receiver.transfer(amount);
+}</code></pre>
+
+        <h2 id="v30"><span class="phase">30</span>Contract check</h2>
+        <p>Checking if a call was made from an Externally Owned Account (EOA) or a contract account is typically done using an <code>extcodesize</code> check, which may be circumvented by a contract <strong>during construction</strong>, when it does not have source code available.</p>
+        <p>Checking if <code>tx.origin == msg.sender</code> is another option (<code>tx.origin</code> can only be an EOA). Both have implications that need to be considered.</p>
+        <pre><code>/* Bad */
+modifier isNotContract(address _a){
+    uint len;
+    assembly { len := extcodesize(_a) }
+    require(len == 0);
+    _;
+}
+/* Better */
+modifier isNotContract(address _a){
+    require(tx.origin == msg.sender, "No Contract");
+    _;
+}</code></pre>
+
+        <p class="post-origin">Originally published on <a href="https://bartubozkurt35.medium.com/smart-contract-vulnerabilities-310cc591d05d" target="_blank" rel="noopener">Medium</a>, Feb 2, 2023.</p>
+      </div>
+    </article>
+  </main>
+
+
+  <script src="../script.js"></script>
+</body>
+</html>
