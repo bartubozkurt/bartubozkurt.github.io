@@ -994,19 +994,23 @@ html.theme-fade, html.theme-fade * {
 .post-list { margin-top: 3rem; border-top: 1px solid var(--line); }
 .post-list:empty { display: none; }
 .post-row a {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 1rem;
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.5rem;
   padding: 1.25rem 0.25rem;
   border-bottom: 1px solid var(--line);
   text-decoration: none;
 }
 .post-row a:hover .post-title { color: var(--accent); }
+.post-thumb { display: block; aspect-ratio: 5 / 2; overflow: hidden; border-radius: 10px; background: var(--chip); }
+.post-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
+.post-row a:hover .post-thumb img { transform: scale(1.04); }
 .post-title { font-size: 1.3125rem; font-weight: 500; }
 .post-meta { color: var(--muted); font-size: 0.9375rem; white-space: nowrap; }
 @media (max-width: 520px) {
-  .post-row a { flex-direction: column; gap: 0.35rem; }
+  .post-row a { grid-template-columns: 1fr; gap: 0.5rem; padding: 1.25rem 0; }
+  .post-thumb { margin-bottom: 0.4rem; }
 }
 
 .post article { max-width: 68ch; }
