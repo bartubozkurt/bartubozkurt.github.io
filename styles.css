@@ -657,6 +657,8 @@ html.has-cord .theme-toggle { display: none; }   /* wide screens switch theme wi
 .at { color: var(--accent); font-weight: 600; }
 .job-org { color: var(--ink); opacity: 0.72; font-size: 0.9375rem; }
 .job-meta { color: var(--muted); font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
+.job-dur { white-space: nowrap; }
+.job-tag { display: inline-block; margin-right: 0.4rem; padding: 0.1rem 0.4rem 0.15rem; border: 1px solid var(--line); border-radius: 5px; font: 0.5625rem/1.3 var(--pixel-font); color: var(--muted); vertical-align: 0.1em; }
 .live-dot {                      /* still working here */
   display: inline-block;
   width: 7px;
