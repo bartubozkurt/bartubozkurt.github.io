@@ -38,7 +38,7 @@ This is a static personal site. The home page covers background, apps and Web3 w
 
 ## Optional
 
-- [AI Reels Production Guide](https://bartuai.gumroad.com/l/ai-reels): 24-page PDF on making AI story reels with Claude and Higgsfield
+- [AI Reels Production Guide](https://bartuai.gumroad.com/l/bartu-ai-reels-2): 24-page PDF on making AI story reels with Claude and Higgsfield. Also in [Turkish](https://bartuai.gumroad.com/l/ai-reels) and [French](https://bartuai.gumroad.com/l/ai-reels-fr)
 - [GitHub](https://github.com/bartubozkurt)
 - [LinkedIn](https://www.linkedin.com/in/bartubozkurt)
 - [X](https://x.com/bartubozkurt_)
