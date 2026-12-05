@@ -1,0 +1,6 @@
+# Everything here is public. Crawlers, search engines and AI agents are welcome.
+User-agent: *
+Allow: /
+Disallow: /posts/_template.html
+
+Sitemap: https://bartubozkurt.github.io/sitemap.xml

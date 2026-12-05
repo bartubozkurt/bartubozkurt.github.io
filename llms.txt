@@ -1,0 +1,44 @@
+# Bartu Bozkurt
+
+> Software engineer and indie app maker based in Türkiye. Builds and ships consumer iOS apps (React Native, Expo, TypeScript) and SaaS products end to end, after five years of DeFi engineering and smart contract security. Writes about building apps solo, the App Store economy, and Web3 security.
+
+This is a static personal site. The home page covers background, apps and Web3 work. The blog holds long-form posts in English, plus a few older ones in Turkish (marked [tr]).
+
+## Pages
+
+- [Home](https://bartubozkurt.github.io/): About, experience, shipped apps, Web3 work and the AI reels guide
+- [Blog](https://bartubozkurt.github.io/blog.html): Every post, newest first
+
+## Apps
+
+- [Suppertime](https://suppertime.xyz/): iOS social travel app. Shows travelers who's nearby and lets them host meetups; rates cities on cost, internet and safety. Live on the App Store
+- [Mirante](https://apps.apple.com/us/app/photos-friends-map-mirante/id6803853662): iOS live map of photos no older than 24 hours, taken in the app's camera only. Live on the App Store
+- [Currency Converter Rates](https://currency-converter-rates.com/): iOS currency converter that shows one amount in 166 currencies at once, offline. Coming soon
+- [mark-it](https://mark-it.app/): Web SaaS that collects X, LinkedIn and Reddit bookmarks into one library, with folders, highlights, notes and an MCP connection for Claude and Cursor
+
+## Blog posts
+
+- [How Cooked Are We as Mobile Developers?](https://bartubozkurt.github.io/posts/how-cooked-are-we-as-mobile-developers.html): AI made building apps cheap for everyone. It didn't make users, attention or distribution any cheaper. (2026-12-05)
+- [The Solo iOS App Founder Playbook: 10 Phases](https://bartubozkurt.github.io/posts/solo-ios-app-founder-playbook.html): From picking a category to paid acquisition and retention, in the order a solo founder actually runs into it. (2026-12-02)
+- [28% of the Phones, 70% of the Money](https://bartubozkurt.github.io/posts/28-percent-of-phones-70-percent-of-money.html): The most important number in mobile isn't market share. It's the gap between market share and revenue, and it has never closed. (2026-12-02)
+- ["Europe" Is Not a Market](https://bartubozkurt.github.io/posts/europe-is-not-a-market.html): Denmark is 63% iPhone. Spain is 27%. Anyone who says "we're launching in the EU" has not yet made a decision. (2026-12-02)
+- [Synthetic Data](https://bartubozkurt.github.io/posts/synthetic-data.html): Why AI and ML teams generate data instead of collecting it, where it helps (bias, fraud detection, finance), and how it is made. (2024-11-23)
+- [Raydium Protocol Exploit Analysis: $5.5 Million Hacked](https://bartubozkurt.github.io/posts/raydium-exploit-analysis.html): A trojan leaked the owner key, and withdrawPnl() drained Raydium's liquidity pools of about $5.5M. (2023-03-28)
+- [Smart Contract Vulnerabilities, Part 3](https://bartubozkurt.github.io/posts/smart-contract-vulnerabilities-3.html): Proxy-based upgradeable contracts, ABIEncoderV2 compiler bugs and code hygiene: 18 issues, each with a bad and a better example. (2023-02-06)
+- [Smart Contract Vulnerabilities, Part 2](https://bartubozkurt.github.io/posts/smart-contract-vulnerabilities-2.html): Thirty more: shadowing, unchecked low-level calls, loops that DoS, missing events, zero addresses and inheritance order, each with a bad and a better example. (2023-02-04)
+- [BonqDAO Protocol Suffers $120M Loss After Oracle Hack](https://bartubozkurt.github.io/posts/bonqdao-oracle-hack.html): How a manipulated WALBT price oracle let an attacker mint over 100M BEUR and liquidate 33 troves on Polygon. (2023-02-03)
+- [Smart Contract Vulnerabilities](https://bartubozkurt.github.io/posts/smart-contract-vulnerabilities.html): 30 common smart contract vulnerabilities, from unlocked pragmas to reentrancy and tx.origin, each with a bad and a better example. (2023-02-02)
+- [What Is Front Running?](https://bartubozkurt.github.io/posts/what-is-front-running.html): How miners, node operators and bots watch the mempool to get their trade in just before yours, and how to protect yourself. (2022-10-22)
+- [Billions of Luna Minted as Supply Grows 20-Fold in Four Days](https://bartubozkurt.github.io/posts/luna-supply-20x-in-four-days.html): Why UST losing its peg sent Luna's supply from 346 million to 7.1 billion while the price fell from $63 to under $0.10. (2022-05-13)
+- [What Is Proof-of-Stake (PoS)?](https://bartubozkurt.github.io/posts/what-is-proof-of-stake.html): How Ethereum validators stake 32 ETH, get picked at random to propose blocks, and attest to the rest, with no mining race. (2022-04-23)
+- [Simetrik ve Asimetrik Anahtar Şifreleme](https://bartubozkurt.github.io/posts/simetrik-ve-asimetrik-sifreleme.html): Tek bir paylaşılan anahtar mı, public ve private anahtar çifti mi: iki yöntemin nasıl çalıştığı, artıları, eksileri ve popüler algoritmaları. (2021-10-26)
+- [CNN (Convolutional Neural Networks) Nedir?](https://bartubozkurt.github.io/posts/cnn-nedir.html): Evrişim, filtreler, stride, padding ve pooling: bir görselin CNN katmanlarından geçerken neye dönüştüğü, adım adım. (2021-09-30)
+- [Derin Sinir Ağları için Aktivasyon Fonksiyonları ve Türleri](https://bartubozkurt.github.io/posts/aktivasyon-fonksiyonlari.html): Sigmoid, tanh, ReLU, Leaky ReLU, Swish ve Softmax: ne işe yaradıkları, türevleri ve hangisinin ne zaman kullanılacağı. (2021-09-29)
+- [Bilgisayar Görüntüleri Nasıl Anlıyor?](https://bartubozkurt.github.io/posts/bilgisayar-goruntuleri-nasil-anliyor.html): Pikseller, RGB kanalları ve bitler: bir bilgisayarın bir fotoğrafı neden 0 ile 1'lerden ibaret gördüğü ve RGB değerlerinin neden 0 ile 255 arasında olduğu. (2021-09-09)
+
+## Optional
+
+- [AI Reels Production Guide](https://bartuai.gumroad.com/l/ai-reels): 24-page PDF on making AI story reels with Claude and Higgsfield
+- [GitHub](https://github.com/bartubozkurt)
+- [LinkedIn](https://www.linkedin.com/in/bartubozkurt)
+- [X](https://x.com/bartubozkurt_)

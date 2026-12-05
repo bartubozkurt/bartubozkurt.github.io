@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How Cooked Are We as Mobile Developers?, Bartu Bozkurt</title>
+  <meta name="description" content="AI made building apps cheap for everyone. It didn&#39;t make users, attention or distribution any cheaper.">
+  <meta property="og:title" content="How Cooked Are We as Mobile Developers?">
+  <meta property="og:description" content="AI made building apps cheap for everyone. It didn&#39;t make users, attention or distribution any cheaper.">
+  <meta property="og:image" content="https://bartubozkurt.github.io/assets/blog/mobile-cooked/banner.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://bartubozkurt.github.io/posts/how-cooked-are-we-as-mobile-developers.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=Silkscreen&display=swap" rel="stylesheet">
+  <script>
+    // Set the theme before first paint so the page doesn't flash.
+    (function () {
+      var saved = localStorage.getItem('theme');
+      var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    })();
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+  <script
+    src="https://cdn.databuddy.cc/databuddy.js"
+    data-client-id="4a8c6001-1df5-4c4a-a3b1-4eff10e15591"
+    data-track-outgoing-links="true"
+    data-track-web-vitals="true"
+    data-track-errors="true"
+    crossorigin="anonymous"
+    async
+  ></script>
+  <script
+    src="https://cdn.databuddy.cc/replay.js"
+    data-client-id="4a8c6001-1df5-4c4a-a3b1-4eff10e15591"
+    crossorigin="anonymous"
+    async
+  ></script>
+</head>
+<body>
+  
+  <!-- Pull cord: drag it down to switch light and dark mode -->
+  <svg class="cord" id="cord" width="140" height="560">
+    <path class="cord-line" d=""/>
+    <g class="cord-knob" tabindex="0" role="button" aria-label="Pull the cord to switch between light and dark mode">
+      <circle class="cord-hit" cy="12" r="26"/>
+      <circle class="cord-ring" cy="2" r="3"/>
+      <path class="cord-bell" d="M-8 18 C-8 9 -4 5 0 5 C4 5 8 9 8 18 Z"/>
+      <rect class="cord-base" x="-10" y="17" width="20" height="5" rx="2.5"/>
+      <text class="cord-label" x="0" y="38" text-anchor="middle">pull</text>
+    </g>
+  </svg>
+
+  <a class="skip" href="#content">Skip to content</a>
+
+  <!-- Header: links either side of the centre -->
+  <header class="nav-wrap">
+    <nav class="nav" aria-label="Main">
+      <div class="nav-side nav-side--l">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#apps">Apps</a>
+        <a href="../index.html#web3">Web3</a>
+      </div>
+      <div class="nav-side nav-side--r">
+        <a href="../blog.html" aria-current="page">Blog</a>
+        <a class="icon-link" href="https://github.com/bartubozkurt" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+        </a>
+        <a class="icon-link" href="https://www.linkedin.com/in/bartubozkurt" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+        <a class="icon-link" href="https://x.com/bartubozkurt_" aria-label="X (Twitter)" title="X" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h4.5L20 20h-4.5z"/><path d="M4 20l6.6-7.3M20 4l-6.6 7.3"/></svg>
+        </a>
+        <a class="icon-link" href="mailto:bartubozkurtcs@gmail.com" aria-label="Email bartubozkurtcs@gmail.com" title="bartubozkurtcs@gmail.com">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
+        </a>
+        <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
+          <span class="tt-stars" aria-hidden="true"></span>
+          <span class="tt-clouds" aria-hidden="true"></span>
+          <span class="theme-knob" aria-hidden="true"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="content" class="container post">
+    <article>
+      <header class="post-head">
+        <a class="post-back" href="../blog.html">All posts</a>
+        <h1>How Cooked Are We as Mobile Developers?</h1>
+        <p class="post-dek">AI made building apps cheap for everyone. It didn't make users, attention or distribution any cheaper.</p>
+        <p class="post-meta"><time datetime="2026-12-05">Dec 5, 2026</time> · 5 min read</p>
+      </header>
+
+      <figure class="post-banner">
+        <img src="../assets/blog/mobile-cooked/banner.jpg" width="1200" height="480" alt="A smartphone packed with app icons sizzling in a frying pan, steam rising">
+      </figure>
+
+      <div class="prose">
+        <p>I've shipped three iOS apps as an independent developer, and lately I've been asking myself whether we're entering the best or worst era to build mobile apps.</p>
+        <p>Probably both.</p>
+        <p>In 2022, around 2,000 new subscription apps were launching every month. By January 2026, that number had crossed 14,700.</p>
+
+        <figure class="fig-chart">
+          <figcaption><b>New subscription apps launched per month</b>Seven times the launches in four years.</figcaption>
+          <div class="hbars" role="img" aria-label="New subscription apps per month: about 2,000 in 2022, 14,700 in January 2026">
+            <div class="hbar" aria-hidden="true">
+              <span>2022</span>
+              <span class="hbar-track"><span class="hbar-fill" style="--p: 0.136" title="2022: about 2,000 new subscription apps a month"></span><span class="hbar-val">~2,000</span></span>
+            </div>
+            <div class="hbar" aria-hidden="true">
+              <span>Jan 2026</span>
+              <span class="hbar-track"><span class="hbar-fill" style="--p: 1" title="January 2026: 14,700 new subscription apps"></span><span class="hbar-val">14,700<small>7.4×</small></span></span>
+            </div>
+          </div>
+          <p class="fig-src">Source: RevenueCat, State of Subscription Apps 2026</p>
+        </figure>
+
+        <p>And roughly 77% of those new launches are happening on iOS.</p>
+        <p>We're all fighting for the same screen space.</p>
+
+        <h2>The barrier to entry is disappearing</h2>
+        <p>A few years ago, building a production-ready mobile app required months of learning, development and debugging.</p>
+        <p>Today, someone with Claude, Cursor, Expo and a decent understanding of prompting can ship an MVP over a weekend.</p>
+        <p>As a developer, I love this.</p>
+        <p>As an app founder, it scares me a little.</p>
+        <p>Because the same tools that make me 10x more productive are available to everyone competing with me.</p>
+
+        <h2>The App Store is getting crowded</h2>
+        <p>Open X and you'll see someone launching a new app almost every hour.</p>
+        <p>Another habit tracker.<br>Another calorie counter.<br>Another AI photo editor.<br>Another productivity app.</p>
+        <p>Meanwhile, users still have 24 hours in a day. Their attention hasn't increased 7x. Neither has their willingness to pay for subscriptions.</p>
+        <p>We're increasing the supply of software without necessarily increasing the demand for it.</p>
+        <p>According to RevenueCat's 2026 report, apps launched before 2020 still capture around 69% of subscription revenue.</p>
+
+        <figure class="fig-chart">
+          <figcaption><b>Who gets the subscription money</b>Share of subscription revenue, by the year an app launched.</figcaption>
+          <div class="segbar" role="img" aria-label="Apps launched before 2020 take about 69% of subscription revenue; apps launched in 2020 or later take about 31%">
+            <span class="seg c1" style="--p: 0.69" title="Launched before 2020: ~69% of revenue" aria-hidden="true"><b>69%</b><i></i></span>
+            <span class="seg c2" style="--p: 0.31" title="Launched 2020 or later: ~31% of revenue" aria-hidden="true"><b>31%</b><i></i></span>
+          </div>
+          <div class="fig-legend" aria-hidden="true"><span class="c1">Launched before 2020</span><span class="c2">Launched 2020 or later</span></div>
+          <p class="fig-src">Source: RevenueCat, State of Subscription Apps 2026. The 31% is the remainder.</p>
+        </figure>
+
+        <p>More apps are entering the market, but established players are still capturing most of the money.</p>
+
+        <h2>Distribution is becoming the real bottleneck</h2>
+        <p>We used to spend months building an app and a few days figuring out how to market it.</p>
+        <p>I suspect that ratio is going to reverse.</p>
+
+        <figure class="fig-chart">
+          <figcaption><b>Where an indie app's time goes</b>Building versus getting it in front of people. Illustrative, not measured.</figcaption>
+          <div class="hbars" role="img" aria-label="Then: months of building, then days of marketing. Now: a week of building, then months finding traction.">
+            <div class="hbar hbar--stack" aria-hidden="true">
+              <span>Then</span>
+              <span class="segbar"><span class="seg c1" style="--p: 0.86"><b>Months <span>building</span></b><i></i></span><span class="seg c2" style="--p: 0.14"><b>Days</b><i></i></span></span>
+            </div>
+            <div class="hbar hbar--stack" aria-hidden="true">
+              <span>Now</span>
+              <span class="segbar"><span class="seg c1" style="--p: 0.14"><b>A week</b><i></i></span><span class="seg c2" style="--p: 0.86"><b>Months <span>finding traction</span></b><i></i></span></span>
+            </div>
+          </div>
+          <div class="fig-legend" aria-hidden="true"><span class="c1">Building</span><span class="c2">Marketing &amp; distribution</span></div>
+        </figure>
+
+        <p>A week to build.<br>Months to get meaningful traction.</p>
+        <p>You can build a beautiful app with great onboarding, smooth animations and a perfectly optimized backend.</p>
+        <p>And still get 12 downloads.</p>
+        <p>The App Store doesn't owe you users just because you shipped something.</p>
+
+        <h2>Being a good developer isn't enough anymore</h2>
+        <p>As indie developers, we're increasingly expected to understand:</p>
+        <ul>
+          <li>App Store Optimization (ASO)</li>
+          <li>Short-form content</li>
+          <li>User psychology</li>
+          <li>Paid acquisition</li>
+          <li>Subscription pricing</li>
+          <li>Retention</li>
+          <li>Branding</li>
+          <li>Community building</li>
+        </ul>
+        <p>Writing code is becoming a smaller part of running an app business.</p>
+        <p>And for those of us who started building apps because we genuinely enjoy engineering, that's a slightly uncomfortable reality.</p>
+
+        <h2>Your app is not your moat</h2>
+        <p>Imagine spending three months building an app, only to see someone replicate its core functionality in a weekend.</p>
+        <p>That's becoming increasingly realistic.</p>
+        <p>Features are easier to copy. Development costs are falling. Technical barriers are disappearing.</p>
+        <p>But a loyal community, a recognizable brand and a reliable distribution channel are much harder to replicate.</p>
+        <blockquote>Maybe we've been spending too much time protecting our code and not enough time building things that actually make our businesses defensible.</blockquote>
+
+        <h2>The subscription problem</h2>
+        <p>Every app wants $9.99 a month.</p>
+
+        <figure class="receipt" aria-label="Four subscriptions at $9.99 each: $39.96 a month, $479.52 a year">
+          <p class="receipt-head">monthly subscriptions</p>
+          <ul>
+            <li><span>Fitness app</span>$9.99</li>
+            <li><span>Productivity app</span>$9.99</li>
+            <li><span>Photo editor</span>$9.99</li>
+            <li><span>Language learning app</span>$9.99</li>
+          </ul>
+          <p class="receipt-total">Every month <b>$39.96</b></p>
+          <p class="receipt-year">$479.52 a year, before anyone cancels</p>
+        </figure>
+
+        <p>Your fitness app.<br>Your productivity app.<br>Your photo editor.<br>Your language learning app.</p>
+        <p>As developers, we want recurring revenue.</p>
+        <p>As users, we're tired of recurring expenses.</p>
+        <p>We're competing not only against apps in our own category but against every other subscription asking for a piece of someone's monthly budget.</p>
+        <p>Building another subscription app doesn't automatically mean building another sustainable business.</p>
+
+        <h2>So, are we cooked?</h2>
+        <p>I don't think mobile development is dying.</p>
+        <p>But the strategy of building something generic, publishing it and hoping the App Store brings users is becoming increasingly difficult to justify.</p>
+        <p>I still believe there are opportunities in:</p>
+        <ul>
+          <li>Underserved niches</li>
+          <li>Localized products</li>
+          <li>Community-driven apps</li>
+          <li>Products with built-in distribution</li>
+          <li>Problems that founders personally understand</li>
+        </ul>
+        <p>I'm not going to stop building apps.</p>
+        <p>But I'm starting to question whether my next competitive advantage will come from writing better code or understanding people better.</p>
+        <p><strong>AI democratized app development, not distribution.</strong></p>
+        <p>And in 2027, knowing how to build an app might be the least interesting thing about being an app founder.</p>
+
+        <h2>Sources</h2>
+        <ul>
+          <li><a href="https://www.revenuecat.com/state-of-subscription-apps/" target="_blank" rel="noopener">RevenueCat, State of Subscription Apps 2026</a></li>
+          <li><a href="https://www.apple.com/legal/app-store/transparency/" target="_blank" rel="noopener">Apple, App Store Transparency Report</a></li>
+        </ul>
+      </div>
+    </article>
+  </main>
+
+  </main>
+
+
+  <script src="../script.js"></script>
+</body>
+</html>

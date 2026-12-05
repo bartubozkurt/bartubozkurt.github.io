@@ -1042,6 +1042,47 @@ html.theme-fade, html.theme-fade * {
 .post-stats b { font-size: clamp(2.25rem, 6vw, 3.25rem); font-weight: 500; line-height: 1; letter-spacing: -0.03em; }
 .post-stats p + p b { color: var(--accent); }
 .post-stats span { color: var(--muted); font-size: 0.9375rem; line-height: 1.4; }
+
+/* In-post charts: plain HTML bars, so labels stay readable at any width */
+.fig-chart { --viz-1: #2f6d9e; --viz-2: #c9552a; padding: 1.25rem 0; border-block: 1px solid var(--line); }
+:root[data-theme="dark"] .fig-chart { --viz-1: #5f9ad0; --viz-2: #d96a36; }
+.fig-chart figcaption { color: var(--muted); font-size: 0.9375rem; line-height: 1.45; margin-bottom: 1.1rem; }
+.fig-chart figcaption b { display: block; color: var(--ink); font-size: 1rem; font-weight: 600; }
+.fig-src { margin-top: 0.9rem; color: var(--muted); font-size: 0.8125rem; line-height: 1.4; }
+.hbars { display: grid; gap: 0.9rem; }
+.hbar { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); align-items: center; gap: 0.75rem; font-size: 0.9375rem; }
+.hbar > span:first-child { color: var(--muted); }
+.hbar-track { display: flex; align-items: center; gap: 0.6rem; }
+.hbar-fill { flex: 0 0 calc((100% - 7rem) * var(--p)); height: 24px; border-radius: 0 4px 4px 0; background: var(--viz-2); transition: opacity 0.15s; }
+.hbar-fill:hover, .seg:hover { opacity: 0.8; }
+.hbar-val { font-weight: 600; white-space: nowrap; }
+.hbar-val small { margin-left: 0.4rem; color: var(--accent); font-size: 0.8125rem; font-weight: 600; }
+.segbar { display: flex; gap: 2px; }
+.segbar .seg { display: flex; flex-direction: column; gap: 0.4rem; flex: 0 0 calc((100% - 2px) * var(--p)); min-width: 0; }
+.seg i { display: block; height: 24px; background: var(--c); }
+.seg:first-child i { border-radius: 4px 0 0 4px; }
+.seg:last-child i { border-radius: 0 4px 4px 0; }
+.seg b { font-size: 0.9375rem; font-weight: 600; white-space: nowrap; }
+.seg b span { color: var(--muted); font-weight: 400; }
+.seg:last-child b { display: flex; justify-content: flex-end; gap: 0.25em; }   /* overflows leftward, never off the edge */
+.hbar .segbar { min-width: 0; }
+.hbar--stack { align-items: end; }
+.hbar--stack > span:first-child { line-height: 24px; }
+.fig-legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; margin-top: 1rem; color: var(--muted); font-size: 0.875rem; }
+.fig-legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 0.45rem; border-radius: 2px; background: var(--c); }
+.c1 { --c: var(--viz-1); }
+.c2 { --c: var(--viz-2); }
+@media (forced-colors: active) { .hbar-fill, .seg i, .fig-legend span::before { forced-color-adjust: none; } }
+
+/* A receipt: what four "small" subscriptions add up to */
+.prose .receipt { max-width: 22rem; margin-inline: auto; padding: 1.4rem 1.5rem 1.2rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); font-size: 0.9375rem; box-shadow: 0 10px 24px -18px rgba(27, 50, 68, 0.5); }
+.receipt-head { font: 0.6875rem/1.4 var(--pixel-font); color: var(--muted); text-align: center; text-transform: lowercase; }
+.receipt ul { list-style: none; margin: 1rem 0 0; padding: 0.8rem 0 0; border-top: 1px dashed var(--line); display: grid; gap: 0.45rem; }
+.receipt li, .receipt-total { display: flex; justify-content: space-between; gap: 1rem; }
+.receipt li span { color: var(--muted); }
+.receipt-total { margin-top: 0.9rem; padding-top: 0.8rem; border-top: 1px dashed var(--line); font-weight: 600; }
+.receipt-total b { color: var(--accent); }
+.receipt-year { margin-top: 0.35rem; color: var(--muted); font-size: 0.8125rem; text-align: right; }
 .prose h2[id] { scroll-margin-top: 1.5rem; }
 .prose h2 .phase { display: block; margin-bottom: 0.4rem; font: 0.6875rem/1.4 var(--pixel-font); color: var(--accent); text-transform: lowercase; }
 .prose h3 { scroll-margin-top: 1.5rem; }
