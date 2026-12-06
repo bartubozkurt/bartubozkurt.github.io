@@ -45,10 +45,12 @@
   <header class="container narrow site-head">
     <a class="site-name" href="index.html">Bartu Bozkurt</a>
     <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
-          <span class="tt-stars" aria-hidden="true"></span>
-          <span class="tt-clouds" aria-hidden="true"></span>
-          <span class="theme-knob" aria-hidden="true"></span>
-        </button>
+      <svg class="tt" viewBox="0 0 24 24" aria-hidden="true">
+        <mask id="tt-cut"><rect width="24" height="24" fill="#fff"/><circle class="tt-bite" cx="17.5" cy="7" r="7.5" fill="#000"/></mask>
+        <circle class="tt-core" cx="12" cy="12" r="9" mask="url(#tt-cut)"/>
+        <g class="tt-rays"><path d="M12 1.5v2.2M12 20.3v2.2M1.5 12h2.2M20.3 12h2.2M4.6 4.6l1.5 1.5M17.9 17.9l1.5 1.5M4.6 19.4l1.5-1.5M17.9 6.1l1.5-1.5"/></g>
+      </svg>
+    </button>
   </header>
 
   <main id="content" class="container narrow home blog">
