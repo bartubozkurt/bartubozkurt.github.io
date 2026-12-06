@@ -124,3 +124,80 @@ function toggleTheme(x, y) {
   window.addEventListener('resize', onScroll);
   update();
 })();
+
+/* ---------- A little stick figure who walks along the header line ---------- */
+(function walker() {
+  var head = document.querySelector('.site-head');
+  if (!head) return;
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var el = document.createElement('span');
+  el.className = 'walker';
+  el.setAttribute('aria-hidden', 'true');
+  el.innerHTML =
+    '<svg viewBox="0 0 20 40"><g class="w-flip"><g class="w-body">' +
+      '<circle cx="10" cy="6" r="4.5"/>' +
+      '<path d="M10 10.5V24"/>' +
+      '<path class="w-arm w-arm--a" d="M10 13v9"/>' +
+      '<path class="w-arm w-arm--b" d="M10 13v9"/>' +
+      '<path class="w-leg w-leg--a" d="M10 24v14"/>' +
+      '<path class="w-leg w-leg--b" d="M10 24v14"/>' +
+    '</g></g></svg>';
+  head.appendChild(el);
+  var flip = el.querySelector('.w-flip');
+
+  var W = 16, SPEED = 26;                 // px wide, px per second
+  var x, dir = -1, mode = 'walk', until = 0, last = 0, raf = 0;
+
+  function width() { return head.clientWidth - W; }
+  function place() {
+    el.style.transform = 'translateX(' + x.toFixed(1) + 'px)';
+    flip.style.transform = dir < 0 ? 'scaleX(-1)' : '';
+  }
+  function set(next, ms) {
+    mode = next;
+    until = performance.now() + ms;
+    el.classList.toggle('is-walking', next === 'walk');
+    el.classList.toggle('is-waving', next === 'wave');
+  }
+  // Walk for a while, then stand or wave for a moment, then walk again (sometimes the other way)
+  function nextMove() {
+    if (mode !== 'walk') { if (Math.random() < 0.35) dir = -dir; set('walk', 4000 + Math.random() * 6000); return; }
+    set(Math.random() < 0.35 ? 'wave' : 'stand', 1400 + Math.random() * 1800);
+  }
+
+  function tick(now) {
+    var dt = Math.min(0.05, (now - last) / 1000 || 0);
+    last = now;
+    if (now > until) nextMove();
+    if (mode === 'walk') {
+      x += dir * SPEED * dt;
+      var max = width();
+      if (x <= 0) { x = 0; dir = 1; }
+      if (x >= max) { x = max; dir = -1; }
+    }
+    place();
+    raf = requestAnimationFrame(tick);
+  }
+  function run(on) {
+    if (still) return;
+    if (on && !raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
+    if (!on && raf) { cancelAnimationFrame(raf); raf = 0; }
+  }
+
+  x = width() * 0.62;
+  place();
+  if (still) return;
+  set('walk', 3000 + Math.random() * 4000);
+  run(true);
+  document.addEventListener('visibilitychange', function () { run(!document.hidden); });
+  window.addEventListener('resize', function () { x = Math.min(x, width()); place(); });
+
+  // Click him and he hops
+  el.addEventListener('click', function () {
+    el.classList.remove('is-jumping');
+    void el.offsetWidth;                  // restart the animation
+    el.classList.add('is-jumping');
+  });
+  el.addEventListener('animationend', function (e) { if (e.animationName === 'w-jump') el.classList.remove('is-jumping'); });
+})();

@@ -17,7 +17,7 @@
     // Set the theme before first paint so the page doesn't flash.
     (function () {
       var saved = localStorage.getItem('theme');
-      var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var dark = saved === 'dark';   // light by default; dark only if the visitor picked it
       document.documentElement.dataset.theme = dark ? 'dark' : 'light';
     })();
   </script>
@@ -58,17 +58,17 @@
       <section class="row-group" aria-labelledby="work">
         <h2 id="work">Work</h2>
         <ul>
-          <li class="r"><span class="r-main">Independent<span class="r-desc">, solo app founder</span></span><span class="r-meta">2026 – Present</span></li>
+          <li class="r"><span class="r-main">Independent<span class="r-desc">, solo app founder</span></span><span class="r-meta">Apr 2026 – Present</span></li>
           <li class="r r--sub"><span class="r-main"><a href="https://apps.apple.com/us/app/suppertime-travel-friends/id6766901492" target="_blank" rel="noopener">Suppertime</a><span class="r-desc">, find travel friends nearby</span></span><span class="r-meta"><a href="https://suppertime.xyz/" target="_blank" rel="noopener">Website</a> · <a href="https://apps.apple.com/us/app/suppertime-travel-friends/id6766901492" target="_blank" rel="noopener">App Store</a></span></li>
           <li class="r r--sub"><span class="r-main"><a href="https://apps.apple.com/us/app/photos-friends-map-mirante/id6803853662" target="_blank" rel="noopener">Mirante</a><span class="r-desc">, a live photo map where nothing is older than 24 hours</span></span><span class="r-meta"><a href="https://apps.apple.com/us/app/photos-friends-map-mirante/id6803853662" target="_blank" rel="noopener">App Store</a></span></li>
           <li class="r r--sub"><span class="r-main"><a href="https://mark-it.app/" target="_blank" rel="noopener">mark-it</a><span class="r-desc">, every bookmark in one place</span></span><span class="r-meta"><a href="https://mark-it.app/" target="_blank" rel="noopener">Website</a></span></li>
           <li class="r r--sub"><span class="r-main"><a href="https://currency-converter-rates.com/" target="_blank" rel="noopener">Currency Converter Rates</a><span class="r-desc">, 166 currencies at once, coming soon</span></span><span class="r-meta"><a href="https://currency-converter-rates.com/" target="_blank" rel="noopener">Website</a></span></li>
-          <li class="r"><span class="r-main">PinkSale<span class="r-desc">, full-stack engineer on a multi-chain DeFi launchpad</span></span><span class="r-meta">2021 – 2026</span></li>
-          <li class="r"><span class="r-main">Expelee<span class="r-desc">, smart contract security researcher · contract</span></span><span class="r-meta">2022</span></li>
-          <li class="r"><span class="r-main">Gempad<span class="r-desc">, full-stack engineer · contract</span></span><span class="r-meta">2022</span></li>
-          <li class="r"><span class="r-main">Dokuz Eylül University<span class="r-desc">, R&amp;D intern</span></span><span class="r-meta">2021</span></li>
-          <li class="r"><span class="r-main">DxSale<span class="r-desc">, full-stack engineer</span></span><span class="r-meta">2021</span></li>
-          <li class="r"><span class="r-main">Dezega<span class="r-desc">, software engineering intern</span></span><span class="r-meta">2021</span></li>
+          <li class="r"><span class="r-main">PinkSale<span class="r-desc">, full-stack engineer on a DeFi launchpad</span></span><span class="r-meta">Nov 2021 – Nov 2026</span></li>
+          <li class="r"><span class="r-main">Expelee<span class="r-desc">, smart contract security researcher · contract</span></span><span class="r-meta">Mar – Oct 2022</span></li>
+          <li class="r"><span class="r-main">Gempad<span class="r-desc">, full-stack engineer · contract</span></span><span class="r-meta">Jan – Jul 2022</span></li>
+          <li class="r"><span class="r-main">Dokuz Eylül University<span class="r-desc">, R&amp;D intern</span></span><span class="r-meta">Sep – Dec 2021</span></li>
+          <li class="r"><span class="r-main">DxSale<span class="r-desc">, full-stack engineer · contract</span></span><span class="r-meta">Apr – Aug 2021</span></li>
+          <li class="r"><span class="r-main">Dezega<span class="r-desc">, software engineering intern</span></span><span class="r-meta">Feb – Apr 2021</span></li>
         </ul>
       </section>
 
@@ -93,7 +93,7 @@
       <section class="row-group" aria-labelledby="education">
         <h2 id="education">Education</h2>
         <ul>
-          <li class="r"><span class="r-main">Dokuz Eylül University<span class="r-desc">, M.Sc. Computer Science, left early</span></span><span class="r-meta">2024 – 2025</span></li>
+          <li class="r"><span class="r-main">Dokuz Eylül University<span class="r-desc">, M.Sc. Computer Science, left early</span></span><span class="r-meta">Sep 2024 – Feb 2025</span></li>
           <li class="r"><span class="r-main">Dokuz Eylül University<span class="r-desc">, B.Sc. Computer Science</span></span><span class="r-meta">2017 – 2022</span></li>
         </ul>
       </section>
