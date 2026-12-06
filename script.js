@@ -134,19 +134,30 @@ function toggleTheme(x, y) {
   var el = document.createElement('span');
   el.className = 'walker';
   el.setAttribute('aria-hidden', 'true');
+  // Drawn like a pencil sketch: a head that doesn't quite close, bent limbs, a faint second pass
+  // on each line, and a filter that wobbles the lines a little ("boiling", like hand-drawn animation)
   el.innerHTML =
-    '<svg viewBox="0 0 20 40"><g class="w-flip"><g class="w-body">' +
-      '<circle cx="10" cy="6" r="4.5"/>' +
-      '<path d="M10 10.5V24"/>' +
-      '<path class="w-arm w-arm--a" d="M10 13v9"/>' +
-      '<path class="w-arm w-arm--b" d="M10 13v9"/>' +
-      '<path class="w-leg w-leg--a" d="M10 24v14"/>' +
-      '<path class="w-leg w-leg--b" d="M10 24v14"/>' +
-    '</g></g></svg>';
+    '<svg viewBox="0 0 20 40">' +
+      '<defs><filter id="w-sketch" x="-30%" y="-15%" width="160%" height="130%">' +
+        '<feTurbulence type="turbulence" baseFrequency="0.22" numOctaves="1" seed="1"/>' +
+        '<feDisplacementMap in="SourceGraphic" scale="1.1" xChannelSelector="R" yChannelSelector="G"/>' +
+      '</filter></defs>' +
+      '<g class="w-flip"><g class="w-body" filter="url(#w-sketch)">' +
+        '<path d="M10.8 1.3C7 .9 5.1 4 5.5 6.6c.4 2.9 3.6 4.3 6.1 3.3 2.6-1.1 3.2-4.3 2-6.3-.8-1.4-2.6-2.1-4.3-1.7"/>' +
+        '<path class="w-pass" d="M9.6 1.9C6.6 2.2 5.6 5.3 6.4 7.4c.9 2.2 3.8 2.6 5.6 1.6"/>' +
+        '<path d="M10.1 10.3c.5 3.9-.6 8.9-.1 13.9"/>' +
+        '<path class="w-pass" d="M9.6 11.2c.4 4.1.2 8.4.7 12.6"/>' +
+        '<g class="w-arm w-arm--a"><path d="M10 13c-.4 3 .5 6.1.1 9.1"/><path class="w-pass" d="M10.4 13.6c0 2.8.1 5.6-.5 8"/></g>' +
+        '<g class="w-arm w-arm--b"><path d="M10 13c.5 3.1-.3 6 .2 9"/><path class="w-pass" d="M9.6 13.8c.2 2.7.5 5.4 0 7.7"/></g>' +
+        '<g class="w-leg w-leg--a"><path d="M10 24c.5 4.6-.4 9.2.2 13.9"/><path class="w-pass" d="M10.5 24.8c.1 4.2.3 8.4-.4 12.6"/></g>' +
+        '<g class="w-leg w-leg--b"><path d="M10 24c-.4 4.7.5 9.3-.1 13.9"/><path class="w-pass" d="M9.5 24.9c.2 4.1-.4 8.3.3 12.4"/></g>' +
+      '</g></g>' +
+    '</svg>';
   head.appendChild(el);
   var flip = el.querySelector('.w-flip');
+  var noise = el.querySelector('feTurbulence'), seed = 1, lastBoil = 0;
 
-  var W = 16, SPEED = 26;                 // px wide, px per second
+  var W = 19, SPEED = 26;                 // px wide, px per second
   var x, dir = -1, mode = 'walk', until = 0, last = 0, raf = 0;
 
   function width() { return head.clientWidth - W; }
@@ -170,6 +181,7 @@ function toggleTheme(x, y) {
     var dt = Math.min(0.05, (now - last) / 1000 || 0);
     last = now;
     if (now > until) nextMove();
+    if (now - lastBoil > 125) { lastBoil = now; seed = seed % 4 + 1; noise.setAttribute('seed', seed); }
     if (mode === 'walk') {
       x += dir * SPEED * dt;
       var max = width();
