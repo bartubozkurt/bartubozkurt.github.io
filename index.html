@@ -39,620 +39,82 @@
   ></script>
 </head>
 <body>
-  
-  <!-- Pull cord: drag it down to switch light and dark mode -->
-  <svg class="cord" id="cord" width="140" height="560">
-    <path class="cord-line" d=""/>
-    <g class="cord-knob" tabindex="0" role="button" aria-label="Pull the cord to switch between light and dark mode">
-      <circle class="cord-hit" cy="12" r="26"/>
-      <circle class="cord-ring" cy="2" r="3"/>
-      <path class="cord-bell" d="M-8 18 C-8 9 -4 5 0 5 C4 5 8 9 8 18 Z"/>
-      <rect class="cord-base" x="-10" y="17" width="20" height="5" rx="2.5"/>
-      <text class="cord-label" x="0" y="38" text-anchor="middle">pull</text>
-    </g>
-  </svg>
+  <a class="skip" href="#content">Skip to content</a>
 
-  <a class="skip" href="#apps">Skip to apps</a>
-
-  <!-- Header: links either side of the mark -->
-  <header class="nav-wrap">
-    <nav class="nav" aria-label="Main">
-      <div class="nav-side nav-side--l">
-        <a href="#about">About</a>
-        <a href="#apps">Apps</a>
-        <a href="#web3">Web3</a>
-      </div>
-      <div class="nav-side nav-side--r">
-        <a href="blog.html">Blog</a>
-        <a class="icon-link" href="https://github.com/bartubozkurt" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-        </a>
-        <a class="icon-link" href="https://www.linkedin.com/in/bartubozkurt" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
-        </a>
-        <a class="icon-link" href="https://x.com/bartubozkurt_" aria-label="X (Twitter)" title="X" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h4.5L20 20h-4.5z"/><path d="M4 20l6.6-7.3M20 4l-6.6 7.3"/></svg>
-        </a>
-        <a class="icon-link" href="mailto:bartubozkurtcs@gmail.com" aria-label="Email bartubozkurtcs@gmail.com" title="bartubozkurtcs@gmail.com">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
-        </a>
-        <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
+  <header class="container narrow site-head">
+    <a class="site-name" href="index.html">Bartu Bozkurt</a>
+    <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
           <span class="tt-stars" aria-hidden="true"></span>
           <span class="tt-clouds" aria-hidden="true"></span>
           <span class="theme-knob" aria-hidden="true"></span>
         </button>
-      </div>
-    </nav>
   </header>
 
-  <main>
-    <!-- Intro, with a version for each kind of visitor -->
-    <section class="container hero" aria-label="Introduction">
-      <div class="intro">
-        <div class="intro-main">
-          <h1>I am a <mark>software engineer and indie app maker</mark> based in Türkiye, with 5+ years of shipping products.</h1>
-          <a class="hero-flags" href="#travel">
-            <span class="flag-stack" aria-hidden="true"><img src="assets/flags/ge.png" alt="" title="Georgia" width="26" height="18" loading="lazy"><img src="assets/flags/in.png" alt="" title="India" width="26" height="18" loading="lazy"><img src="assets/flags/tr.png" alt="" title="Türkiye" width="26" height="18" loading="lazy"><img src="assets/flags/ae.png" alt="" title="UAE" width="26" height="18" loading="lazy"><img src="assets/flags/at.png" alt="" title="Austria" width="26" height="18" loading="lazy"><img src="assets/flags/hr.png" alt="" title="Croatia" width="26" height="18" loading="lazy"><img src="assets/flags/cz.png" alt="" title="Czech Republic" width="26" height="18" loading="lazy"><img src="assets/flags/fr.png" alt="" title="France" width="26" height="18" loading="lazy"><img src="assets/flags/de.png" alt="" title="Germany" width="26" height="18" loading="lazy"><img src="assets/flags/gr.png" alt="" title="Greece" width="26" height="18" loading="lazy"><img src="assets/flags/hu.png" alt="" title="Hungary" width="26" height="18" loading="lazy"><img src="assets/flags/it.png" alt="" title="Italy" width="26" height="18" loading="lazy"><img src="assets/flags/nl.png" alt="" title="Netherlands" width="26" height="18" loading="lazy"><img src="assets/flags/pl.png" alt="" title="Poland" width="26" height="18" loading="lazy"><img src="assets/flags/ch.png" alt="" title="Switzerland" width="26" height="18" loading="lazy"><img src="assets/flags/si.png" alt="" title="Slovenia" width="26" height="18" loading="lazy"><img src="assets/flags/rs.png" alt="" title="Serbia" width="26" height="18" loading="lazy"><img src="assets/flags/id.png" alt="" title="Indonesia" width="26" height="18" loading="lazy"><img src="assets/flags/sg.png" alt="" title="Singapore" width="26" height="18" loading="lazy"><img src="assets/flags/lu.png" alt="" title="Luxembourg" width="26" height="18" loading="lazy"><img src="assets/flags/ru.png" alt="" title="Russia" width="26" height="18" loading="lazy"><img src="assets/flags/bg.png" alt="" title="Bulgaria" width="26" height="18" loading="lazy"><img src="assets/flags/mk.png" alt="" title="North Macedonia" width="26" height="18" loading="lazy"><img src="assets/flags/by.png" alt="" title="Belarus" width="26" height="18" loading="lazy"><img src="assets/flags/be.png" alt="" title="Belgium" width="26" height="18" loading="lazy"><img src="assets/flags/th.png" alt="" title="Thailand" width="26" height="18" loading="lazy"><img src="assets/flags/my.png" alt="" title="Malaysia" width="26" height="18" loading="lazy"></span>
-            <span class="hero-flags-label">27 countries and counting</span>
-          </a>
-        </div>
-        <figure class="hero-photo">
-          <img src="assets/me/bartu.jpg" alt="Bartu giving a talk in a warmly lit room, glass in hand, next to a large screen" width="800" height="800" fetchpriority="high" decoding="async">
-        </figure>
-      </div>
-    </section>
+  <main id="content" class="container narrow home">
+    <p class="intro">Software engineer and indie app maker in Türkiye. <span>I design, build and ship iOS apps and SaaS on my own, after five years of DeFi engineering and smart contract security.</span></p>
 
-    <!-- About -->
-    <section id="about" class="container about" aria-labelledby="about-title">
-      <div class="about-text">
-        <h2 id="about-title">About</h2>
-        <p>Software engineer with 5+ years of experience building and shipping production software, currently focused on consumer mobile applications using React Native and TypeScript. Independently developed and published three iOS apps, owning mobile architecture, backend integrations, authentication, real-time features, subscriptions, analytics, and App Store releases.</p>
-        <p>Previously worked as a full-stack engineer on a high-traffic multi-chain platform, delivering production features from architecture to deployment.</p>
-        <section class="stack" aria-labelledby="stack-title">
-          <h3 class="tree-root" id="stack-title"><span class="tree-home">~/</span>stack/</h3>
-          <ul class="tree">
-            <li><details open><summary><span class="tree-dir">languages/</span><span class="tree-n">7</span></summary>
-              <ul><li>TypeScript</li><li>JavaScript</li><li>Go</li><li>Solidity</li><li>Python</li><li>C#</li><li>SQL</li></ul></details></li>
-            <li><details><summary><span class="tree-dir">mobile-web/</span><span class="tree-n">5</span></summary>
-              <ul><li>React Native</li><li>Expo <span class="tree-note"># EAS, Router</span></li><li>React</li><li>Next.js</li><li>Web3 wallets</li></ul></details></li>
-            <li><details><summary><span class="tree-dir">backend/</span><span class="tree-n">7</span></summary>
-              <ul><li>Node.js</li><li>Firebase <span class="tree-note"># Firestore, Functions, Auth, FCM</span></li><li>Google Cloud</li><li>Supabase</li><li>PostgreSQL</li><li>SQL Server</li><li>REST APIs</li></ul></details></li>
-            <li><details><summary><span class="tree-dir">web3/</span><span class="tree-n">6</span></summary>
-              <ul><li>EVM chains</li><li>Smart contracts <span class="tree-note"># writing and auditing</span></li><li>ethers.js / web3.js</li><li>Hardhat / Foundry</li><li>On-chain bots <span class="tree-note"># monitoring, liquidity</span></li><li>Vulnerability assessment</li></ul></details></li>
-            <li><details><summary><span class="tree-dir">ship-and-measure/</span><span class="tree-n">9</span></summary>
-              <ul><li>Git</li><li>CI/CD</li><li>Vercel</li><li>Railway</li><li>Jest</li><li>Sentry</li><li>PostHog</li><li>AppsFlyer</li><li>RevenueCat</li></ul></details></li>
-            <li><details><summary><span class="tree-dir">ml/</span><span class="tree-n">6</span></summary>
-              <ul><li>Regression</li><li>Classification</li><li>Clustering</li><li>Reinforcement learning</li><li>Neural nets</li><li>Genetic algorithms</li></ul></details></li>
-          </ul>
-        </section>
-      </div>
+      <section class="row-group" aria-labelledby="work">
+        <h2 id="work">Work</h2>
+        <ul>
+          <li class="r"><span class="r-main">Independent<span class="r-desc">, solo app founder</span></span><span class="r-meta">2026 – Present</span></li>
+          <li class="r r--sub"><span class="r-main"><a href="https://apps.apple.com/us/app/suppertime-travel-friends/id6766901492" target="_blank" rel="noopener">Suppertime</a><span class="r-desc">, find travel friends nearby</span></span></li>
+          <li class="r r--sub"><span class="r-main"><a href="https://apps.apple.com/us/app/photos-friends-map-mirante/id6803853662" target="_blank" rel="noopener">Mirante</a><span class="r-desc">, a live photo map where nothing is older than 24 hours</span></span></li>
+          <li class="r r--sub"><span class="r-main"><a href="https://mark-it.app/" target="_blank" rel="noopener">mark-it</a><span class="r-desc">, every bookmark from X, LinkedIn and Reddit in one place</span></span></li>
+          <li class="r r--sub"><span class="r-main"><a href="https://currency-converter-rates.com/" target="_blank" rel="noopener">Currency Converter Rates</a><span class="r-desc">, one amount in 166 currencies, coming soon</span></span></li>
+          <li class="r"><span class="r-main">PinkSale<span class="r-desc">, full-stack engineer on a multi-chain DeFi launchpad</span></span><span class="r-meta">2021 – 2026</span></li>
+          <li class="r"><span class="r-main">Expelee<span class="r-desc">, smart contract security researcher</span></span><span class="r-meta">2022</span></li>
+          <li class="r"><span class="r-main">Gempad<span class="r-desc">, full-stack engineer</span></span><span class="r-meta">2022</span></li>
+          <li class="r"><span class="r-main">Dokuz Eylül University<span class="r-desc">, R&amp;D intern</span></span><span class="r-meta">2021</span></li>
+          <li class="r"><span class="r-main">DxSale<span class="r-desc">, full-stack engineer</span></span><span class="r-meta">2021</span></li>
+          <li class="r"><span class="r-main">Dezega<span class="r-desc">, software engineering intern</span></span><span class="r-meta">2021</span></li>
+        </ul>
+      </section>
 
-      <div class="history">
-        <div class="history-head">
-          <h3>Experience</h3>
-        </div>
+      <section class="row-group" aria-labelledby="writing">
+        <h2 id="writing">Writing</h2>
+        <ul>
+          <li class="r"><span class="r-main"><a href="posts/how-cooked-are-we-as-mobile-developers.html">How Cooked Are We as Mobile Developers?</a></span><span class="r-meta">Dec 2026</span></li>
+          <li class="r"><span class="r-main"><a href="posts/solo-ios-app-founder-playbook.html">The Solo iOS App Founder Playbook</a></span><span class="r-meta">Dec 2026</span></li>
+          <li class="r"><span class="r-main"><a href="posts/28-percent-of-phones-70-percent-of-money.html">28% of the Phones, 70% of the Money</a></span><span class="r-meta">Dec 2026</span></li>
+          <li class="r"><span class="r-main"><a href="posts/europe-is-not-a-market.html">“Europe” Is Not a Market</a></span><span class="r-meta">Dec 2026</span></li>
+          <li class="r r-more"><span class="r-main"><a href="blog.html">All posts →</a></span></li>
+        </ul>
+      </section>
 
-        <p class="job-group"><span class="job-group-dot" aria-hidden="true"></span>now</p>
-        <details class="job job--journey">
-          <summary class="job-row">
-            <span class="job-logo job-logo--stack" aria-hidden="true"><img src="assets/logos/currency.png" alt=""><img src="assets/logos/mirante.png" alt=""><img src="assets/logos/markit.png" alt=""><img src="assets/logos/suppertime.png" alt=""></span>
-            <span class="job-text">
-              <span class="job-title">solo journey <span class="at">@</span> <b>my own products</b></span>
-              <span class="job-org">Four products, designed, built and shipped alone.</span>
-              <span class="job-meta"><span class="live-dot" aria-hidden="true"></span>apr 2026 → now · <span class="job-dur" data-start="2026-04" data-end="now"></span></span>
-            </span>
-          </summary>
-          <div class="journey">
-          <details class="job">
-            <summary class="job-row">
-              <span class="job-logo job-logo--img" style="--c:#0d6fe6"><img src="assets/logos/currency.png" alt="" width="48" height="48"></span>
-              <span class="job-text">
-                <span class="job-title">solo mobile app founder <span class="at">@</span> <b>currency converter</b></span>
-                <span class="job-org">One amount, 166 currencies, works offline.</span>
-                <span class="job-meta"><span class="live-dot" aria-hidden="true"></span>oct 2026 → now · <span class="job-dur" data-start="2026-10" data-end="now"></span></span>
-              </span>
-            </summary>
-            <ul>
-              <li>A converter for travelers and freelancers that shows one amount in 166 currencies at once, with rates cached for offline use.</li>
-              <li>Expo Router with native SwiftUI components, RevenueCat subscriptions and a native paywall, and 11 languages including right-to-left Arabic.</li>
-            </ul>
-          </details>
-          <details class="job">
-            <summary class="job-row">
-              <span class="job-logo job-logo--img" style="--c:#18191f"><img src="assets/logos/mirante.png" alt="" width="48" height="48"></span>
-              <span class="job-text">
-                <span class="job-title">solo mobile app founder <span class="at">@</span> <b>mirante</b></span>
-                <span class="job-org">A live map of your friends' photos. Gone in 24 hours.</span>
-                <span class="job-meta"><span class="live-dot" aria-hidden="true"></span>sep 2026 → now · <span class="job-dur" data-start="2026-09" data-end="now"></span></span>
-              </span>
-            </summary>
-            <ul>
-              <li>A live map of location-tagged photos that disappear after 24 hours, with an in-app camera, profiles, messaging and saved places.</li>
-              <li>Approximate location sharing for privacy, and in-app subscriptions with feature access controls.</li>
-            </ul>
-          </details>
-          <details class="job">
-            <summary class="job-row">
-              <span class="job-logo job-logo--img" style="--c:#fdffad"><img src="assets/logos/markit.png" alt="" width="48" height="48"></span>
-              <span class="job-text">
-                <span class="job-title">solo saas founder <span class="at">@</span> <b>mark it</b></span>
-                <span class="job-org">Every bookmark from X, LinkedIn and Reddit in one place.</span>
-                <span class="job-meta"><span class="live-dot" aria-hidden="true"></span>sep 2026 → now · <span class="job-dur" data-start="2026-09" data-end="now"></span></span>
-              </span>
-            </summary>
-            <ul>
-              <li>Brings bookmarks from X, LinkedIn, Reddit and the web into one workspace, with search, nested collections, notes and a reader.</li>
-              <li>Exposes your library through a REST API, an MCP server and a CLI. I own the whole stack, including auth, billing and deployment.</li>
-            </ul>
-          </details>
-          <details class="job">
-            <summary class="job-row">
-              <span class="job-logo job-logo--img" style="--c:#e9f1fb"><img src="assets/logos/suppertime.png" alt="" width="48" height="48"></span>
-              <span class="job-text">
-                <span class="job-title">solo mobile app founder <span class="at">@</span> <b>suppertime</b></span>
-                <span class="job-org">Find travel friends nearby, in real time.</span>
-                <span class="job-meta"><span class="live-dot" aria-hidden="true"></span>apr 2026 → now · <span class="job-dur" data-start="2026-04" data-end="now"></span></span>
-              </span>
-            </summary>
-            <ul>
-              <li>A social travel app on React Native (Expo) and Firebase, taken through App Store review to public release.</li>
-              <li>Geohash-based real-time discovery and matching, messaging, push notifications, media uploads and moderation tools.</li>
-            </ul>
-          </details>
-          </div>
-        </details>
+      <section class="row-group" aria-labelledby="guide">
+        <h2 id="guide">Guide</h2>
+        <ul>
+          <li class="r"><span class="r-main">AI Reels Production Guide<span class="r-desc">, a 24-page PDF on making AI story reels with Claude</span></span><span class="r-meta"><a href="https://bartuai.gumroad.com/l/bartu-ai-reels-2" hreflang="en" target="_blank" rel="noopener">EN</a> · <a href="https://bartuai.gumroad.com/l/ai-reels" hreflang="tr" lang="tr" target="_blank" rel="noopener" title="Türkçe">TR</a> · <a href="https://bartuai.gumroad.com/l/ai-reels-fr" hreflang="fr" lang="fr" target="_blank" rel="noopener" title="Français">FR</a></span></li>
+        </ul>
+      </section>
 
-        <p class="job-group">before that</p>
-        <details class="job">
-          <summary class="job-row">
-            <span class="job-logo job-logo--img" style="--c:#fce9ef"><img src="assets/logos/pinksale.png" alt="" width="48" height="48"></span>
-            <span class="job-text">
-              <span class="job-title">web3 full-stack swe <span class="at">@</span> <b>pinksale</b></span>
-              <span class="job-org">Contracts, backends and bots for a DeFi launchpad.</span>
-              <span class="job-meta">nov 2021 → nov 2026 · <span class="job-dur" data-start="2021-11" data-end="2026-11"></span></span>
-            </span>
-          </summary>
-          <ul>
-            <li>Early engineer on a small team, taking features from architecture to mainnet across Solidity contracts, backend services and Web3 frontends.</li>
-            <li>Designed and deployed contracts for token creation, presales, staking, swaps, locking, vesting and liquidity across EVM chains.</li>
-            <li>Built no-code token tools, on-chain data pipelines, and real-time monitoring and liquidity bots.</li>
-            <li>Reviewed internal and third-party contracts and caught reentrancy and access-control issues before deployment.</li>
-          </ul>
-        </details>
-        <details class="job">
-          <summary class="job-row">
-            <span class="job-logo job-logo--img" style="--c:#15161d"><img src="assets/logos/expelee.png" alt="" width="48" height="48"></span>
-            <span class="job-text">
-              <span class="job-title">web3 security researcher <span class="at">@</span> <b>expelee</b></span>
-              <span class="job-org">Breaking smart contracts before attackers do.</span>
-              <span class="job-meta"><span class="job-tag">contract</span> mar 2022 → oct 2022 · <span class="job-dur" data-start="2022-03" data-end="2022-10"></span></span>
-            </span>
-          </summary>
-          <ul>
-            <li>Contract role alongside PinkSale: audited Solidity contracts and Web3 apps for external clients, with severity-rated reports and verified fixes.</li>
-            <li>Advised teams on reentrancy, access control, oracle manipulation and upgradeability risks.</li>
-          </ul>
-        </details>
-        <details class="job">
-          <summary class="job-row">
-            <span class="job-logo job-logo--img" style="--c:#000"><img src="assets/logos/gempad.png" alt="" width="48" height="48"></span>
-            <span class="job-text">
-              <span class="job-title">web3 full-stack swe <span class="at">@</span> <b>gempad</b></span>
-              <span class="job-org">Launchpad features, from contract to dashboard.</span>
-              <span class="job-meta"><span class="job-tag">contract</span> jan 2022 → jul 2022 · <span class="job-dur" data-start="2022-01" data-end="2022-07"></span></span>
-            </span>
-          </summary>
-          <ul>
-            <li>Contract role alongside PinkSale: built launchpad features end to end, from Solidity sale and lock contracts to the dashboards projects use to run their launch.</li>
-            <li>Worked on fair launches, private sales, and token and liquidity locks, with whitelist and vesting rules enforced on-chain.</li>
-            <li>Wrote indexers and backend APIs that turn contract events into live sale stats and project pages.</li>
-          </ul>
-        </details>
-        <details class="job">
-          <summary class="job-row">
-            <span class="job-logo job-logo--img" style="--c:#fff"><img src="assets/logos/deu.png" alt="" width="48" height="48"></span>
-            <span class="job-text">
-              <span class="job-title">r&amp;d intern <span class="at">@</span> <b>dokuz eylül uni</b></span>
-              <span class="job-org">Scripts that wrote the reports nobody wanted to.</span>
-              <span class="job-meta">sep 2021 → dec 2021 · <span class="job-dur" data-start="2021-09" data-end="2021-12"></span></span>
-            </span>
-          </summary>
-          <ul>
-            <li>Built Python and Node.js automation that pulled spreadsheets, databases and public datasets into recurring reports for academic staff.</li>
-          </ul>
-        </details>
-        <details class="job">
-          <summary class="job-row">
-            <span class="job-logo job-logo--img" style="--c:#000"><img src="assets/logos/dxsale.png" alt="" width="48" height="48"></span>
-            <span class="job-text">
-              <span class="job-title">web3 full-stack swe <span class="at">@</span> <b>dxsale</b></span>
-              <span class="job-org">One of the first multi-chain launchpads.</span>
-              <span class="job-meta">apr 2021 → aug 2021 · <span class="job-dur" data-start="2021-04" data-end="2021-08"></span></span>
-            </span>
-          </summary>
-          <ul>
-            <li>Full-stack engineer on one of the first multi-chain launchpads, working across contracts, backend and the React frontend.</li>
-            <li>Extended the presale and token-locking contracts, and the web flows for creating, funding and finalising a sale.</li>
-            <li>Built wallet integrations and transaction monitoring that kept sale pages in sync with the chain.</li>
-          </ul>
-        </details>
-        <details class="job">
-          <summary class="job-row">
-            <span class="job-logo job-logo--img" style="--c:#f5c400"><img src="assets/logos/dezega.png" alt="" width="48" height="48"></span>
-            <span class="job-text">
-              <span class="job-title">swe intern <span class="at">@</span> <b>dezega</b></span>
-              <span class="job-org">Swapped inventory spreadsheets for a real app.</span>
-              <span class="job-meta">feb 2021 → apr 2021 · <span class="job-dur" data-start="2021-02" data-end="2021-04"></span></span>
-            </span>
-          </summary>
-          <ul>
-            <li>Built a C# (.NET) stock maintenance app on SQL Server that replaced spreadsheet inventory tracking.</li>
-          </ul>
-        </details>
+      <section class="row-group" aria-labelledby="education">
+        <h2 id="education">Education</h2>
+        <ul>
+          <li class="r"><span class="r-main">Dokuz Eylül University<span class="r-desc">, M.Sc. Computer Science, left early</span></span><span class="r-meta">2024 – 2025</span></li>
+          <li class="r"><span class="r-main">Dokuz Eylül University<span class="r-desc">, B.Sc. Computer Science</span></span><span class="r-meta">2017 – 2022</span></li>
+        </ul>
+      </section>
 
-        <p class="edu">m.sc. computer science <span class="at">@</span> <a href="https://www.deu.edu.tr/" target="_blank" rel="noopener"><b>dokuz eylül uni</b></a> · sep 2024 → feb 2025 · dropped out</p>
-        <p class="edu">b.sc. computer science <span class="at">@</span> <a href="https://www.deu.edu.tr/" target="_blank" rel="noopener"><b>dokuz eylül uni</b></a> · 2017 → 2022</p>
-      </div>
-    </section>
+      <section class="row-group" aria-labelledby="elsewhere">
+        <h2 id="elsewhere">Elsewhere</h2>
+        <ul>
+          <li class="r"><span class="r-main"><a href="https://github.com/bartubozkurt" target="_blank" rel="noopener">GitHub</a><span class="r-desc">, @bartubozkurt</span></span></li>
+          <li class="r"><span class="r-main"><a href="https://x.com/bartubozkurt_" target="_blank" rel="noopener">X</a><span class="r-desc">, @bartubozkurt_</span></span></li>
+          <li class="r"><span class="r-main"><a href="https://www.linkedin.com/in/bartubozkurt" target="_blank" rel="noopener">LinkedIn</a><span class="r-desc">, bartubozkurt</span></span></li>
+          <li class="r"><span class="r-main"><a href="mailto:bartubozkurtcs@gmail.com">Email</a><span class="r-desc">, bartubozkurtcs@gmail.com</span></span></li>
+        </ul>
+      </section>
 
-    <!-- Apps carousel -->
-    <!-- Travel: where I've been -->
-    <section id="travel" class="container travel" aria-labelledby="travel-title">
-      <div class="travel-head">
-        <div>
-          <h2 id="travel-title">Travel</h2>
-          <p class="travel-lede">I love to travel and <mark>see different cultures</mark>. 27 countries so far.</p>
-        </div>
-        <div class="travel-count" aria-label="27 of 196 countries visited, 13.8 percent">
-          <p><b>27</b> / 196 <span>13.8%</span></p>
-          <i style="--p:13.8%"></i>
-        </div>
-      </div>
-      <div class="travel-map" aria-hidden="true">
-        <svg viewBox="0 0 160 63" preserveAspectRatio="xMidYMid meet">
-          <defs>
-            <pattern id="px-land" width="1" height="1" patternUnits="userSpaceOnUse"><rect class="px-land" x=".17" y=".17" width=".66" height=".66"/></pattern>
-            <pattern id="px-seen" width="1" height="1" patternUnits="userSpaceOnUse"><rect class="px-seen" x=".17" y=".17" width=".66" height=".66"/></pattern>
-          </defs>
-          <path fill="url(#px-land)" d="M43 0h9v1h-9zM60 0h10v1h-10zM37 1h3v1h-3zM41 1h8v1h-8zM50 1h23v1h-23zM33 2h2v1h-2zM36 2h2v1h-2zM39 2h7v1h-7zM47 2h24v1h-24zM85 2h3v1h-3zM25 3h2v1h-2zM28 3h2v1h-2zM31 3h1v1h-1zM34 3h3v1h-3zM38 3h2v1h-2zM49 3h1v1h-1zM52 3h19v1h-19zM25 4h3v1h-3zM38 4h2v1h-2zM55 4h16v1h-16zM25 5h1v1h-1zM27 5h6v1h-6zM36 5h2v1h-2zM40 5h7v1h-7zM55 5h15v1h-15zM7 6h11v1h-11zM20 6h7v1h-7zM28 6h6v1h-6zM36 6h1v1h-1zM38 6h2v1h-2zM42 6h2v1h-2zM46 6h4v1h-4zM57 6h12v1h-12zM88 6h5v1h-5zM7 7h37v1h-37zM48 7h4v1h-4zM56 7h9v1h-9zM86 7h7v1h-7zM6 8h35v1h-35zM42 8h1v1h-1zM45 8h5v1h-5zM57 8h5v1h-5zM69 8h5v1h-5zM85 8h4v1h-4zM91 8h2v1h-2zM7 9h32v1h-32zM43 9h1v1h-1zM49 9h1v1h-1zM58 9h3v1h-3zM83 9h5v1h-5zM89 9h5v1h-5zM7 10h5v1h-5zM13 10h1v1h-1zM15 10h23v1h-23zM46 10h3v1h-3zM60 10h1v1h-1zM82 10h6v1h-6zM90 10h2v1h-2zM10 11h1v1h-1zM20 11h19v1h-19zM46 11h6v1h-6zM85 11h2v1h-2zM91 11h1v1h-1zM8 12h1v1h-1zM21 12h20v1h-20zM46 12h7v1h-7zM78 12h1v1h-1zM85 12h1v1h-1zM89 12h3v1h-3zM22 13h21v1h-21zM45 13h10v1h-10zM76 13h1v1h-1zM79 13h1v1h-1zM107 13h7v1h-7zM23 14h21v1h-21zM45 14h10v1h-10zM78 14h3v1h-3zM91 14h2v1h-2zM94 14h1v1h-1zM102 14h2v1h-2zM107 14h8v1h-8zM124 14h1v1h-1zM133 14h3v1h-3zM24 15h27v1h-27zM52 15h1v1h-1zM54 15h2v1h-2zM88 15h10v1h-10zM101 15h37v1h-37zM25 16h23v1h-23zM49 16h3v1h-3zM90 16h6v1h-6zM102 16h38v1h-38zM25 17h25v1h-25zM51 17h1v1h-1zM87 17h2v1h-2zM90 17h3v1h-3zM103 17h35v1h-35zM143 17h1v1h-1zM25 18h24v1h-24zM76 18h5v1h-5zM88 18h2v1h-2zM103 18h35v1h-35zM142 18h2v1h-2zM25 19h22v1h-22zM76 19h4v1h-4zM100 19h2v1h-2zM103 19h30v1h-30zM134 19h3v1h-3zM142 19h1v1h-1zM25 20h21v1h-21zM76 20h4v1h-4zM100 20h2v1h-2zM104 20h29v1h-29zM136 20h1v1h-1zM142 20h1v1h-1zM26 21h20v1h-20zM77 21h1v1h-1zM79 21h6v1h-6zM96 21h37v1h-37zM136 21h2v1h-2zM140 21h2v1h-2zM28 22h17v1h-17zM76 22h9v1h-9zM96 22h17v1h-17zM115 22h19v1h-19zM138 22h1v1h-1zM28 23h1v1h-1zM30 23h14v1h-14zM76 23h11v1h-11zM89 23h3v1h-3zM93 23h20v1h-20zM115 23h19v1h-19zM29 24h9v1h-9zM43 24h1v1h-1zM75 24h26v1h-26zM103 24h9v1h-9zM116 24h6v1h-6zM123 24h11v1h-11zM31 25h6v1h-6zM43 25h1v1h-1zM74 25h21v1h-21zM96 25h6v1h-6zM105 25h6v1h-6zM118 25h1v1h-1zM122 25h11v1h-11zM30 26h1v1h-1zM32 26h5v1h-5zM45 26h1v1h-1zM73 26h23v1h-23zM97 26h6v1h-6zM110 26h2v1h-2zM119 26h2v1h-2zM122 26h11v1h-11zM33 27h4v1h-4zM42 27h1v1h-1zM44 27h1v1h-1zM73 27h23v1h-23zM97 27h10v1h-10zM121 27h9v1h-9zM33 28h4v1h-4zM40 28h1v1h-1zM45 28h1v1h-1zM47 28h2v1h-2zM73 28h23v1h-23zM98 28h8v1h-8zM121 28h3v1h-3zM125 28h2v1h-2zM35 29h6v1h-6zM73 29h24v1h-24zM99 29h6v1h-6zM122 29h1v1h-1zM126 29h1v1h-1zM39 30h4v1h-4zM73 30h25v1h-25zM99 30h4v1h-4zM123 30h1v1h-1zM127 30h1v1h-1zM133 30h1v1h-1zM41 31h2v1h-2zM73 31h27v1h-27zM126 31h3v1h-3zM42 32h1v1h-1zM47 32h3v1h-3zM73 32h26v1h-26zM101 32h2v1h-2zM126 32h2v1h-2zM134 32h2v1h-2zM43 33h10v1h-10zM74 33h28v1h-28zM115 33h1v1h-1zM135 33h1v1h-1zM46 34h8v1h-8zM75 34h27v1h-27zM135 34h1v1h-1zM46 35h10v1h-10zM84 35h17v1h-17zM45 36h13v1h-13zM84 36h16v1h-16zM44 37h14v1h-14zM84 37h15v1h-15zM45 38h16v1h-16zM84 38h14v1h-14zM44 39h20v1h-20zM85 39h12v1h-12zM143 39h2v1h-2zM147 39h1v1h-1zM45 40h20v1h-20zM86 40h12v1h-12zM143 40h2v1h-2zM45 41h19v1h-19zM86 41h12v1h-12zM145 41h1v1h-1zM46 42h17v1h-17zM86 42h12v1h-12zM46 43h17v1h-17zM86 43h12v1h-12zM101 43h1v1h-1zM136 43h1v1h-1zM138 43h2v1h-2zM143 43h1v1h-1zM47 44h16v1h-16zM85 44h13v1h-13zM100 44h2v1h-2zM135 44h6v1h-6zM143 44h2v1h-2zM49 45h13v1h-13zM85 45h11v1h-11zM100 45h2v1h-2zM134 45h11v1h-11zM49 46h13v1h-13zM86 46h9v1h-9zM100 46h2v1h-2zM132 46h14v1h-14zM49 47h12v1h-12zM86 47h10v1h-10zM99 47h2v1h-2zM131 47h16v1h-16zM49 48h10v1h-10zM87 48h8v1h-8zM100 48h1v1h-1zM131 48h17v1h-17zM48 49h10v1h-10zM87 49h7v1h-7zM131 49h17v1h-17zM48 50h10v1h-10zM88 50h6v1h-6zM131 50h17v1h-17zM48 51h9v1h-9zM88 51h5v1h-5zM131 51h6v1h-6zM139 51h9v1h-9zM48 52h8v1h-8zM88 52h2v1h-2zM131 52h2v1h-2zM140 52h7v1h-7zM48 53h7v1h-7zM142 53h5v1h-5zM157 53h1v1h-1zM47 54h7v1h-7zM158 54h1v1h-1zM47 55h5v1h-5zM144 55h1v1h-1zM48 56h3v1h-3zM145 56h1v1h-1zM156 56h1v1h-1zM47 57h3v1h-3zM154 57h2v1h-2zM47 58h4v1h-4zM46 59h4v1h-4zM47 60h3v1h-3zM48 61h2v1h-2z"/>
-          <path fill="url(#px-seen)" d="M100 1h3v1h-3zM121 1h3v1h-3zM124 2h3v1h-3zM107 3h3v1h-3zM122 3h8v1h-8zM104 4h2v1h-2zM118 4h12v1h-12zM103 5h2v1h-2zM110 5h2v1h-2zM113 5h24v1h-24zM142 5h5v1h-5zM93 6h2v1h-2zM107 6h2v1h-2zM110 6h2v1h-2zM113 6h42v1h-42zM156 6h3v1h-3zM0 7h2v1h-2zM93 7h5v1h-5zM101 7h11v1h-11zM113 7h47v1h-47zM2 8h1v1h-1zM93 8h4v1h-4zM98 8h62v1h-62zM94 9h66v1h-66zM93 10h56v1h-56zM152 10h4v1h-4zM92 11h51v1h-51zM150 11h2v1h-2zM92 12h49v1h-49zM149 12h3v1h-3zM83 13h24v1h-24zM114 13h30v1h-30zM149 13h2v1h-2zM81 14h10v1h-10zM93 14h1v1h-1zM95 14h7v1h-7zM104 14h3v1h-3zM115 14h9v1h-9zM125 14h8v1h-8zM136 14h8v1h-8zM79 15h9v1h-9zM98 15h3v1h-3zM138 15h4v1h-4zM143 15h1v1h-1zM79 16h11v1h-11zM97 16h5v1h-5zM140 16h2v1h-2zM143 16h1v1h-1zM79 17h6v1h-6zM89 17h1v1h-1zM97 17h4v1h-4zM138 17h3v1h-3zM85 18h1v1h-1zM90 18h2v1h-2zM98 18h3v1h-3zM89 19h2v1h-2zM92 19h8v1h-8zM86 20h1v1h-1zM89 20h2v1h-2zM92 20h8v1h-8zM113 22h2v1h-2zM113 23h2v1h-2zM112 24h4v1h-4zM122 24h1v1h-1zM111 25h7v1h-7zM119 25h3v1h-3zM104 26h1v1h-1zM112 26h7v1h-7zM121 26h1v1h-1zM111 27h9v1h-9zM112 28h6v1h-6zM124 28h1v1h-1zM113 29h4v1h-4zM123 29h3v1h-3zM113 30h3v1h-3zM124 30h3v1h-3zM113 31h3v1h-3zM125 31h1v1h-1zM114 32h1v1h-1zM114 33h1v1h-1zM124 33h1v1h-1zM56 35h1v1h-1zM123 35h1v1h-1zM125 35h1v1h-1zM131 35h1v1h-1zM124 36h1v1h-1zM129 36h3v1h-3zM124 37h2v1h-2zM128 37h4v1h-4zM125 38h2v1h-2zM129 38h3v1h-3zM133 38h1v1h-1zM139 38h4v1h-4zM126 39h1v1h-1zM133 39h2v1h-2zM141 39h2v1h-2zM127 40h3v1h-3zM142 40h1v1h-1zM135 41h1v1h-1z"/>
-        </svg>
-        <span class="pin" data-c="ge" style="left:62.44%;top:29.83%"><span class="pin-tip">Georgia</span></span><span class="pin" data-c="in" style="left:71.45%;top:39.08%"><span class="pin-tip">India</span></span><span class="pin pin--home" data-c="tr" style="left:57.54%;top:32.16%"><span class="pin-tip">Türkiye · home</span></span><span class="pin" data-c="ae" style="left:65.35%;top:41.48%"><span class="pin-tip">UAE</span></span><span class="pin" data-c="at" style="left:54.55%;top:25.25%"><span class="pin-tip">Austria</span></span><span class="pin" data-c="hr" style="left:54.44%;top:26.94%"><span class="pin-tip">Croatia</span></span><span class="pin" data-c="cz" style="left:54.01%;top:23.93%"><span class="pin-tip">Czech Republic</span></span><span class="pin" data-c="fr" style="left:50.65%;top:24.79%"><span class="pin-tip">France</span></span><span class="pin" data-c="de" style="left:53.72%;top:22.21%"><span class="pin-tip">Germany</span></span><span class="pin" data-c="gr" style="left:56.59%;top:32.47%"><span class="pin-tip">Greece</span></span><span class="pin" data-c="hu" style="left:55.29%;top:25.75%"><span class="pin-tip">Hungary</span></span><span class="pin" data-c="it" style="left:53.47%;top:29.7%"><span class="pin-tip">Italy</span></span><span class="pin" data-c="nl" style="left:51.36%;top:22.31%"><span class="pin-tip">Netherlands</span></span><span class="pin" data-c="pl" style="left:55.84%;top:22.41%"><span class="pin-tip">Poland</span></span><span class="pin" data-c="ch" style="left:52.07%;top:26.14%"><span class="pin-tip">Switzerland</span></span><span class="pin" data-c="si" style="left:54.03%;top:26.77%"><span class="pin-tip">Slovenia</span></span><span class="pin" data-c="rs" style="left:55.68%;top:27.66%"><span class="pin-tip">Serbia</span></span><span class="pin" data-c="id" style="left:79.68%;top:63.63%"><span class="pin-tip">Indonesia</span></span><span class="pin" data-c="sg" style="left:78.84%;top:58.31%"><span class="pin-tip">Singapore</span></span><span class="pin" data-c="lu" style="left:51.7%;top:24.26%"><span class="pin-tip">Luxembourg</span></span><span class="pin" data-c="ru" style="left:60.45%;top:19.92%"><span class="pin-tip">Russia</span></span><span class="pin" data-c="bg" style="left:56.48%;top:29.14%"><span class="pin-tip">Bulgaria</span></span><span class="pin" data-c="mk" style="left:55.95%;top:29.63%"><span class="pin-tip">North Macedonia</span></span><span class="pin" data-c="by" style="left:57.66%;top:21.23%"><span class="pin-tip">Belarus</span></span><span class="pin" data-c="be" style="left:51.21%;top:23.39%"><span class="pin-tip">Belgium</span></span><span class="pin" data-c="th" style="left:77.92%;top:49.55%"><span class="pin-tip">Thailand</span></span><span class="pin" data-c="my" style="left:78.25%;top:57.04%"><span class="pin-tip">Malaysia</span></span>
-      </div>
-      <div class="flag-groups">
-        <section class="flag-group" aria-label="Europe">
-          <h3 class="job-group">europe<span class="flag-n">19</span></h3>
-          <ul class="flag-grid"><li data-c="at"><img src="assets/flags/at.png" alt="" width="80" height="53" loading="lazy"><span>Austria</span></li><li data-c="by"><img src="assets/flags/by.png" alt="" width="80" height="53" loading="lazy"><span>Belarus</span></li><li data-c="be"><img src="assets/flags/be.png" alt="" width="80" height="53" loading="lazy"><span>Belgium</span></li><li data-c="bg"><img src="assets/flags/bg.png" alt="" width="80" height="53" loading="lazy"><span>Bulgaria</span></li><li data-c="hr"><img src="assets/flags/hr.png" alt="" width="80" height="53" loading="lazy"><span>Croatia</span></li><li data-c="cz"><img src="assets/flags/cz.png" alt="" width="80" height="53" loading="lazy"><span>Czech Republic</span></li><li data-c="fr"><img src="assets/flags/fr.png" alt="" width="80" height="53" loading="lazy"><span>France</span></li><li data-c="de"><img src="assets/flags/de.png" alt="" width="80" height="53" loading="lazy"><span>Germany</span></li><li data-c="gr"><img src="assets/flags/gr.png" alt="" width="80" height="53" loading="lazy"><span>Greece</span></li><li data-c="hu"><img src="assets/flags/hu.png" alt="" width="80" height="53" loading="lazy"><span>Hungary</span></li><li data-c="it"><img src="assets/flags/it.png" alt="" width="80" height="53" loading="lazy"><span>Italy</span></li><li data-c="lu"><img src="assets/flags/lu.png" alt="" width="80" height="53" loading="lazy"><span>Luxembourg</span></li><li data-c="nl"><img src="assets/flags/nl.png" alt="" width="80" height="53" loading="lazy"><span>Netherlands</span></li><li data-c="mk"><img src="assets/flags/mk.png" alt="" width="80" height="53" loading="lazy"><span>North Macedonia</span></li><li data-c="pl"><img src="assets/flags/pl.png" alt="" width="80" height="53" loading="lazy"><span>Poland</span></li><li data-c="rs"><img src="assets/flags/rs.png" alt="" width="80" height="53" loading="lazy"><span>Serbia</span></li><li data-c="si"><img src="assets/flags/si.png" alt="" width="80" height="53" loading="lazy"><span>Slovenia</span></li><li data-c="ch"><img src="assets/flags/ch.png" alt="" width="80" height="53" loading="lazy"><span>Switzerland</span></li><li data-c="tr"><img src="assets/flags/tr.png" alt="" width="80" height="53" loading="lazy"><span>Türkiye</span></li></ul>
-        </section>
-        <section class="flag-group" aria-label="Asia">
-          <h3 class="job-group">asia<span class="flag-n">08</span></h3>
-          <ul class="flag-grid"><li data-c="ge"><img src="assets/flags/ge.png" alt="" width="80" height="53" loading="lazy"><span>Georgia</span></li><li data-c="in"><img src="assets/flags/in.png" alt="" width="80" height="53" loading="lazy"><span>India</span></li><li data-c="id"><img src="assets/flags/id.png" alt="" width="80" height="53" loading="lazy"><span>Indonesia</span></li><li data-c="my"><img src="assets/flags/my.png" alt="" width="80" height="53" loading="lazy"><span>Malaysia</span></li><li data-c="ru"><img src="assets/flags/ru.png" alt="" width="80" height="53" loading="lazy"><span>Russia</span></li><li data-c="sg"><img src="assets/flags/sg.png" alt="" width="80" height="53" loading="lazy"><span>Singapore</span></li><li data-c="th"><img src="assets/flags/th.png" alt="" width="80" height="53" loading="lazy"><span>Thailand</span></li><li data-c="ae"><img src="assets/flags/ae.png" alt="" width="80" height="53" loading="lazy"><span>UAE</span></li></ul>
-        </section>
-      </div>
-    </section>
-
-    <!-- GitHub contributions (fetched at runtime) -->
-    <section class="container gh" aria-labelledby="gh-title">
-      <div class="gh-card">
-        <div class="gh-head">
-          <h2 id="gh-title"><span id="gh-total">Loading</span> contributions in <span id="gh-year"></span></h2>
-          <a class="gh-link" href="https://github.com/bartubozkurt" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
-            bartubozkurt
-          </a>
-        </div>
-        <div class="gh-controls">
-          <div class="gh-years" id="gh-years" role="group" aria-label="Pick a year"></div>
-        </div>
-        <div class="gh-scroll">
-          <div class="gh-graph" id="gh-graph" role="img" aria-label="GitHub contribution graph, one block per month"></div>
-        </div>
-        <div class="gh-foot">
-          <p id="gh-note"></p>
-          <p class="gh-legend" aria-hidden="true">Less <i data-l="0"></i><i data-l="1"></i><i data-l="2"></i><i data-l="3"></i><i data-l="4"></i> More</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="apps" class="work fold-section" aria-labelledby="apps-title">
-      <div class="container fold-head">
-        <h2 id="apps-title"><button class="fold-btn" type="button" aria-expanded="true" aria-controls="apps-body">Apps<span class="fold-count">4 shipped solo</span><span class="fold-icon" aria-hidden="true"></span></button></h2>
-        <p class="fold-lede">Things I design, build and ship on my own.</p>
-      </div>
-      <div class="fold-body" id="apps-body">
-
-      <div class="track" tabindex="0" aria-label="Apps, scroll sideways">
-
-        <article class="slide" aria-label="Suppertime">
-          <div class="panel panel--showcase">
-            <canvas class="pixel" data-scene="lavender" aria-hidden="true"></canvas>
-            <div class="showcase">
-              <div class="showcase-track">
-                <img src="assets/suppertime/01-find-friends.jpg" alt="Find your friends and make plans IRL: a map showing 12 travelers nearby in Singapore" width="460" height="1000" decoding="async">
-                <img src="assets/suppertime/02-flags.jpg" alt="How many flags you got: a profile showing 22 of 196 countries explored and the flags collected" width="460" height="1000" decoding="async">
-                <img src="assets/suppertime/03-host-meetup.jpg" alt="Host a meetup in seconds: the Create Activity screen for a sunset surf with 4 going" width="460" height="1000" decoding="async">
-                <img src="assets/suppertime/04-activities.jpg" alt="Create or join activities: a map of New York with activity pins and 1 spot left at a toast party" width="460" height="1000" decoding="async">
-                <img src="assets/suppertime/05-travel-receipt.jpg" alt="Print your travel story: every country visited on one receipt, 22 of 196" width="460" height="1000" decoding="async">
-                <img src="assets/suppertime/06-best-time.jpg" alt="Best and worst time to visit: climate by month, with December as the best time to go" width="460" height="1000" decoding="async">
-                <img src="assets/suppertime/07-know-a-city.jpg" alt="Know a city before you land: Bangkok rated on cost, internet, safety and more" width="460" height="1000" decoding="async">
-                <img src="assets/suppertime/08-profile.jpg" alt="Customize your profile: languages, interests and how you travel" width="460" height="1000" decoding="async">
-                <img src="assets/suppertime/09-never-alone.jpg" alt="Solo, but never alone: travelers nearby, with Olivia waving from 400 m away" width="460" height="1000" decoding="async">
-                <img src="assets/suppertime/10-ideas-every-hour.jpg" alt="Ideas for every hour: morning to night plans curated for Bangkok" width="460" height="1000" decoding="async">
-                <img src="assets/suppertime/01-find-friends.jpg" alt="" aria-hidden="true" width="460" height="1000" decoding="async">
-                <img src="assets/suppertime/02-flags.jpg" alt="" aria-hidden="true" width="460" height="1000" decoding="async">
-                <img src="assets/suppertime/03-host-meetup.jpg" alt="" aria-hidden="true" width="460" height="1000" decoding="async">
-                <img src="assets/suppertime/04-activities.jpg" alt="" aria-hidden="true" width="460" height="1000" decoding="async">
-                <img src="assets/suppertime/05-travel-receipt.jpg" alt="" aria-hidden="true" width="460" height="1000" decoding="async">
-                <img src="assets/suppertime/06-best-time.jpg" alt="" aria-hidden="true" width="460" height="1000" decoding="async">
-                <img src="assets/suppertime/07-know-a-city.jpg" alt="" aria-hidden="true" width="460" height="1000" decoding="async">
-                <img src="assets/suppertime/08-profile.jpg" alt="" aria-hidden="true" width="460" height="1000" decoding="async">
-                <img src="assets/suppertime/09-never-alone.jpg" alt="" aria-hidden="true" width="460" height="1000" decoding="async">
-                <img src="assets/suppertime/10-ideas-every-hour.jpg" alt="" aria-hidden="true" width="460" height="1000" decoding="async">
-              </div>
-            </div>
-          </div>
-          <div class="caption">
-            <div class="caption-head">
-              <h3><span class="app-icon app-icon--img" style="--c:#e9f1fb"><img src="assets/logos/suppertime.png" alt="" width="40" height="40"></span>Suppertime</h3>
-              <ul class="tags"><li>iOS</li><li>Social travel</li><li class="tag-live">Live on the App Store</li></ul>
-            </div>
-            <div class="caption-text">
-              <p class="impact">Solo travel, minus the solo part. Suppertime shows travelers <mark>who's nearby and what they're doing</mark>, and lets them host a meetup in seconds.</p>
-              <p class="detail">It also rates cities on cost, internet and safety, shows the best and worst months to visit, suggests ideas for every hour, and prints every country you've visited on one receipt. Built with React Native and Expo on Firebase.</p>
-              <div class="btn-row">
-                <a class="btn btn--icon btn--store" href="https://apps.apple.com/us/app/suppertime-travel-friends/id6766901492" target="_blank" rel="noopener"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.37 12.62c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.77-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-2.99-.79-1.54.02-2.96.9-3.75 2.27-1.6 2.78-.41 6.89 1.15 9.14.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.39 0 1.78.74 2.99.72 1.24-.02 2.02-1.12 2.77-2.23.88-1.28 1.24-2.52 1.26-2.59-.03-.01-2.41-.93-2.43-3.65ZM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.09 1.76-.96 2.8 1.02.08 2.05-.52 2.69-1.28Z"/></svg><span><small>Download on the</small>App Store</span></a>
-                <div class="btn-row"><a class="btn btn--icon" href="https://suppertime.xyz/" target="_blank" rel="noopener"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></svg>suppertime.xyz</a></div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="slide" aria-label="Currency Converter Rates">
-          <div class="panel panel--showcase">
-            <canvas class="pixel" data-scene="sky" aria-hidden="true"></canvas>
-            <div class="showcase">
-              <div class="showcase-track">
-                <img src="assets/currency/01-every-currency.jpg" alt="Every currency, one tap: the converter showing 350 Thai baht in lira, dollars, euros, pounds and rupiah" width="460" height="1000" fetchpriority="low" decoding="async">
-                <img src="assets/currency/02-calculator.jpg" alt="Do the math as you convert: the built-in calculator keypad" width="460" height="1000" fetchpriority="low" decoding="async">
-                <img src="assets/currency/03-all-at-once.jpg" alt="See it in all at once: type once and convert to your whole list" width="460" height="1000" fetchpriority="low" decoding="async">
-                <img src="assets/currency/04-favorites.jpg" alt="Your currencies, your order: pin and drag favorites to arrange them" width="460" height="1000" fetchpriority="low" decoding="async">
-                <img src="assets/currency/05-offline.jpg" alt="Works offline: daily rates saved for your trip, shown with airplane mode on" width="460" height="1000" fetchpriority="low" decoding="async">
-                <img src="assets/currency/06-dark-mode.jpg" alt="Gorgeous in dark mode: the converter in dark mode" width="460" height="1000" fetchpriority="low" decoding="async">
-                <img src="assets/currency/01-every-currency.jpg" alt="" aria-hidden="true" width="460" height="1000" fetchpriority="low" decoding="async">
-                <img src="assets/currency/02-calculator.jpg" alt="" aria-hidden="true" width="460" height="1000" fetchpriority="low" decoding="async">
-                <img src="assets/currency/03-all-at-once.jpg" alt="" aria-hidden="true" width="460" height="1000" fetchpriority="low" decoding="async">
-                <img src="assets/currency/04-favorites.jpg" alt="" aria-hidden="true" width="460" height="1000" fetchpriority="low" decoding="async">
-                <img src="assets/currency/05-offline.jpg" alt="" aria-hidden="true" width="460" height="1000" fetchpriority="low" decoding="async">
-                <img src="assets/currency/06-dark-mode.jpg" alt="" aria-hidden="true" width="460" height="1000" fetchpriority="low" decoding="async">
-                <img src="assets/currency/01-every-currency.jpg" alt="" aria-hidden="true" width="460" height="1000" fetchpriority="low" decoding="async">
-                <img src="assets/currency/02-calculator.jpg" alt="" aria-hidden="true" width="460" height="1000" fetchpriority="low" decoding="async">
-                <img src="assets/currency/03-all-at-once.jpg" alt="" aria-hidden="true" width="460" height="1000" fetchpriority="low" decoding="async">
-                <img src="assets/currency/04-favorites.jpg" alt="" aria-hidden="true" width="460" height="1000" fetchpriority="low" decoding="async">
-                <img src="assets/currency/05-offline.jpg" alt="" aria-hidden="true" width="460" height="1000" fetchpriority="low" decoding="async">
-                <img src="assets/currency/06-dark-mode.jpg" alt="" aria-hidden="true" width="460" height="1000" fetchpriority="low" decoding="async">
-                <img src="assets/currency/01-every-currency.jpg" alt="" aria-hidden="true" width="460" height="1000" fetchpriority="low" decoding="async">
-                <img src="assets/currency/02-calculator.jpg" alt="" aria-hidden="true" width="460" height="1000" fetchpriority="low" decoding="async">
-                <img src="assets/currency/03-all-at-once.jpg" alt="" aria-hidden="true" width="460" height="1000" fetchpriority="low" decoding="async">
-                <img src="assets/currency/04-favorites.jpg" alt="" aria-hidden="true" width="460" height="1000" fetchpriority="low" decoding="async">
-                <img src="assets/currency/05-offline.jpg" alt="" aria-hidden="true" width="460" height="1000" fetchpriority="low" decoding="async">
-                <img src="assets/currency/06-dark-mode.jpg" alt="" aria-hidden="true" width="460" height="1000" fetchpriority="low" decoding="async">
-              </div>
-            </div>
-          </div>
-          <div class="caption">
-            <div class="caption-head">
-              <h3><span class="app-icon app-icon--img" style="--c:#0d6fe6"><img src="assets/logos/currency.png" alt="" width="40" height="40"></span>Currency Converter Rates</h3>
-              <ul class="tags"><li>iOS</li><li>Utility</li><li class="tag-wip">Coming soon to the App Store</li></ul>
-            </div>
-            <div class="caption-text">
-              <p class="impact">Type one amount and see it in <mark>166 currencies at once</mark>, even offline. Built for travelers and freelancers.</p>
-              <p class="detail">Expo Router with native SwiftUI components, RevenueCat subscriptions, and 11 languages including right-to-left Arabic.</p>
-              <div class="btn-row"><a class="btn btn--icon" href="https://currency-converter-rates.com/" target="_blank" rel="noopener"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></svg>currency-converter-rates.com</a></div>
-            </div>
-          </div>
-        </article>
-
-        <article class="slide" aria-label="Mirante">
-          <div class="panel panel--showcase">
-            <canvas class="pixel" data-scene="magenta" aria-hidden="true"></canvas>
-            <div class="showcase">
-              <div class="showcase-track">
-                <img src="assets/mirante/01-under-24-hours.jpg" alt="Nothing here is older than 24 hours: the Mirante welcome screen" width="459" height="1000" fetchpriority="low" decoding="async">
-                <img src="assets/mirante/02-zoom-in.jpg" alt="Zoom in on your next city: a map of Bangkok where each pin is one photo from the last day" width="459" height="1000" fetchpriority="low" decoding="async">
-                <img src="assets/mirante/03-camera-only.jpg" alt="The camera is the only way in: a photo being posted to the map" width="459" height="1000" fetchpriority="low" decoding="async">
-                <img src="assets/mirante/04-people-here.jpg" alt="Other people are here right now: a list of 10 people posting nearby" width="459" height="1000" fetchpriority="low" decoding="async">
-                <img src="assets/mirante/05-hour-ago.jpg" alt="Somebody stood here an hour ago: a photo from Yaowarat Road in Chinatown" width="459" height="1000" fetchpriority="low" decoding="async">
-                <img src="assets/mirante/06-save-a-city.jpg" alt="Save a city before you go: saved places by country, with Bangkok notifications on" width="459" height="1000" fetchpriority="low" decoding="async">
-                <img src="assets/mirante/07-message.jpg" alt="Message the person who took it: a traveler profile with their latest photo" width="459" height="1000" fetchpriority="low" decoding="async">
-                <img src="assets/mirante/08-always-awake.jpg" alt="Somebody is always awake: a night photo from Khao San Road" width="459" height="1000" fetchpriority="low" decoding="async">
-                <img src="assets/mirante/01-under-24-hours.jpg" alt="" aria-hidden="true" width="459" height="1000" fetchpriority="low" decoding="async">
-                <img src="assets/mirante/02-zoom-in.jpg" alt="" aria-hidden="true" width="459" height="1000" fetchpriority="low" decoding="async">
-                <img src="assets/mirante/03-camera-only.jpg" alt="" aria-hidden="true" width="459" height="1000" fetchpriority="low" decoding="async">
-                <img src="assets/mirante/04-people-here.jpg" alt="" aria-hidden="true" width="459" height="1000" fetchpriority="low" decoding="async">
-                <img src="assets/mirante/05-hour-ago.jpg" alt="" aria-hidden="true" width="459" height="1000" fetchpriority="low" decoding="async">
-                <img src="assets/mirante/06-save-a-city.jpg" alt="" aria-hidden="true" width="459" height="1000" fetchpriority="low" decoding="async">
-                <img src="assets/mirante/07-message.jpg" alt="" aria-hidden="true" width="459" height="1000" fetchpriority="low" decoding="async">
-                <img src="assets/mirante/08-always-awake.jpg" alt="" aria-hidden="true" width="459" height="1000" fetchpriority="low" decoding="async">
-              </div>
-            </div>
-          </div>
-          <div class="caption">
-            <div class="caption-head">
-              <h3><span class="app-icon app-icon--img" style="--c:#18191f"><img src="assets/logos/mirante.png" alt="" width="40" height="40"></span>Mirante</h3>
-              <ul class="tags"><li>iOS</li><li>Photos and maps</li><li class="tag-live">Live on the App Store</li></ul>
-            </div>
-            <div class="caption-text">
-              <p class="impact">A live map of photos where <mark>nothing is older than 24 hours</mark>. The camera is the only way in, so every pin was taken by someone standing there.</p>
-              <p class="detail">Save a city and get notified when a new photo appears there, then message the person who took it. Profiles, direct messages and approximate location sharing to protect privacy.</p>
-              <div class="btn-row"><a class="btn btn--icon btn--store" href="https://apps.apple.com/us/app/photos-friends-map-mirante/id6803853662" target="_blank" rel="noopener"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.37 12.62c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.77-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-2.99-.79-1.54.02-2.96.9-3.75 2.27-1.6 2.78-.41 6.89 1.15 9.14.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.39 0 1.78.74 2.99.72 1.24-.02 2.02-1.12 2.77-2.23.88-1.28 1.24-2.52 1.26-2.59-.03-.01-2.41-.93-2.43-3.65ZM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.09 1.76-.96 2.8 1.02.08 2.05-.52 2.69-1.28Z"/></svg><span><small>Download on the</small>App Store</span></a></div>
-            </div>
-          </div>
-        </article>
-
-        <article class="slide" aria-label="mark-it">
-          <div class="panel panel--showcase">
-            <canvas class="pixel" data-scene="butter" aria-hidden="true"></canvas>
-            <div class="showcase showcase--wide">
-              <div class="showcase-track">
-                <img src="assets/markit/01-calm-library.jpg" alt="The mark-it homepage: your X bookmarks in one calm library, with a preview of the app" width="1400" height="818" fetchpriority="low" decoding="async">
-                <img src="assets/markit/02-reader-themes.jpg" alt="The mark-it app: folders on the left, saved posts in the middle, the reader on the right, and the theme picker open" width="1400" height="821" fetchpriority="low" decoding="async">
-                <img src="assets/markit/03-features.jpg" alt="mark-it features: save in a second, read later, highlights and notes, folders, and X, LinkedIn, Reddit and the web" width="1400" height="820" fetchpriority="low" decoding="async">
-                <img src="assets/markit/04-mcp-api.jpg" alt="Your library in the tools you use: asking an AI assistant about saved posts through MCP" width="1400" height="805" fetchpriority="low" decoding="async">
-                <img src="assets/markit/01-calm-library.jpg" alt="" aria-hidden="true" width="1400" height="818" fetchpriority="low" decoding="async">
-                <img src="assets/markit/02-reader-themes.jpg" alt="" aria-hidden="true" width="1400" height="821" fetchpriority="low" decoding="async">
-                <img src="assets/markit/03-features.jpg" alt="" aria-hidden="true" width="1400" height="820" fetchpriority="low" decoding="async">
-                <img src="assets/markit/04-mcp-api.jpg" alt="" aria-hidden="true" width="1400" height="805" fetchpriority="low" decoding="async">
-                <img src="assets/markit/01-calm-library.jpg" alt="" aria-hidden="true" width="1400" height="818" fetchpriority="low" decoding="async">
-                <img src="assets/markit/02-reader-themes.jpg" alt="" aria-hidden="true" width="1400" height="821" fetchpriority="low" decoding="async">
-                <img src="assets/markit/03-features.jpg" alt="" aria-hidden="true" width="1400" height="820" fetchpriority="low" decoding="async">
-                <img src="assets/markit/04-mcp-api.jpg" alt="" aria-hidden="true" width="1400" height="805" fetchpriority="low" decoding="async">
-                <img src="assets/markit/01-calm-library.jpg" alt="" aria-hidden="true" width="1400" height="818" fetchpriority="low" decoding="async">
-                <img src="assets/markit/02-reader-themes.jpg" alt="" aria-hidden="true" width="1400" height="821" fetchpriority="low" decoding="async">
-                <img src="assets/markit/03-features.jpg" alt="" aria-hidden="true" width="1400" height="820" fetchpriority="low" decoding="async">
-                <img src="assets/markit/04-mcp-api.jpg" alt="" aria-hidden="true" width="1400" height="805" fetchpriority="low" decoding="async">
-              </div>
-            </div>
-          </div>
-          <div class="caption">
-            <div class="caption-head">
-              <h3><span class="app-icon app-icon--img" style="--c:#fdffad"><img src="assets/logos/markit.png" alt="" width="40" height="40"></span>mark-it</h3>
-              <ul class="tags"><li>SaaS</li><li>Web</li><li class="tag-live">Live at mark-it.app</li></ul>
-            </div>
-            <div class="caption-text">
-              <p class="impact">Your X, LinkedIn and Reddit bookmarks <mark>in one calm library</mark>. Sort them into folders, highlight what matters, add notes and read later in a clean reader.</p>
-              <p class="detail">No feed, no profile, no ads. Connect it to Claude Code, Claude Desktop or Cursor over MCP and ask your AI about what you saved, or search it from the CLI and build on the API.</p>
-              <div class="btn-row"><a class="btn btn--icon" href="https://mark-it.app/" target="_blank" rel="noopener"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></svg>mark-it.app</a></div>
-            </div>
-          </div>
-        </article>
-
-      </div>
-
-      <div class="track-controls container">
-        <button class="round-btn" type="button" data-dir="-1" aria-label="Previous app">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
-        </button>
-        <div class="dots" role="group" aria-label="Choose an app"></div>
-        <button class="round-btn" type="button" data-dir="1" aria-label="Next app">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
-        </button>
-      </div>
-      </div>
-    </section>
-
-
-    <section id="web3" class="container web3 fold-section" aria-labelledby="web3-title">
-      <div class="fold-head">
-        <h2 id="web3-title"><button class="fold-btn" type="button" aria-expanded="true" aria-controls="web3-body">Web3<span class="fold-count">4 teams · 5 yrs</span><span class="fold-icon" aria-hidden="true"></span></button></h2>
-        <p class="fold-lede">Five years building <mark>DeFi launchpads</mark> and auditing the smart contracts behind them.</p>
-      </div>
-      <div class="fold-body" id="web3-body">
-
-      <article class="w3 w3--wide">
-        <div class="w3-visual">
-          <canvas class="pixel" data-scene="chain" data-tint="pink" aria-hidden="true"></canvas>
-          <figure class="shotwin">
-            <div class="shotwin-bar" aria-hidden="true"><span></span><span></span><span></span></div>
-            <img src="assets/pinksale/home.jpg" alt="The PinkSale homepage: The Launchpad Protocol for Everyone, with $1.5B total liquidity raised across 32.6K projects and 3.6M participants" width="1600" height="1054" loading="lazy" decoding="async">
-          </figure>
-        </div>
-        <div class="w3-body">
-          <h3><span class="app-icon app-icon--img" style="--c:#fce9ef"><img src="assets/logos/pinksale.png" alt="" width="40" height="40"></span>PinkSale</h3>
-          <p class="w3-role">Full-stack engineer</p>
-          <p>Early engineer on a small team behind a high-traffic, multi-chain launchpad. I took features from architecture to mainnet across Solidity contracts, backend services and Web3 front ends.</p>
-          <ul class="w3-list">
-            <li>Contracts for token creation, presales, staking, swaps, locking, vesting and liquidity</li>
-            <li>No-code token tools, on-chain data pipelines, and real-time monitoring and liquidity bots</li>
-            <li>Security reviews that caught reentrancy and access-control issues before deployment</li>
-          </ul>
-        </div>
-      </article>
-
-      <div class="w3-grid">
-        <article class="w3">
-          <div class="w3-visual">
-            <canvas class="pixel" data-scene="chain" data-tint="orange" aria-hidden="true"></canvas>
-            <div class="audit" aria-hidden="true">
-              <p><b class="sev sev--high">High</b>Reentrancy in withdraw()</p>
-              <p><b class="sev sev--med">Medium</b>Owner can mint without limit</p>
-              <p><b class="sev sev--ok">Fixed</b>Verified after patch</p>
-            </div>
-          </div>
-          <div class="w3-body">
-            <h3><span class="app-icon app-icon--img" style="--c:#15161d"><img src="assets/logos/expelee.png" alt="" width="40" height="40"></span>Expelee</h3>
-            <p class="w3-role">Security researcher · contract</p>
-            <p>Audited Solidity contracts and Web3 apps for client teams, with severity-rated reports and verified fixes.</p>
-          </div>
-        </article>
-        <article class="w3">
-          <div class="w3-visual">
-            <canvas class="pixel" data-scene="chain" data-tint="green" aria-hidden="true"></canvas>
-            <figure class="shotwin shotwin--dark">
-              <div class="shotwin-bar" aria-hidden="true"><span></span><span></span><span></span></div>
-              <img src="assets/gempad/presales.jpg" alt="The Gempad presales page: launched presales for Gib Rewards, Voxel Wars and Bandit, each with its progress bar, soft cap, hard cap and liquidity lock" width="1200" height="675" loading="lazy" decoding="async">
-            </figure>
-          </div>
-          <div class="w3-body">
-            <h3><span class="app-icon app-icon--img" style="--c:#000"><img src="assets/logos/gempad.png" alt="" width="40" height="40"></span>Gempad</h3>
-            <p class="w3-role">Full-stack engineer · contract</p>
-            <p>Sale and lock contracts, plus the indexers and dashboards that show projects their launch as it happens.</p>
-          </div>
-        </article>
-        <article class="w3">
-          <div class="w3-visual">
-            <canvas class="pixel" data-scene="chain" data-tint="mono" aria-hidden="true"></canvas>
-            <figure class="shotwin shotwin--dark">
-              <div class="shotwin-bar" aria-hidden="true"><span></span><span></span><span></span></div>
-              <img src="assets/dxsale/leaderboard.jpg" alt="The DxSale leaderboard: 11,267 successful sales and $320.68 million raised in total, under a row of trending tokens" width="1200" height="675" loading="lazy" decoding="async">
-            </figure>
-          </div>
-          <div class="w3-body">
-            <h3><span class="app-icon app-icon--img" style="--c:#000"><img src="assets/logos/dxsale.png" alt="" width="40" height="40"></span>DxSale</h3>
-            <p class="w3-role">Full-stack engineer</p>
-            <p>Presale and token-locking contracts on an early multi-chain launchpad, and the web flows to run a sale.</p>
-          </div>
-        </article>
-      </div>
-      </div>
-    </section>
-    <!-- Guide I sell on Gumroad -->
-    <section id="guide" class="container guide fold-section" aria-labelledby="guide-title">
-      <div class="fold-head">
-        <h2 id="guide-title"><button class="fold-btn" type="button" aria-expanded="true" aria-controls="guide-body">Guide<span class="fold-count">pdf · en / tr / fr</span><span class="fold-icon" aria-hidden="true"></span></button></h2>
-        <p class="fold-lede">How I make <mark>AI story reels</mark> with Claude and Higgsfield, written up as a guide.</p>
-      </div>
-      <div class="fold-body" id="guide-body">
-      <article class="w3 w3--wide guide-card">
-        <a class="guide-cover" href="https://bartuai.gumroad.com/l/bartu-ai-reels-2" target="_blank" rel="noopener">
-          <img src="assets/guide/ai-reels-guide.jpg" alt="Cover of the AI Reels Production Guide by @bartu.ai: a 24-page PDF with 11 ready prompts and an MD file for Claude" width="1005" height="565">
-        </a>
-        <div class="w3-body">
-          <h3>AI Reels Production Guide</h3>
-          <p class="w3-role">24-page PDF · 11 ready prompts · MD file for Claude</p>
-          <p>A full production system, not a single prompt. Claude becomes the producer: it writes the script, generates frames and videos through Higgsfield, checks every clip, does the edit and logs its own mistakes. You only decide three things: the script, the first frame and the final cut.</p>
-          <ul class="guide-steps" aria-label="What the guide covers">
-            <li>Script</li><li>Frame</li><li>Video</li><li>QA</li><li>Edit</li>
-          </ul>
-          <div class="btn-row">
-            <a class="btn btn--icon" href="https://bartuai.gumroad.com/l/bartu-ai-reels-2" hreflang="en" target="_blank" rel="noopener">Get guide <span class="btn-lang">English</span></a>
-            <a class="btn btn--icon" href="https://bartuai.gumroad.com/l/ai-reels" hreflang="tr" target="_blank" rel="noopener">Get guide <span class="btn-lang" lang="tr">Türkçe</span></a>
-            <a class="btn btn--icon" href="https://bartuai.gumroad.com/l/ai-reels-fr" hreflang="fr" target="_blank" rel="noopener">Get guide <span class="btn-lang" lang="fr">Français</span></a>
-          </div>
-        </div>
-      </article>
-      </div>
-    </section>
-    <div class="container fold-end" aria-hidden="true"></div>
-
-    <!-- Studio pixel scene, the window follows İzmir time -->
-    <section class="container scene-wrap" aria-label="Where I work">
+    <!-- The room, in pixels. It is always 2 AM in here. -->
+    <section class="scene-wrap" aria-label="Where I work">
       <div class="scene">
         <canvas class="studio" data-scene="studio" role="img" aria-label="A pixel-art scene of my room at 2 AM: a wall of windows onto the city at night, warm string lights and a tall floor lamp, my desk with a curved ultrawide waiting in standby, me in a rocking chair with a MacBook on my lap next to a coffee and a game of chess, a floor speaker playing music, a tall plant, a golden retriever sitting up, and a dog asleep on the rug."></canvas>
       </div>
     </section>
   </main>
 
-  <footer class="container site-foot">
+  <footer class="container narrow site-foot">
     <p>© 2026 Bartu Bozkurt</p>
     <nav aria-label="Site files">
       <a href="llms.txt">llms.txt</a>
@@ -660,7 +122,6 @@
       <a href="robots.txt">robots.txt</a>
     </nav>
   </footer>
-
 
   <script src="script.js"></script>
 </body>
