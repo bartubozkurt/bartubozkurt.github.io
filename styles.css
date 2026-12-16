@@ -502,6 +502,7 @@ html.theme-fade, html.theme-fade * {
 /* ---------- Home: the longer "about", folded to two lines with a Read more (script.js) ---------- */
 .about { max-width: 60ch; margin: 1.1rem 0 0 calc(9rem + 2rem); color: var(--muted); font-size: 0.9375rem; line-height: 1.6; }
 .about p + p { margin-top: 0.8em; }
+.about strong { color: var(--ink); font-weight: 500; }
 .about.is-folded {
   overflow: hidden;
   transition: max-height 0.55s cubic-bezier(0.4, 0, 0.2, 1);
